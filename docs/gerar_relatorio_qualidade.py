@@ -80,7 +80,7 @@ def main():
     ]))
     story += [table, PageBreak(), p("Avaliação de qualidade", h1)]
     quality = [
-        ("Segurança", "Não há rede ou credenciais persistidas. O login é apenas demonstrativo. Falta análise de dependências/OWASP e política de privacidade e backup."),
+        ("Segurança", "Não há rede ou credenciais persistidas; inspeção estática não encontrou segredos textuais ou permissões de rede. Falta scanner de dependências/OWASP e política de privacidade e backup."),
         ("Usabilidade", "Material 3, campos rotulados, bloqueio de cadastro inválido e mensagem de erro de persistência. Faltam teste com usuários, acessibilidade e screenshots reais."),
         ("Confiabilidade", "Room, migração 1→2, tratamento de exceção no ViewModel, testes unitários e DAO instrumentado executado reduzem falhas. A persistência foi verificada após reinício."),
         ("Desempenho", "Consultas locais são ordenadas no DAO. Não existe medição com 100 demandas ou teste de carga."),

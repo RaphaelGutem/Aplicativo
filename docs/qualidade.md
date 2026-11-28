@@ -8,7 +8,7 @@ O MVP entrega cadastro, persistência local, consulta, busca, filtros e detalhes
 
 | Característica | Evidência | Limitação e ação |
 |---|---|---|
-| Segurança | Não há comunicação remota nem credenciais persistidas. | Login é demonstrativo; falta análise OWASP/Snyk e política de backup/privacidade. |
+| Segurança | Não há comunicação remota nem credenciais persistidas; inspeção estática não encontrou segredos textuais ou permissões de rede. | Falta scanner OWASP/Snyk e política de backup/privacidade. |
 | Usabilidade | Material 3, campos rotulados, bloqueio de cadastro inválido e erro de persistência. | Falta teste com usuários, acessibilidade e capturas reais. |
 | Confiabilidade | Room, migração 1→2, tratamento de erro no ViewModel, testes unitários e DAO instrumentado executado. | Persistência foi validada após reinício; falta automatizar o fluxo de UI. |
 | Desempenho | Consulta local ordenada pelo DAO. | Falta medição com volume de dados. |
