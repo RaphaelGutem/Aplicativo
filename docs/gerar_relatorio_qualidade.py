@@ -62,7 +62,7 @@ def main():
         [p("Testes unitários", small), p("20 aprovados; use cases, modelos, repository e ViewModel.", small)],
         [p("Lint", small), p("lintDebug concluído sem erros bloqueantes.", small)],
         [p("Build", small), p("assembleDebug e assembleDebugAndroidTest concluídos.", small)],
-        [p("Room instrumentado", small), p("Teste in-memory compila, mas não executou: ambiente sem adb/emulador.", small)],
+        [p("Room instrumentado", small), p("Executado no emulador Android 17/API 37: OK (2 tests).", small)],
         [p("CI", small), p("Workflow versionado para testes unitários, lint e APK em main/PR.", small)],
     ]
     table = Table(evidence, colWidths=[4.2 * cm, 11.5 * cm], repeatRows=1)
@@ -82,7 +82,7 @@ def main():
     quality = [
         ("Segurança", "Não há rede ou credenciais persistidas. O login é apenas demonstrativo. Falta análise de dependências/OWASP e política de privacidade e backup."),
         ("Usabilidade", "Material 3, campos rotulados, bloqueio de cadastro inválido e mensagem de erro de persistência. Faltam teste com usuários, acessibilidade e screenshots reais."),
-        ("Confiabilidade", "Room, correção da versão do banco, tratamento de exceção no ViewModel e testes unitários reduzem falhas. Falta executar persistência em dispositivo."),
+        ("Confiabilidade", "Room, migração 1→2, tratamento de exceção no ViewModel, testes unitários e DAO instrumentado executado reduzem falhas. A persistência foi verificada após reinício."),
         ("Desempenho", "Consultas locais são ordenadas no DAO. Não existe medição com 100 demandas ou teste de carga."),
         ("Manutenibilidade", "Há Data/Domain/UI, Repository e use cases. Navegação por inteiros e estado em remember são débitos técnicos conhecidos."),
     ]
