@@ -1,4 +1,3 @@
-
 package com.example.ajudacidado.ui
 
 import androidx.compose.material3.NavigationBar
@@ -20,7 +19,7 @@ fun VozCidadaNavigationBar(
             },
             icon = {},
             label = {
-                Text("Cadastrar")
+                Text("Início")
             }
         )
 
