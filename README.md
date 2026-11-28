@@ -69,13 +69,9 @@ A aplicação possui uma estrutura baseada em camadas, separando interface, regr
 - **Busca:** pesquisa de demandas.
 - **Filtros:** filtragem por categoria e status.
 - **Detalhamento:** visualização das informações de uma demanda selecionada.
-- **Cancelamento:** permite ao cidadão cancelar uma demanda, mediante confirmação.
 - **Status de demandas:** estruturação dos estados de acompanhamento.
-- **Cadastro de cidadão:** interface para preenchimento de dados pessoais, incluindo validações de campos.
-- **Login:** interface de autenticação com validações locais.
+- **Login demonstrativo:** interface com validações locais, sem autenticação ou contas persistidas.
 - **Tela inicial:** área principal de navegação do cidadão.
-- **Limpeza automática:** demandas canceladas ou recusadas são removidas após 24 horas.
-- **Limpeza periódica:** utilização do WorkManager para executar tarefas de manutenção do banco de dados.
 - **Modelo de dados:** categorias, status e níveis de prioridade definidos no domínio.
 
 ### Funcionalidades em desenvolvimento ou planejadas
@@ -111,7 +107,7 @@ A aplicação possui uma estrutura baseada em camadas, separando interface, regr
 
 -->
 
-_Screenshots serão adicionados conforme a evolução do protótipo._
+_Screenshots reais devem ser adicionados após execução em emulador ou dispositivo; eles ainda não foram produzidos neste repositório._
 
 <a id="tecnologias"></a>
 
@@ -125,7 +121,6 @@ _Screenshots serão adicionados conforme a evolução do protótipo._
 | [Room](https://developer.android.com/training/data-storage/room) | Persistência local de dados |
 | [Android ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) | Gerenciamento de estado e lógica da interface |
 | [Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) | Execução de operações assíncronas |
-| [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager) | Agendamento de tarefas periódicas |
 | [Gradle](https://gradle.org/) | Configuração e build do projeto |
 | [Git](https://git-scm.com/) / [GitHub](https://github.com/) | Controle de versão e colaboração |
 | [GitHub Actions](https://github.com/features/actions) | Automação de testes, lint e build |
@@ -150,7 +145,6 @@ flowchart TD
 - **Domain:** modelos, contrato do repositório e casos de uso.
 - **Data:** implementação do repositório e conversão entre modelos de domínio e entidades locais.
 - **Room:** banco de dados local, DAO e entidade persistida.
-- **WorkManager:** execução de tarefas periódicas, incluindo a limpeza de demandas expiradas.
 
 <a id="estrutura-do-projeto"></a>
 
@@ -200,6 +194,14 @@ O pipeline executa:
 
 ![CI](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg)
 
+## Documentação acadêmica
+
+- [Especificação de requisitos](docs/requisitos.md): escopo, personas, requisitos, regras de negócio e MoSCoW.
+- [Cenários BDD](docs/features/demandas.feature): critérios de aceite em Gherkin.
+- [Relatório de qualidade](docs/qualidade.md) e [PDF final](output/pdf/relatorio-qualidade-voz-cidada.pdf): evidências reais, limitações e avaliação relacionada à ISO/IEC 25010.
+
+> Os documentos distinguem recursos entregues de recursos planejados. Resultados de entrevistas, testes em dispositivo, cobertura e segurança não são declarados sem evidência executada.
+
 <a id="como-executar"></a>
 
 ## Como executar
@@ -233,17 +235,15 @@ O pipeline executa:
 - [x] Listagem de demandas.
 - [x] Busca e filtros.
 - [x] Tela de detalhamento.
-- [x] Cancelamento de demandas.
-- [x] Cadastro de cidadão (interface e validações locais).
-- [x] Login (interface e validações locais).
+- [x] Login demonstrativo com validações locais.
 - [x] Tela inicial do cidadão.
-- [x] Limpeza automática de demandas canceladas e recusadas após 24 horas.
-- [x] Agendamento periódico da limpeza com WorkManager.
 - [x] Testes unitários e pipeline de CI inicial.
 - [ ] Backend e persistência remota.
 - [ ] Autenticação real.
 - [ ] Recuperação de senha.
 - [ ] Perfil do cidadão.
+- [ ] Cadastro de cidadão.
+- [ ] Cancelamento de demandas.
 - [ ] Edição e gerenciamento de demandas.
 - [ ] Painel administrativo.
 - [ ] Integração com Inteligência Artificial.
