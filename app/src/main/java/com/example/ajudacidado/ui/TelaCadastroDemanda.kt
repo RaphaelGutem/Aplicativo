@@ -36,6 +36,7 @@ fun TelaCadastroDemanda(
     var titulo by remember { mutableStateOf("") }
     var descricao by remember { mutableStateOf("") }
     var localizacao by remember { mutableStateOf("") }
+    var erroAoSalvar by remember { mutableStateOf(false) }
 
     var categoriaSelecionada by remember {
         mutableStateOf(Categoria.OUTROS)
@@ -68,7 +69,10 @@ fun TelaCadastroDemanda(
 
             OutlinedTextField(
                 value = titulo,
-                onValueChange = { titulo = it },
+                onValueChange = {
+                    titulo = it
+                    erroAoSalvar = false
+                },
                 label = { Text("Título") },
                 placeholder = { Text("Ex.: Buraco na rua") },
                 modifier = Modifier.fillMaxWidth(),
@@ -77,7 +81,10 @@ fun TelaCadastroDemanda(
 
             OutlinedTextField(
                 value = descricao,
-                onValueChange = { descricao = it },
+                onValueChange = {
+                    descricao = it
+                    erroAoSalvar = false
+                },
                 label = { Text("Descrição") },
                 placeholder = {
                     Text("Descreva o problema detalhadamente")
@@ -149,6 +156,8 @@ fun TelaCadastroDemanda(
                                 descricao = ""
                                 localizacao = ""
                                 categoriaSelecionada = Categoria.OUTROS
+                            } else {
+                                erroAoSalvar = true
                             }
                         }
                     }
@@ -158,6 +167,13 @@ fun TelaCadastroDemanda(
                         descricao.isNotBlank()
             ) {
                 Text("Registrar demanda")
+            }
+
+            if (erroAoSalvar) {
+                Text(
+                    text = "Não foi possível registrar a demanda. Tente novamente.",
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.error
+                )
             }
         }
     }
