@@ -95,7 +95,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
     }
 
     LaunchedEffect(telaAtual) {
-        if (telaAtual == 2) {
+        if (telaAtual == 1 || telaAtual == 2) {
             viewModel.listarDemandas { resultado ->
                 demandas = resultado
             }
@@ -147,7 +147,8 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                         },
                         onCriarDemanda = {
                             telaAtual = 4
-                        }
+                        },
+                        demandasRecentes = demandas
                     )
                 }
 
