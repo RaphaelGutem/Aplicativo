@@ -26,5 +26,11 @@ fun VozCidadaPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier
 
 @Composable
 fun VozCidadaSurfaceCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp), content = content)
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        content()
+    }
 }
