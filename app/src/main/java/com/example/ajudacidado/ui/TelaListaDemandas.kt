@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -70,14 +69,14 @@ fun TelaListaDemandas(
             }
             OutlinedTextField(value = busca, onValueChange = { busca = it }, label = { Text("Buscar por título") }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column {
                     AssistChip(onClick = { categoriaExpandida = true }, label = { Text(categoriaSelecionada?.name?.replace("_", " ") ?: "Categoria") })
                     DropdownMenu(expanded = categoriaExpandida, onDismissRequest = { categoriaExpandida = false }) {
                         DropdownMenuItem(text = { Text("Todas") }, onClick = { categoriaSelecionada = null; categoriaExpandida = false })
                         Categoria.entries.forEach { categoria -> DropdownMenuItem(text = { Text(categoria.name.replace("_", " ")) }, onClick = { categoriaSelecionada = categoria; categoriaExpandida = false }) }
                     }
                 }
-                Column(modifier = Modifier.weight(1f)) {
+                Column {
                     AssistChip(onClick = { statusExpandido = true }, label = { Text(statusSelecionado?.name?.replace("_", " ") ?: "Status") })
                     DropdownMenu(expanded = statusExpandido, onDismissRequest = { statusExpandido = false }) {
                         DropdownMenuItem(text = { Text("Todos") }, onClick = { statusSelecionado = null; statusExpandido = false })
