@@ -8,7 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -18,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.ajudacidado.ui.design.VozCidadaPrimaryButton
+import com.example.ajudacidado.ui.design.VozCidadaSpacing
 
 @Composable
 fun TelaLogin(
@@ -34,21 +37,23 @@ fun TelaLogin(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(VozCidadaSpacing.large),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
 
         Text(
             text = "Voz Cidadã",
-            style = MaterialTheme.typography.headlineLarge
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = "Entre na sua conta",
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -107,7 +112,8 @@ fun TelaLogin(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Button(
+        VozCidadaPrimaryButton(
+            text = "Entrar",
             onClick = {
                 erroEmail = email.isBlank()
                 erroSenha = senha.isBlank()
@@ -115,11 +121,8 @@ fun TelaLogin(
                 if (email.isNotBlank() && senha.isNotBlank()) {
                     onEntrar()
                 }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Entrar")
-        }
+            }
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
