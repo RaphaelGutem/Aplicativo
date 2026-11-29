@@ -22,13 +22,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ajudacidado.domain.model.Demanda
 import com.example.ajudacidado.ui.design.VozCidadaPrimaryButton
 import com.example.ajudacidado.ui.design.VozCidadaSpacing
 
 @Composable
 fun TelaInicialCidada(
     onMinhasDemandas: () -> Unit,
-    onCriarDemanda: () -> Unit
+    onCriarDemanda: () -> Unit,
+    demandasRecentes: List<Demanda> = emptyList()
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background
@@ -146,6 +148,43 @@ fun TelaInicialCidada(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Demandas recentes", style = MaterialTheme.typography.titleMedium)
+                AssistChip(onClick = onMinhasDemandas, label = { Text("Ver todas") })
+            }
+
+            if (demandasRecentes.isEmpty()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant
+                ) {
+                    Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Sua cidade começa por você", style = MaterialTheme.typography.titleMedium)
+                        Text("Ainda não há demandas cadastradas. Registre a primeira para começar.", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            } else {
+                demandasRecentes.take(3).forEach { demanda ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        shape = RoundedCornerShape(18.dp),
+                        onClick = onMinhasDemandas
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(demanda.titulo, style = MaterialTheme.typography.titleMedium)
+                            Text(demanda.categoria.name.replace("_", " "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(demanda.status.name.replace("_", " "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
                 }
             }
         }
