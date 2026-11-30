@@ -1,152 +1,112 @@
-
 <div align="center">
 
 # Voz Cidadã
 
-**Uma plataforma digital para aproximar a população dos problemas e necessidades da comunidade.**
+**Uma aplicação Android para registrar, organizar e acompanhar demandas da comunidade.**
 
-![Android](https://img.shields.io/badge/Plataforma-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Linguagem-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Database-Room-59666C?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-orange?style=for-the-badge)
+![Android](https://img.shields.io/badge/Android-26%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Interface-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Room](https://img.shields.io/badge/Persist%C3%AAncia-Room-59666C?style=for-the-badge)
+![Status](https://img.shields.io/badge/Projeto-MVP%20em%20desenvolvimento-orange?style=for-the-badge)
 
-[Visão geral](#sobre-o-projeto) · [Problemática](#problemática) · [Solução](#solução-proposta) · [Objetivos](#objetivos) · [Funcionalidades](#funcionalidades) · [Demonstração](#demonstração) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Estrutura](#estrutura-do-projeto) · [CI](#testes-e-integração-contínua) · [Execução](#como-executar) · [Roadmap](#roadmap) · [Equipe](#equipe) · [Licença](#licença)
+[Sobre](#sobre-o-projeto) · [Problema](#problema) · [Solução](#solução) · [Funcionalidades](#funcionalidades) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Executar](#como-executar) · [Testes](#testes-e-ci) · [Documentação](#documentação) · [Roadmap](#roadmap)
 
 </div>
 
 ---
 
-<a id="sobre-o-projeto"></a>
-
 ## Sobre o projeto
 
-O **Voz Cidadã** é uma aplicação Android que busca facilitar a participação cidadã, oferecendo um meio digital para registrar e organizar demandas relacionadas a problemas e necessidades da comunidade.
+O **Voz Cidadã** é um aplicativo Android desenvolvido para facilitar a participação cidadã por meio do registro e acompanhamento de problemas, necessidades, sugestões e solicitações relacionadas à comunidade.
 
-A proposta é centralizar manifestações como reclamações, sugestões e solicitações, contribuindo para uma comunicação mais organizada entre a população e os responsáveis pela gestão pública.
+O projeto busca reunir essas manifestações em um ambiente organizado, permitindo que o cidadão registre demandas, consulte suas informações e acompanhe seus estados.
 
-O projeto está sendo desenvolvido como parte de um **Projeto Integrado acadêmico**, com implementação progressiva de seu MVP.
+O aplicativo está sendo desenvolvido como parte de um **Projeto Integrado acadêmico**, com foco na construção e validação de um MVP.
 
-<a id="problemática"></a>
+## Problema
 
-## Problemática
+Manifestações sobre problemas urbanos e necessidades comunitárias podem ficar dispersas em diferentes canais. Essa dispersão dificulta a organização das informações, a identificação de demandas recorrentes e o acompanhamento das solicitações.
 
-A população enfrenta dificuldades para expressar suas necessidades e participar efetivamente das decisões públicas. Manifestações podem ficar dispersas em diferentes canais, dificultando sua organização, identificação e análise.
+## Solução
 
-A falta de centralização também pode tornar mais difícil compreender quais problemas afetam a comunidade e acompanhar as demandas registradas.
+O Voz Cidadã oferece um fluxo digital para registrar, armazenar localmente e consultar demandas comunitárias.
 
-<a id="solução-proposta"></a>
+A aplicação permite registrar informações como título, descrição, categoria e localização opcional. Os dados são armazenados localmente no dispositivo por meio do Room, e a interface oferece acesso à listagem e ao detalhamento das demandas.
 
-## Solução proposta
-
-O Voz Cidadã propõe uma aplicação que permite registrar demandas comunitárias em um único ambiente digital.
-
-Cada registro pode conter título, descrição, categoria, prioridade e localização, além de informações de status que permitem organizar e acompanhar o ciclo de vida de uma demanda.
-
-A aplicação possui uma estrutura baseada em camadas, separando interface, regras de negócio e persistência de dados, permitindo a evolução do protótipo para uma solução integrada com serviços remotos.
-
-<a id="objetivos"></a>
-
-## Objetivos
-
-- Facilitar o registro de problemas e necessidades da comunidade.
-- Organizar manifestações por categorias.
-- Permitir a consulta das demandas registradas.
-- Facilitar o acompanhamento do status das demandas.
-- Estruturar informações que possam apoiar etapas futuras de análise.
-- Desenvolver uma plataforma que incentive a participação cidadã.
-
-<a id="funcionalidades"></a>
+> **Escopo atual:** MVP Android com persistência local. O aplicativo ainda não possui backend remoto nem autenticação real.
 
 ## Funcionalidades
 
-### Implementadas no protótipo atual
+### Disponíveis no MVP
 
+- **Login demonstrativo:** interface de entrada com validações locais; não representa autenticação real.
+- **Home:** painel inicial com acesso às ações principais e demandas recentes.
 - **Cadastro de demandas:** registro de título, descrição, categoria e localização opcional.
-- **Validação:** impede o registro quando informações obrigatórias estão ausentes.
-- **Persistência local:** armazenamento das demandas utilizando Room.
-- **Listagem:** visualização das demandas registradas.
-- **Busca:** pesquisa de demandas.
-- **Filtros:** filtragem por categoria e status.
-- **Detalhamento:** visualização das informações de uma demanda selecionada.
-- **Status de demandas:** estruturação dos estados de acompanhamento.
-- **Login demonstrativo:** interface com validações locais, sem autenticação ou contas persistidas.
-- **Tela inicial:** área principal de navegação do cidadão.
-- **Modelo de dados:** categorias, status e níveis de prioridade definidos no domínio.
+- **Validação de formulário:** validação dos campos necessários antes do registro.
+- **Persistência local:** armazenamento utilizando Room.
+- **Listagem de demandas:** consulta dos registros existentes.
+- **Busca e filtros:** recursos de consulta presentes no fluxo de demandas.
+- **Detalhamento:** visualização dos dados de uma demanda selecionada.
+- **Status:** representação do estado de acompanhamento conforme o modelo do aplicativo.
 
-### Funcionalidades em desenvolvimento ou planejadas
+### Fora do escopo atual / planejado
 
-- Integração com backend para persistência remota e compartilhamento de dados.
-- Autenticação real e gerenciamento de sessões.
-- Recuperação de senha.
-- Edição de perfil.
-- Exclusão de conta.
-- Edição de demandas.
-- Histórico mais completo das demandas.
+- Backend e sincronização entre dispositivos.
+- Autenticação real, gerenciamento de sessão e recuperação de senha.
+- Perfil de cidadão.
+- Edição e exclusão de demandas.
 - Painel administrativo.
-- Gerenciamento e atualização de status por administradores.
-- Integração com recursos de Inteligência Artificial.
-- Mapeamento geográfico das demandas.
-- Sistema de notificações.
-- Dashboard para análise de dados e indicadores.
+- Atualização de status por agentes ou administradores.
+- Notificações.
+- Mapeamento geográfico.
+- Dashboard de indicadores.
+- Recursos de Inteligência Artificial.
 
-> As funcionalidades futuras não são apresentadas como implementadas no protótipo atual.
+Os itens planejados não são considerados funcionalidades implementadas.
 
-<a id="demonstração"></a>
+## Interface
 
-## Demonstração
+A interface utiliza Jetpack Compose e Material 3, com um design system compartilhado e identidade visual baseada em tons de verde.
 
-<!-- Adicione screenshots reais do aplicativo nesta seção. Sugestão: salve as imagens em docs/images/ e utilize Markdown.
+O redesign visual está sendo desenvolvido por etapas e branches isoladas, preservando os fluxos funcionais do MVP.
 
-<p align="center">
-  <img src="docs/images/home.png" width="250" alt="Tela inicial">
-  <img src="docs/images/cadastro.png" width="250" alt="Cadastro de demanda">
-  <img src="docs/images/listagem.png" width="250" alt="Listagem de demandas">
-  <img src="docs/images/detalhes.png" width="250" alt="Detalhes da demanda">
-</p>
-
--->
-
-_Screenshots reais devem ser adicionados após execução em emulador ou dispositivo; eles ainda não foram produzidos neste repositório._
-
-<a id="tecnologias"></a>
+> Screenshots reais do aplicativo podem ser adicionados em `docs/images/` e referenciados nesta seção após serem organizados no repositório.
 
 ## Tecnologias
 
-| Tecnologia | Aplicação no projeto |
+| Tecnologia | Uso |
 |---|---|
-| [Kotlin](https://kotlinlang.org/) | Linguagem de desenvolvimento Android |
-| [Jetpack Compose](https://developer.android.com/compose) | Construção da interface declarativa |
-| [Material 3](https://m3.material.io/) | Componentes e padrões visuais |
-| [Room](https://developer.android.com/training/data-storage/room) | Persistência local de dados |
-| [Android ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) | Gerenciamento de estado e lógica da interface |
-| [Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) | Execução de operações assíncronas |
-| [Gradle](https://gradle.org/) | Configuração e build do projeto |
-| [Git](https://git-scm.com/) / [GitHub](https://github.com/) | Controle de versão e colaboração |
-| [GitHub Actions](https://github.com/features/actions) | Automação de testes, lint e build |
-
-<a id="arquitetura"></a>
+| Kotlin | Linguagem de programação |
+| Android | Plataforma |
+| Jetpack Compose | Interface declarativa |
+| Material 3 | Componentes e padrões de UI |
+| Room | Persistência local |
+| ViewModel | Estado e lógica de apresentação |
+| Coroutines | Operações assíncronas |
+| Gradle | Build e gerenciamento do projeto |
+| KSP | Processamento de código, incluindo Room |
+| Git e GitHub | Controle de versão e colaboração |
+| GitHub Actions | Automação de verificações |
 
 ## Arquitetura
 
-O código está organizado em camadas, separando interface, regras de domínio e implementação de dados.
+O projeto organiza responsabilidades em camadas, buscando separar interface, regras de negócio e acesso aos dados.
 
 ```mermaid
 flowchart TD
-    A[UI - Jetpack Compose] --> B[ViewModel]
-    B --> C[Domain - Use Cases / Repository Interface]
+    A[Interface - Jetpack Compose] --> B[ViewModel]
+    B --> C[Domain - Use Cases e Repository]
     C --> D[Data - Repository Implementation]
     D --> E[Room]
-    E --> F[DAO / Database]
+    E --> F[DAO e Database]
 ```
 
-- **UI:** telas Compose, componentes de navegação e apresentação dos dados.
-- **ViewModel:** coordena operações entre interface e domínio.
-- **Domain:** modelos, contrato do repositório e casos de uso.
-- **Data:** implementação do repositório e conversão entre modelos de domínio e entidades locais.
-- **Room:** banco de dados local, DAO e entidade persistida.
-
-<a id="estrutura-do-projeto"></a>
+- **UI:** telas, componentes Compose e apresentação.
+- **ViewModel:** coordenação do estado e das operações para a interface.
+- **Domain:** modelos, interfaces de repositório e casos de uso.
+- **Data:** implementação de repositórios e acesso aos dados.
+- **Room:** banco local, entidades e DAO.
 
 ## Estrutura do projeto
 
@@ -158,59 +118,31 @@ AjudaCidadao/
 │       │   ├── java/com/example/ajudacidado/
 │       │   │   ├── data/
 │       │   │   │   ├── local/
-│       │   │   │   │   ├── dao/
-│       │   │   │   │   ├── entity/
-│       │   │   │   │   └── AppDatabase.kt
 │       │   │   │   └── repository/
 │       │   │   ├── domain/
 │       │   │   │   ├── model/
 │       │   │   │   ├── repository/
 │       │   │   │   └── usecase/
 │       │   │   ├── ui/
-│       │   │   ├── worker/
-│       │   │   └── ui.theme/
+│       │   │   └── ...
 │       │   └── res/
 │       ├── test/
 │       └── androidTest/
-├── .github/
-│   └── workflows/
+├── docs/
+├── .github/workflows/
 ├── gradle/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
 ```
 
-<a id="testes-e-integração-contínua"></a>
-
-## Testes e integração contínua
-
-O repositório possui um workflow do **GitHub Actions**, responsável por automatizar verificações do projeto.
-
-O pipeline executa:
-
-1. Testes unitários (`testDebugUnitTest`).
-2. Android Lint (`lintDebug`).
-3. Build de debug (`assembleDebug`).
-
-![CI](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg)
-
-## Documentação acadêmica
-
-- [Especificação de requisitos](docs/requisitos.md): escopo, personas, requisitos, regras de negócio e MoSCoW.
-- [Cenários BDD](docs/features/demandas.feature): critérios de aceite em Gherkin.
-- [Relatório de qualidade](docs/qualidade.md) e [PDF final](output/pdf/relatorio-qualidade-voz-cidada.pdf): evidências reais, limitações e avaliação relacionada à ISO/IEC 25010.
-
-> Os documentos distinguem recursos entregues de recursos planejados. Resultados de entrevistas, testes em dispositivo, cobertura e segurança não são declarados sem evidência executada.
-
-<a id="como-executar"></a>
-
 ## Como executar
 
-### Pré-requisitos
+### Requisitos
 
 - Android Studio.
-- JDK compatível com a configuração Gradle do projeto.
-- Emulador Android ou dispositivo físico compatível (API 26 ou superior).
+- JDK compatível com o Gradle Wrapper do projeto.
+- Emulador Android ou dispositivo físico com Android 8.0 (API 26) ou superior.
 
 ### Passos
 
@@ -220,39 +152,71 @@ O pipeline executa:
    git clone https://github.com/YuriHr3/Ajuda_Cidadao.git
    ```
 
-2. Abra a pasta do projeto no Android Studio.
+2. Abra o projeto no Android Studio.
 3. Aguarde a sincronização do Gradle.
-4. Selecione um emulador ou conecte um dispositivo Android.
+4. Inicie um emulador ou conecte um dispositivo.
 5. Execute a configuração `app`.
 
-<a id="roadmap"></a>
+## Testes e CI
+
+O workflow do GitHub Actions está configurado para executar verificações do projeto.
+
+Verificações utilizadas:
+
+- Testes unitários: `testDebugUnitTest`
+- Android Lint: `lintDebug`
+- Build de debug: `assembleDebug`
+
+![CI](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg)
+
+Para executar localmente a partir da raiz do projeto:
+
+```bash
+./gradlew testDebugUnitTest lintDebug assembleDebug
+```
+
+No Windows:
+
+```powershell
+.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+## Documentação
+
+Documentos acadêmicos e técnicos disponíveis no repositório:
+
+- [`docs/requisitos.md`](docs/requisitos.md) — requisitos, escopo, personas e regras.
+- [`docs/features/demandas.feature`](docs/features/demandas.feature) — cenários de comportamento em Gherkin.
+- [`docs/estrategia_testes.md`](docs/estrategia_testes.md) — estratégia de testes.
+- [`docs/qualidade.md`](docs/qualidade.md) — relatório e avaliação de qualidade.
+- [`docs/perguntas_defesa.md`](docs/perguntas_defesa.md) — apoio à apresentação e defesa.
+- [`docs/roteiro_demo.md`](docs/roteiro_demo.md) — roteiro para demonstração.
+- [`docs/evidencias/`](docs/evidencias/) — evidências e registros de validação, quando disponíveis.
+
+Consulte os próprios documentos para identificar o que foi executado, o que possui evidência e o que permanece como limitação.
 
 ## Roadmap
 
-- [x] Estrutura inicial da aplicação Android.
-- [x] Interface de cadastro de demandas.
+- [x] Estrutura inicial do aplicativo Android.
+- [x] Cadastro de demandas.
+- [x] Validação de formulários.
 - [x] Persistência local com Room.
-- [x] Listagem de demandas.
+- [x] Listagem e consulta de demandas.
 - [x] Busca e filtros.
-- [x] Tela de detalhamento.
-- [x] Login demonstrativo com validações locais.
-- [x] Tela inicial do cidadão.
-- [x] Testes unitários e pipeline de CI inicial.
+- [x] Detalhamento de demanda.
+- [x] Login demonstrativo.
+- [x] Home.
+- [x] Testes unitários e workflow inicial de CI.
+- [ ] Finalizar redesign visual das telas do MVP.
 - [ ] Backend e persistência remota.
 - [ ] Autenticação real.
-- [ ] Recuperação de senha.
 - [ ] Perfil do cidadão.
-- [ ] Cadastro de cidadão.
-- [ ] Cancelamento de demandas.
-- [ ] Edição e gerenciamento de demandas.
+- [ ] Edição e exclusão de demandas.
 - [ ] Painel administrativo.
-- [ ] Integração com Inteligência Artificial.
-- [ ] Mapeamento geográfico.
 - [ ] Notificações.
+- [ ] Mapeamento geográfico.
 - [ ] Dashboard e indicadores.
-- [ ] Testes ampliados e refinamento final do MVP.
-
-<a id="equipe"></a>
+- [ ] Ampliação da cobertura e refinamento de testes.
 
 ## Equipe
 
@@ -263,11 +227,9 @@ O pipeline executa:
 
 Projeto acadêmico desenvolvido como parte de um Projeto Integrado.
 
-<a id="licença"></a>
-
 ## Licença
 
-Este projeto foi desenvolvido para fins acadêmicos. Uma licença de distribuição formal ainda não está especificada no repositório.
+Projeto desenvolvido para fins acadêmicos. Uma licença formal de distribuição ainda não está especificada.
 
 ---
 
