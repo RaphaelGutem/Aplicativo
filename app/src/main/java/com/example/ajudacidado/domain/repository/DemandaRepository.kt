@@ -12,4 +12,7 @@ interface DemandaRepository {
 
     /** Atualização condicional: não apaga nem reabre estados terminais. */
     suspend fun cancelar(id: String): Boolean
+
+    /** Exclui somente CANCELADA/RECUSADA com retenção comprovadamente vencida. */
+    suspend fun limparExpiradas(): Int
 }

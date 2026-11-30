@@ -7,6 +7,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 object DatabaseProvider {
 
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE demandas ADD COLUMN dataAlteracaoStatus INTEGER")
+            db.execSQL("ALTER TABLE demandas ADD COLUMN retencaoAcumuladaMillis INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE demandas ADD COLUMN retencaoVerificacaoElapsed INTEGER")
+            db.execSQL("ALTER TABLE demandas ADD COLUMN retencaoVerificacaoBoot INTEGER")
+        }
+    }
+
     val MIGRATION_2_3 = object : Migration(2, 3) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("CREATE TABLE IF NOT EXISTS cidadaos (id INTEGER NOT NULL, nome TEXT NOT NULL, email TEXT NOT NULL, PRIMARY KEY(id))")
@@ -29,7 +38,7 @@ object DatabaseProvider {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "voz_cidadao.db"
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also {
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also {
                 INSTANCE = it
             }
         }

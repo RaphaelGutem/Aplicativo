@@ -8,6 +8,8 @@ import com.example.ajudacidado.data.repository.CidadaoRepositoryImpl
 import com.example.ajudacidado.data.repository.DemandaRepositoryImpl
 import com.example.ajudacidado.domain.model.Cidadao
 import com.example.ajudacidado.domain.model.StatusDemanda
+import com.example.ajudacidado.domain.model.Instante
+import com.example.ajudacidado.domain.model.Relogio
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -16,12 +18,13 @@ import org.junit.Test
 import java.util.UUID
 
 class CadastroCancelamentoInstrumentedTest {
+    private val relogio = Relogio { Instante(1_000L, 100L, 1) }
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val nomeBanco = "cadastro-cancelamento-test-${UUID.randomUUID()}.db"
     private var database: AppDatabase? = null
 
     private fun abrir(): AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, nomeBanco)
-        .addMigrations(DatabaseProvider.MIGRATION_2_3).build().also { database = it }
+        .addMigrations(DatabaseProvider.MIGRATION_2_3, DatabaseProvider.MIGRATION_3_4).build().also { database = it }
 
     @After fun limparSomenteBancoDeTeste() {
         database?.close()
@@ -46,19 +49,19 @@ class CadastroCancelamentoInstrumentedTest {
         assertTrue(cidadaos.cadastrar(cidadao))
         assertFalse(cidadaos.cadastrar(Cidadao("Outra", "outra@example.org")))
         assertEquals(cidadao, cidadaos.observarAtual().first())
-        assertTrue(DemandaRepositoryImpl(banco.demandaDao()).cancelar("legado"))
+        assertTrue(DemandaRepositoryImpl(banco.demandaDao(), relogio).cancelar("legado"))
         banco.close()
 
         val reaberto = abrir()
         assertEquals(cidadao, CidadaoRepositoryImpl(reaberto.cidadaoDao()).observarAtual().first())
-        assertEquals(demanda("legado", "CANCELADA"), reaberto.demandaDao().buscarPorId("legado"))
+        assertEquals(demanda("legado", "CANCELADA").copy(dataAlteracaoStatus = 1_000L, retencaoVerificacaoElapsed = 100L, retencaoVerificacaoBoot = 1), reaberto.demandaDao().buscarPorId("legado"))
         assertEquals(1, reaberto.demandaDao().listarTodas().size)
     }
 
     @Test
     fun atualizacaoAtomicaSoCancelaEstadosAtivosENuncaExcluiRegistros() = runBlocking {
         val banco = abrir()
-        val repository = DemandaRepositoryImpl(banco.demandaDao())
+        val repository = DemandaRepositoryImpl(banco.demandaDao(), relogio)
         val ativos = setOf(StatusDemanda.RECEBIDA, StatusDemanda.EM_ANALISE, StatusDemanda.EM_ANDAMENTO)
         StatusDemanda.entries.forEach { status -> banco.demandaDao().inserir(demanda(status.name, status.name)) }
         StatusDemanda.entries.forEach { status ->

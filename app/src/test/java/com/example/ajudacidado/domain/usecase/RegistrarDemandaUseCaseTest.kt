@@ -10,6 +10,7 @@ import org.junit.Test
 class RegistrarDemandaUseCaseTest {
 
     private class FakeDemandaRepository : DemandaRepository {
+        override suspend fun limparExpiradas() = 0
         val demandas = mutableListOf<Demanda>()
         override suspend fun cancelar(id: String) = false
 
@@ -85,6 +86,7 @@ class RegistrarDemandaUseCaseTest {
     @Test
     fun propagaFalhaDePersistenciaParaCamadaQueTrataErro() = runBlocking {
         val repository = object : DemandaRepository {
+            override suspend fun limparExpiradas() = 0
             override suspend fun cancelar(id: String) = false
             override suspend fun registrar(demanda: Demanda) = throw IllegalStateException("banco indisponível")
             override suspend fun buscarPorId(id: String): Demanda? = null

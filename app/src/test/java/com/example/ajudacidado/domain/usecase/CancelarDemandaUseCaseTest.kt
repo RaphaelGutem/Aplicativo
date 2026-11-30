@@ -8,6 +8,7 @@ import org.junit.Test
 
 class CancelarDemandaUseCaseTest {
     private class FakeRepository(var demanda: Demanda? = null) : DemandaRepository {
+        override suspend fun limparExpiradas() = 0
         var chamadas = 0
         var permitirAtualizacao = true
         override suspend fun registrar(demanda: Demanda) { this.demanda = demanda }

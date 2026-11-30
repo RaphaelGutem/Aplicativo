@@ -8,5 +8,6 @@ data class Demanda(
     val prioridade: Prioridade,
     val status: StatusDemanda,
     val localizacao: String?,
-    val dataCriacao: Long
+    val dataCriacao: Long,
+    val dataAlteracaoStatus: Long? = null
 )
