@@ -20,4 +20,7 @@ interface DemandaDao {
 
     @Query("DELETE FROM demandas WHERE id = :id")
     suspend fun excluirPorId(id: String)
+
+    @Query("UPDATE demandas SET status = :cancelada WHERE id = :id AND status IN (:permitidos)")
+    suspend fun cancelar(id: String, cancelada: String, permitidos: List<String>): Int
 }

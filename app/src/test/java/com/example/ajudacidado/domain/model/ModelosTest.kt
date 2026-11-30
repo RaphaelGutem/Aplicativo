@@ -17,8 +17,8 @@ class ModelosTest {
     }
 
     @Test
-    fun devePossuirCincoStatusDeDemanda() {
-        assertEquals(5, StatusDemanda.values().size)
+    fun devePossuirSeisStatusDeDemanda() {
+        assertEquals(6, StatusDemanda.entries.size)
     }
 
     @Test

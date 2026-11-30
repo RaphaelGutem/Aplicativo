@@ -40,6 +40,15 @@ class DemandaViewModelTest {
         val demandas = mutableListOf<Demanda>()
         var falharAoRegistrar = false
         var falharAoListar = false
+        var falharAoCancelar = false
+
+        override suspend fun cancelar(id: String): Boolean {
+            check(!falharAoCancelar)
+            val indice = demandas.indexOfFirst { it.id == id && it.status.podeCancelar() }
+            if (indice < 0) return false
+            demandas[indice] = demandas[indice].copy(status = StatusDemanda.CANCELADA)
+            return true
+        }
 
         override suspend fun registrar(demanda: Demanda) {
             check(!falharAoRegistrar)
@@ -130,4 +139,25 @@ class DemandaViewModelTest {
     }
 
     private class ViewModelSemDemanda : androidx.lifecycle.ViewModel()
+
+    @Test
+    fun cancelaDemandaERetornaResultadoPersistido() = runTest {
+        val repository = FakeDemandaRepository().apply { demandas += demanda() }
+        val viewModel = DemandaViewModel(repository)
+        var resultado: Boolean? = null
+        viewModel.cancelarDemanda("id-1") { resultado = it }
+        advanceUntilIdle()
+        assertEquals(true, resultado)
+        assertEquals(StatusDemanda.CANCELADA, repository.demandas.single().status)
+    }
+
+    @Test
+    fun falhaAoCancelarNaoInformaSucesso() = runTest {
+        val repository = FakeDemandaRepository().apply { demandas += demanda(); falharAoCancelar = true }
+        var resultado: Boolean? = null
+        DemandaViewModel(repository).cancelarDemanda("id-1") { resultado = it }
+        advanceUntilIdle()
+        assertEquals(false, resultado)
+        assertEquals(StatusDemanda.RECEBIDA, repository.demandas.single().status)
+    }
 }

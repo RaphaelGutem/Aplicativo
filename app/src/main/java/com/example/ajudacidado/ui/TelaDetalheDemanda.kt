@@ -15,20 +15,48 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.ajudacidado.domain.model.Demanda
 import androidx.compose.material3.MaterialTheme
 import com.example.ajudacidado.ui.components.AppTopBar
 import com.example.ajudacidado.ui.components.label
+import com.example.ajudacidado.ui.components.SecondaryButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TelaDetalheDemanda(
     demanda: Demanda,
-    onVoltar: () -> Unit
+    onVoltar: () -> Unit,
+    onCancelar: ((Boolean) -> Unit) -> Unit
 ) {
+    var confirmar by remember(demanda.id) { mutableStateOf(false) }
+    var cancelando by remember(demanda.id) { mutableStateOf(false) }
+    var erro by remember(demanda.id) { mutableStateOf(false) }
+    if (confirmar) {
+        AlertDialog(
+            onDismissRequest = { if (!cancelando) confirmar = false },
+            title = { Text("Cancelar esta demanda?") },
+            text = { Text("A demanda será marcada como Cancelada e continuará no histórico. Não é possível desfazer o cancelamento nesta versão.") },
+            confirmButton = {
+                TextButton(enabled = !cancelando, onClick = {
+                    cancelando = true
+                    onCancelar { sucesso ->
+                        cancelando = false
+                        confirmar = false
+                        erro = !sucesso
+                    }
+                }) { Text(if (cancelando) "Cancelando…" else "Confirmar cancelamento") }
+            },
+            dismissButton = { TextButton(enabled = !cancelando, onClick = { confirmar = false }) { Text("Manter demanda") } }
+        )
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -81,6 +109,13 @@ fun TelaDetalheDemanda(
             ) {
                 Text("Voltar")
             }
+            if (demanda.status.podeCancelar()) {
+                SecondaryButton("Cancelar demanda", { erro = false; confirmar = true }, Modifier.fillMaxWidth())
+            }
+            if (erro) Text(
+                "Não foi possível cancelar. A demanda pode ter sido atualizada; volte à lista e tente novamente.",
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = MaterialTheme.colorScheme.error
+            )
         }
     }
 }

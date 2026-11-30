@@ -23,9 +23,10 @@ import com.example.ajudacidado.ui.components.InfoCard
 import com.example.ajudacidado.ui.components.PrimaryButton
 import com.example.ajudacidado.ui.theme.VozDimens
 import com.example.ajudacidado.ui.theme.VozShapes
+import com.example.ajudacidado.domain.model.Cidadao
 
 @Composable
-fun TelaPerfil(onSair: () -> Unit) {
+fun TelaPerfil(onSair: () -> Unit, cidadao: Cidadao? = null) {
     Column(Modifier.fillMaxSize()) {
         AppTopBar(title = "Perfil")
         Column(
@@ -34,16 +35,16 @@ fun TelaPerfil(onSair: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Surface(Modifier.size(88.dp), shape = VozShapes.pill, color = MaterialTheme.colorScheme.primaryContainer) {
-                Icon(Icons.Default.PersonOutline, "Avatar de Yuri", Modifier.padding(20.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Default.PersonOutline, null, Modifier.padding(20.dp), tint = MaterialTheme.colorScheme.primary)
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Yuri", style = MaterialTheme.typography.headlineMedium)
-                Text("Cidadão demonstrativo", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(cidadao?.nome ?: "Yuri", style = MaterialTheme.typography.headlineMedium)
+                Text(cidadao?.email ?: "Cidadão demonstrativo", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             InfoCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Conta do MVP", style = MaterialTheme.typography.titleMedium)
-                    Text("Este perfil é apenas demonstrativo. Não há autenticação, edição de dados ou notificações reais nesta versão.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(if (cidadao == null) "Este perfil é apenas demonstrativo. Cadastre seu nome e e-mail pelo login para salvar um perfil local." else "Seu nome e e-mail estão salvos neste dispositivo. O login continua demonstrativo, sem autenticação real ou conta on-line.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             PrimaryButton("Sair", onSair, Modifier.fillMaxWidth())

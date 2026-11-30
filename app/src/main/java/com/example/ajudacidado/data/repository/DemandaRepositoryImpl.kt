@@ -32,6 +32,11 @@ class DemandaRepositoryImpl(
         return demandaDao.listarTodas().map { it.toDomain() }
     }
 
+    override suspend fun cancelar(id: String): Boolean = demandaDao.cancelar(
+        id, StatusDemanda.CANCELADA.name,
+        StatusDemanda.entries.filter { it.podeCancelar() }.map { it.name }
+    ) == 1
+
     private fun DemandaEntity.toDomain(): Demanda {
         return Demanda(
             id = id,

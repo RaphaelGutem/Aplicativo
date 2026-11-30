@@ -6,6 +6,7 @@ import com.example.ajudacidado.domain.model.Demanda
 import com.example.ajudacidado.domain.repository.DemandaRepository
 import com.example.ajudacidado.domain.usecase.RegistrarDemandaUseCase
 import com.example.ajudacidado.domain.usecase.ValidarDemandaUseCase
+import com.example.ajudacidado.domain.usecase.CancelarDemandaUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -47,6 +48,15 @@ class DemandaViewModel(
                 emptyList()
             }
             onResultado(demandas)
+        }
+    }
+
+    fun cancelarDemanda(id: String, onResultado: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val resultado = try { CancelarDemandaUseCase(repository)(id) }
+            catch (exception: CancellationException) { throw exception }
+            catch (_: Exception) { false }
+            onResultado(resultado)
         }
     }
 }

@@ -7,6 +7,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 object DatabaseProvider {
 
+    val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS cidadaos (id INTEGER NOT NULL, nome TEXT NOT NULL, email TEXT NOT NULL, PRIMARY KEY(id))")
+        }
+    }
+
     private val MIGRATION_1_2 = object : Migration(1, 2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             // A versão 2 foi publicada sem alteração de esquema. A migração
@@ -23,7 +29,7 @@ object DatabaseProvider {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "voz_cidadao.db"
-            ).addMigrations(MIGRATION_1_2).build().also {
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also {
                 INSTANCE = it
             }
         }

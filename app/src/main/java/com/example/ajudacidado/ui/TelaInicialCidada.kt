@@ -47,7 +47,8 @@ fun TelaInicialCidada(
     demandasRecentes: List<Demanda> = emptyList(),
     onAcompanhar: () -> Unit = {},
     onNotificacoes: () -> Unit = {},
-    onPerfil: () -> Unit = {}
+    onPerfil: () -> Unit = {},
+    nomeCidadao: String = "Yuri"
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -62,7 +63,7 @@ fun TelaInicialCidada(
         }
         item {
             Column(Modifier.padding(horizontal = VozDimens.pageHorizontal), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Olá, Yuri", style = MaterialTheme.typography.headlineLarge)
+                Text("Olá, $nomeCidadao", style = MaterialTheme.typography.headlineLarge)
                 Text("Bem-vindo ao Voz Cidadã", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Normal)
             }
         }
