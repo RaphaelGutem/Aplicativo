@@ -4,6 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,7 +46,8 @@ fun TelaInicialCidada(
     onCriarDemanda: () -> Unit,
     demandasRecentes: List<Demanda> = emptyList(),
     onAcompanhar: () -> Unit = {},
-    onNotificacoes: () -> Unit = {}
+    onNotificacoes: () -> Unit = {},
+    onPerfil: () -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -52,7 +56,7 @@ fun TelaInicialCidada(
     ) {
         item {
             Column {
-                AppTopBar(onNotifications = onNotificacoes, showAvatar = true)
+                AppTopBar(onNotifications = onNotificacoes, showAvatar = true, onProfile = onPerfil)
                 Surface(modifier = Modifier.fillMaxWidth().padding(horizontal = VozDimens.pageHorizontal).height(1.dp), color = MaterialTheme.colorScheme.outlineVariant) {}
             }
         }
@@ -89,9 +93,9 @@ fun TelaInicialCidada(
         item {
             Column(Modifier.padding(horizontal = VozDimens.pageHorizontal), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("O que você deseja fazer?", style = MaterialTheme.typography.titleLarge)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ActionCard("Nova\ndemanda", "Registre uma solicitação", Icons.Default.AddCircleOutline, true, onCriarDemanda, Modifier.weight(1f).height(210.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    ActionCard("Nova\ndemanda", "Registre uma solicitação", Icons.Default.AddCircleOutline, true, onCriarDemanda, Modifier.weight(1f).fillMaxHeight().heightIn(min = 210.dp))
+                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         ActionCard("Minhas\ndemandas", null, Icons.Default.Checklist, false, onMinhasDemandas, Modifier.fillMaxWidth().weight(1f))
                         ActionCard("Acompanhar", "Veja o andamento", Icons.Default.Timeline, false, onAcompanhar, Modifier.fillMaxWidth().weight(1f))
                     }
