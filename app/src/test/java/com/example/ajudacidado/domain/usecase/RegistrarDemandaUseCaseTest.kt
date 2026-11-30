@@ -80,4 +80,21 @@ class RegistrarDemandaUseCaseTest {
         assertFalse(resultado)
         assertEquals(0, repository.demandas.size)
     }
+
+    @Test
+    fun propagaFalhaDePersistenciaParaCamadaQueTrataErro() = runBlocking {
+        val repository = object : DemandaRepository {
+            override suspend fun registrar(demanda: Demanda) = throw IllegalStateException("banco indisponível")
+            override suspend fun buscarPorId(id: String): Demanda? = null
+            override suspend fun listarTodas(): List<Demanda> = emptyList()
+        }
+        val useCase = RegistrarDemandaUseCase(repository, ValidarDemandaUseCase())
+
+        try {
+            useCase(criarDemanda())
+            fail("A falha de persistência deve chegar à camada de apresentação")
+        } catch (exception: IllegalStateException) {
+            assertEquals("banco indisponível", exception.message)
+        }
+    }
 }

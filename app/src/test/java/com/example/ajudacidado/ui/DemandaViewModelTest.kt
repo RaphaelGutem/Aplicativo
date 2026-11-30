@@ -15,7 +15,9 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 
@@ -113,4 +115,19 @@ class DemandaViewModelTest {
 
         assertEquals(emptyList<Demanda>(), resultado)
     }
+
+    @Test
+    fun factoryCriaViewModelParaClasseConhecidaERejeitaOutraClasse() {
+        val factory = DemandaViewModelFactory(FakeDemandaRepository())
+
+        assertNotNull(factory.create(DemandaViewModel::class.java))
+        try {
+            factory.create(ViewModelSemDemanda::class.java)
+            fail("Classes desconhecidas não podem ser criadas pela factory")
+        } catch (_: IllegalArgumentException) {
+            // Caminho de erro esperado pela ViewModelProvider.Factory.
+        }
+    }
+
+    private class ViewModelSemDemanda : androidx.lifecycle.ViewModel()
 }
