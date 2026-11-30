@@ -1,0 +1,93 @@
+[
+  {
+    "name": "com.example.ajudacidado.data.repository.CidadaoRepositoryImplTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.data.repository.DemandaRepositoryImplTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.model.ModelosTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.AvaliarRetencaoDemandaUseCaseTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.CadastrarCidadaoUseCaseTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.CancelarDemandaUseCaseTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.ConversarDemandaUseCaseTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.RegistrarDemandaUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.ValidarCidadaoUseCaseTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.domain.usecase.ValidarDemandaUseCaseTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.ui.CidadaoViewModelTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.ui.DemandaViewModelTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "com.example.ajudacidado.ui.NovaDemandaViewModelTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

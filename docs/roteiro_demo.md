@@ -1,14 +1,18 @@
 # Roteiro de demonstração - Voz Cidadã
 
-1. Abrir o app e explicar que o login é demonstrativo: valida apenas campos não vazios, não autentica usuário.
-2. Tentar entrar em branco e mostrar as mensagens de validação.
-3. Informar dados de demonstração e entrar na Home.
-4. Abrir **Nova demanda** e apontar os campos obrigatórios, categoria e localização opcional.
-5. Mostrar que o botão permanece desabilitado sem título e descrição.
-6. Registrar uma demanda válida e mostrar o retorno para a lista.
-7. Demonstrar busca, filtros de categoria/status e abertura dos detalhes.
-8. Voltar à lista, encerrar e reabrir o app; acessar a lista novamente para demonstrar a persistência Room.
-9. Explicar a arquitetura: Compose/UI → ViewModel → use case/Repository → Room/DAO.
-10. Mostrar Perfil e Sair, depois “Esqueci minha senha”: demonstrar validação e o aviso de que nenhum e-mail é enviado nem senha alterada.
-11. Apresentar as evidências já registradas: 25 testes unitários, cinco instrumentados (três de UI), lint/build e CI. Distinguir a medição central de 94,68% da global de 11,32%, históricas e anteriores às novas telas.
-12. Declarar as limitações: sem autenticação real, backend ou painel administrativo; elicitação preparada sem coleta e scanner de vulnerabilidades não executado. Usar [qualidade.md](qualidade.md) e o PDF consolidado como apoio.
+Usar dados de teste. O aplicativo não envia demandas a órgão público nem autentica contas.
+
+1. Abrir pelo launcher: mostrar ícone/splash e login demonstrativo; tentar campos vazios, depois entrar com dados de demonstração.
+2. Se o perfil local ainda não existir, usar Cadastre-se, validar nome/e-mail e salvar. Se já existir, mostrar Perfil; não apagar dados para repetir cadastro. Voltar e entrar na Home.
+3. Abrir Nova demanda. Sem backend configurado, mostrar o aviso honesto e o formulário funcional. Em Sobre o assistente, mostrar indisponibilidade; não prometer resposta de IA.
+4. Demonstrar bloqueio com título/descrição em branco. Preencher relato identificado como teste e categoria; local é opcional. Confirmar Registrar demanda.
+5. Na lista, localizar o registro, combinar busca/filtros, abrir detalhes e retornar.
+6. Nos detalhes de demanda ativa, abrir Cancelar demanda, primeiro dispensar e depois confirmar. Mostrar estado Cancelada e ausência de novo cancelamento. Avisar sobre exclusão definitiva após24h verificadas e possível atraso do Android.
+7. Encerrar/reabrir e conferir perfil/demanda persistidos. Não adiantar relógio real nem tentar esperar24h na apresentação: os limites são demonstrados pelos testes com relógio injetado.
+8. Mostrar Redefinição demonstrativa e feedback de que não envia e-mail nem altera senha.
+9. Explicar os três módulos funcionais e o caminho Compose → ViewModel → Use Cases/Repository → Room4, com migrações preservadas e Worker para limpeza.
+10. Apresentar resultados:60 unitários e23 instrumentados locais; cobertura central93,05% e global17,03%; JMeter200 consultas/zero erros/p95 de10ms na SQLite desktop, sem atribuir esse tempo à UI Android.
+11. Abrir a [CI verificada](https://github.com/YuriHr3/Ajuda_Cidadao/actions/runs/46519655778): dois jobs aprovados,23 instrumentados no Android15/API35. Usar [qualidade.md](qualidade.md), o PDF de oito páginas e [rastreabilidade](rastreabilidade.md).
+12. Declarar limites: backend/provedor IA ausente; coleta real com usuários pendente; scanner não concluído por falha NVD; sem autenticação real, TalkBack manual ou latência UI cronometrada.
+
+Somente quando existir serviço real configurado: consentir no chat, conversar, revisar/corrigir proposta e confirmar registro. Hoje esse fluxo foi verificado com serviço controlado em teste E2E; não há demonstração de IA real disponível. Papéis da equipe: [equipe.md](equipe.md).

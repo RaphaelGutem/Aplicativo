@@ -1,0 +1,9 @@
+{
+  "amostras": 200,
+  "falhas": 0,
+  "p95_ms": 10,
+  "max_ms": 253,
+  "duracao_s": 1.0,
+  "throughput_consultas_s": 200.0,
+  "escopo": "SQL da listagem em SQLite desktop, schema Room 4, fixture de 100 demandas; não mede UI Android, IA ou API"
+}

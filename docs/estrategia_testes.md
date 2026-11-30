@@ -1,54 +1,64 @@
 # Estratégia de testes e técnicas de caixa-preta
 
-Consolidação em 30/11/2026 das evidências já executadas. Não houve nova execução de testes da aplicação nesta etapa documental.
+Atualização de 30/11/2026 na branch feat/conformidade-academica-chat. Os resultados abaixo são execuções locais reais; CI remoto é registrado separadamente.
 
-## Pirâmide aplicada
+## Pirâmide e isolamento
 
-- **Unitários:** modelos, validação, registro, repository e ViewModel com Fakes.
-- **Integração:** DAO Room in-memory, executado no emulador via runner ADB.
-- **UI instrumentada:** três testes Compose em `FluxosUiInstrumentedTest.kt`, com Repository fake para isolar os fluxos. Não equivalem a um teste de ponta a ponta com Room real.
-- **Fluxo prático com Room real:** roteiro por ADB no emulador, com capturas de login, cadastro, lista, detalhes e reinício.
+- Unitários: Domain, Repositories, ViewModels e regras autorais do DAO, com Fakes para isolar acesso a dados/serviço.
+- Integração: Room em memória e arquivos SQLite reais isolados; migrações, transações, perfil, cancelamento, retenção e reabertura.
+- UI isolada: Compose com Repository fake, útil para validação e feedback; não é chamada de E2E de banco.
+- E2E: FluxosRoomE2ETest liga telas, ViewModels, casos de uso, Repositories e arquivo Room real. Cobre perfil, login demonstrativo, registro, busca/filtros, detalhes, cancelamento e dados após reabertura.
+- Contrato de IA: transporte/serviço controlados explicitamente em teste. Não há backend/provedor configurado nem avaliação de modelo real.
+- Não funcional: JMeter/JDBC contra fixture SQLite derivada do schema Room exportado, não contra o banco do cidadão.
 
-Último resultado comprovado: **25 testes unitários e 5 instrumentados aprovados**, incluindo três de UI, um DAO e um de contexto Android. `testDebugUnitTest`, `lintDebug`, `assembleDebug` e `assembleDebugAndroidTest` passaram; ver [ui-acessibilidade.md](evidencias/ui-acessibilidade.md), entrega `763c710`. O teste de busca/filtros não foi incluído nos três testes Compose; não se presume cobertura por existir um cenário Gherkin.
+Fontes nos source sets app/src/test e app/src/androidTest; índices em tests/unit e tests/integration. JMeter e seus scripts em tests/non-functional. Nenhum código Android foi duplicado para criar uma estrutura artificial.
 
-## Particionamento de equivalência e limites
+## Resultado local
 
-| Regra | Classes de equivalência | Casos executados |
+| Verificação | Resultado |
+|---|---|
+| Unitários | 60 aprovados, zero falhas/erros/ignorados |
+| Instrumentados Android 17/API37 | 23 aprovados, zero falhas; inclui dois E2E com Room real |
+| Lint / APK Debug / APK de testes | Aprovados; lint zero erros, 18 avisos |
+| Gate central | checkCoreCoverage exige >=70%, com dados/classes não vazios |
+| JMeter | 200 consultas, 10 threads, zero falhas; p95 10ms, máximo253ms |
+
+Instrumentação: [saída real](evidencias/auditoria/instrumentacao.txt). Métricas/contadores e XMLs: [auditoria](evidencias/auditoria/). Carga: [JTL e resumo](evidencias/carga/). Capturas mostram o modo manual e a indisponibilidade do assistente no app padrão.
+
+A primeira execução E2E teve um seletor ambíguo entre item de menu e status da linha; foi restringido ao popup e reexecutado. O primeiro CI com emulador de tela menor encontrou uma assertion em elemento abaixo da dobra; o teste passou a rolar até a ação e usar o Perfil da navegação fixa. Não foram removidas assertions nem ignorados testes para obter aprovação.
+
+## EP e BVA aplicados
+
+A matriz [rastreabilidade.md](rastreabilidade.md) define CT-01 a CT-10, CT-NF-01 e CT-Q-01 a CT-Q-03, ligando RF/US/RN à implementação e classes de teste.
+
+| Entrada/regra | Equivalências | Limites/oráculo |
 |---|---|---|
-| Título | Válido não vazio; inválido vazio; inválido apenas espaços | Unitários e tela de cadastro desabilitada sem preenchimento |
-| Descrição | Válida não vazia; inválida vazia; inválida apenas espaços | Unitários e tela de cadastro desabilitada sem preenchimento |
-| Localização | Nula/vazia; texto válido | Unitários e cadastro real |
-| Busca | Título correspondente; título inexistente | Implementação e cenário Gherkin; sem teste UI automatizado específico |
+| Título e descrição | Não branco válido; vazio e espaços inválidos | 0/1 caractere e Unicode; não persistir inválido |
+| Localização | Ausente/vazia ou informada | Vazia vira null; nenhuma localização gerada |
+| Perfil | Nome/e-mail válidos, inválidos e perfil já existente | Nome0/1/brancos; preservar perfil anterior |
+| Consulta | Título encontra/não encontra; filtros compatíveis/incompatíveis | Lista e detalhe reais; data decrescente |
+| Cancelamento | Três estados ativos/três terminais; confirmar/dispensar | Banco e data, não só retorno booleano |
+| Retenção | Cancelada/Recusada e todos os demais estados | 24h−1ms, 24h, 24h+1ms; tempo monotônico também deve vencer |
+| Chat | Histórico válido/inválido, ausência/falha/resposta inválida | 1/4000/4001 caracteres;20/21 mensagens; não chamar serviço inválido |
+| Registro pendente | Novo envio versus retry após falha | Um callback durante pendência; retry liberado |
 
-Os limites executados são comprimento zero e cadeia composta apenas por espaços. Não existem limites máximos de texto no produto; portanto, não se declara análise de máximo sem uma regra de negócio correspondente.
+Não há máximo de texto no formulário manual; não se inventou um limite de negócio para fabricar BVA. Os limites de chat são de transporte. Relógio civil adiantado, recuo, reboot simulado, repetição e valores extremos da retenção também são exercitados.
 
-## Casos de caixa-preta e rastreabilidade
+## Cobertura e reprodutibilidade
 
-Matriz adaptada do commit `6e7a8f5`, sem importar as afirmações antigas de cobertura/CI. Os dados de teste não representam demandas reais de cidadãos.
-
-| ID | Entrada/ação e resultado esperado | Evidência já existente e situação |
+| Escopo final | Linhas | Percentual |
 |---|---|---|
-| CP-01 | Registrar título e descrição válidos; persistir e listar como Recebida | Teste Compose `cadastroBloqueiaBrancosESalvaDemandaQueAbreEmDetalhes` com fake; fluxo Room real em [cadastro-valido.png](evidencias/ui-captures/cadastro-valido.png) e [listagem.png](evidencias/ui-captures/listagem.png). Aprovado. |
-| CP-02 | Deixar obrigatórios vazios; registrar permanece desabilitado | Mesmo teste Compose e [cadastro-inicial.png](evidencias/ui-captures/cadastro-inicial.png). Aprovado. |
-| CP-03 | Título/descrição só com espaços; não persistir | `ValidarDemandaUseCaseTest`, `RegistrarDemandaUseCaseTest` e `DemandaViewModelTest`; descrição em branco também no teste Compose. Aprovado nos cenários implementados. |
-| CP-04 | Consultar a demanda após registrar; lista contém o registro | Teste Compose com fake e [listagem.png](evidencias/ui-captures/listagem.png) com Room real. Aprovado. |
-| CP-05 | Selecionar demanda, ler detalhes e retornar à lista | Teste Compose e [detalhes.png](evidencias/ui-captures/detalhes.png). Aprovado. |
-| CP-06 | Encerrar/reabrir app, entrar e consultar; manter demanda | Roteiro real documentado em [ui-acessibilidade.md](evidencias/ui-acessibilidade.md) e [persistencia.png](evidencias/ui-captures/persistencia.png). Observado; não automatizado pelo teste Compose. |
-| CP-07 | Tentar escolher categoria/status fora dos enums | UI não oferece valores arbitrários; caso não executado. Isso não prova resistência a corrupção de banco ou entrada externa. |
+| Central | 241/259 | 93,05% |
+| Global Debug incluído | 267/1568 | 17,03% |
 
-As imagens isoladas mostram estados; as afirmações de execução vêm dos testes e do roteiro registrado. [`features/demandas.feature`](features/demandas.feature) contém especificações BDD, não testes Cucumber executados.
+Escopo central explícito: Domain/model e use cases, implementações de Repository, todos os ViewModels/factories e helpers autorais de DemandaDao. Implementações Room _Impl geradas são excluídas somente desse escopo; infraestrutura Android, transporte HTTPS, Worker e Compose permanecem fora da definição de serviços centrais. O relatório global inclui UI/tema e Room gerado, excluindo R, BuildConfig e testes conforme a configuração versionada.
 
-## Cobertura
+A medição histórica89/94 (94,68%) e98/866 (11,32%) pertence ao commit6e1038c, antes das extensões; não é comparada como se denominadores fossem iguais. A auditoria ampliou o escopo e guardou os contadores atuais. Não se alega70% da aplicação inteira.
 
-JaCoCo 0.8.14 foi configurado na entrega `6e1038c`. Última medição comprovada, anterior à UI adicionada posteriormente:
+Execução: ./gradlew testDebugUnitTest jacocoCoreCoverageReport jacocoTestDebugUnitTestReport checkCoreCoverage. O script docs/registrar_metricas.py extrai contadores XML, quantidade de testes, linhas físicas e badge local; recusa relatórios vazios.
 
-| Tarefa | Escopo | Linhas cobertas/total | Percentual |
-|---|---|---|---|
-| `jacocoCoreCoverageReport` | Modelos/use cases do domínio, implementação do Repository e `DemandaViewModel*`, incluindo factory/coroutines | 89/94 | **94,68%** |
-| `jacocoTestDebugUnitTestReport` | Classes Debug incluídas no relatório global, inclusive UI/tema e código Room gerado | 98/866 | **11,32%** |
+## Não funcional e limites
 
-HTML/XML são gerados em `app/build/reports/jacoco/<tarefa>/`; configuração versionada em `app/build.gradle.kts`. Os relatórios locais foram consultados neste fechamento, sem executar novamente o JaCoCo. Os dois percentuais têm denominadores diferentes: a meta de 70% central foi superada na medição registrada, não no conjunto global. Não se declara que a adição de testes UI recalculou esses números.
+JMeter5.6.3/SQLite JDBC3.54.1.0, 100 demandas de fixture,10 threads×20 consultas. Cada amostra verifica100 linhas, ordenação e duração até2s; analisador exige zero falhas e p95<=2s. Mede SQL desktop, não renderização Android ou backend. O OWASP Dependency-Check13.0.0 falhou na atualização NVD por chave inválida/ausente; não houve scan concluído ou resultado de CVEs. A alternativa JMeter atende ao teste não funcional previsto no PDF.
 
-## Limitações conhecidas
-
-Não há coleta de usabilidade com participantes, scanner de vulnerabilidades, teste de carga, teste manual com TalkBack ou cobertura automatizada completa de busca/filtros, teclado e dispositivos. Ver [qualidade.md](qualidade.md) e os relatórios específicos em `docs/evidencias/`. Nenhuma dessas atividades é apresentada como executada.
+Não houve coleta com usuários, TalkBack manual ou chamada a modelo de IA real. A atribuição da equipe foi fornecida pelo solicitante em equipe.md. Metas de tempo de UI e ausência de vulnerabilidades críticas continuam sem comprovação. Demonstração e arguição precisam de participação humana.

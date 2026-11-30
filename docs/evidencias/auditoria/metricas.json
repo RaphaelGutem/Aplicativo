@@ -1,0 +1,25 @@
+{
+  "data_cliente": "2026-11-30",
+  "cobertura": {
+    "jacocoCoreCoverageReport": {
+      "cobertas": 241,
+      "total": 259,
+      "percentual": 93.05
+    },
+    "jacocoTestDebugUnitTestReport": {
+      "cobertas": 267,
+      "total": 1568,
+      "percentual": 17.03
+    }
+  },
+  "unitarios": {
+    "tests": 60,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linhas_fisicas_kotlin": 2336,
+  "defeitos_produto_registrados_nesta_auditoria": 1,
+  "densidade_observada_por_kloc": 0.428,
+  "metodo_densidade": "Um defeito de produto confirmado por inspeção e regressão (envio duplicado); linhas físicas Kotlin incluindo comentários/imports. Não é inventário histórico nem estimativa de defeitos desconhecidos."
+}

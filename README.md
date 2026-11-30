@@ -8,6 +8,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Interface-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
 ![Room](https://img.shields.io/badge/Persist%C3%AAncia-Room-59666C?style=for-the-badge)
+[![Cobertura central medida](docs/evidencias/auditoria/cobertura-central.svg)](docs/evidencias/auditoria/metricas.json)
 ![Status](https://img.shields.io/badge/Projeto-MVP%20em%20desenvolvimento-orange?style=for-the-badge)
 
 [Sobre](#sobre-o-projeto) · [Problema](#problema) · [Solução](#solução) · [Funcionalidades](#funcionalidades) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Executar](#como-executar) · [Testes](#testes-e-ci) · [Documentação](#documentação) · [Roadmap](#roadmap)
@@ -53,6 +54,7 @@ A aplicação registra título, descrição, categoria e localização opcional,
 - **Detalhamento:** visualização dos dados de uma demanda selecionada.
 - **Cancelamento persistente:** nos detalhes, exige confirmação e registra o status e sua data. Permitido em Recebida, Em análise e Em andamento; Resolvida, Recusada e Cancelada não podem ser canceladas. Não há desfazer.
 - **Status e filtros:** Recebida, Em análise, Em andamento, Resolvida, Recusada e Cancelada. Canceladas continuam visíveis na lista e podem ser filtradas por status.
+- **Nova demanda e assistente preparado:** formulário manual funcional; contrato/cliente HTTPS, consentimento e revisão editável para integração futura. Sem backend configurado, o app explica a indisponibilidade e não inventa respostas. Conversa não grava no Room: somente a confirmação do formulário persiste. [Contrato e limites](docs/ia-conversacional.md).
 - **Retenção de 24 horas:** somente Canceladas e Recusadas são excluídas permanentemente depois do prazo. WorkManager executa a limpeza em segundo plano e ela também ocorre antes das consultas ao Room. Não depende de timer na tela. A execução pode atrasar por restrições do Android ou cautela com o relógio; veja [regras e limites da retenção](docs/evidencias/retencao-demandas.md).
 
 ### Fora do escopo atual / planejado
@@ -66,7 +68,7 @@ A aplicação registra título, descrição, categoria e localização opcional,
 - Notificações.
 - Mapeamento geográfico.
 - Dashboard de indicadores.
-- Recursos de Inteligência Artificial.
+- Serviço real de IA conversacional: integração Android preparada, backend/provedor ainda ausentes.
 
 Os itens planejados não são considerados funcionalidades implementadas. O perfil local não é uma conta on-line, não valida identidade ou propriedade do e-mail e não associa demandas a usuários autenticados. Todos os registros pertencem à instalação local.
 
@@ -125,6 +127,8 @@ flowchart TD
 - **Domain:** modelos, interfaces de repositório e casos de uso.
 - **Data:** implementação de repositórios e acesso aos dados.
 - **Room:** banco local, entidades e DAO.
+
+São três módulos funcionais (perfil, registro e acompanhamento) em um módulo Gradle. O chat preparado usa `NovaDemandaViewModel` → `ConversarDemandaUseCase` → `AssistenteHttp`; não acessa o Repository de persistência. A revisão confirma pelo cadastro já existente. [Arquitetura e equivalência das pastas acadêmicas](docs/arquitetura.md).
 
 O perfil usa `CidadaoViewModel` → `CadastrarCidadaoUseCase`/`CidadaoRepository` → Room. A validação fica no domínio e o perfil é observado por Flow. O cancelamento usa `DemandaViewModel` → `CancelarDemandaUseCase` → Repository/DAO: o caso de uso verifica o estado e o SQL faz um `UPDATE` condicional, impedindo transições concorrentes de estados terminais. Não há exclusão no cancelamento.
 
@@ -186,53 +190,42 @@ O cadastro é acessado pelo link **Cadastre-se** do login. Após salvar o perfil
 
 ## Testes e CI
 
-O workflow do GitHub Actions está configurado para executar verificações do projeto.
+[![CI](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg)](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml)
 
-Verificações utilizadas:
+Validação de 30/11/2026 do código `7e11990`. A badge de cobertura acima é uma medição local datada, extraída do XML JaCoCo; a badge CI é o status dinâmico do GitHub.
 
-- Testes unitários: `testDebugUnitTest`
-- Android Lint: `lintDebug`
-- Build de debug: `assembleDebug`
+| Verificação executada | Resultado |
+|---|---|
+| `testDebugUnitTest` | **60 aprovados**, zero falhas/erros/skips |
+| `lintDebug` | Zero erros, 18 avisos |
+| `assembleDebug` e `assembleDebugAndroidTest` | Aprovados |
+| Instrumentação ADB, Android17/API37, Pixel_9_Pro | **23/23 aprovados** |
+| JaCoCo central | **93,05% (241/259 linhas)** |
+| JaCoCo global | **17,03% (267/1568 linhas)** |
+| `checkCoreCoverage` | Gate >=70% central aprovado |
+| JMeter, SQL/SQLite desktop | 200 consultas, zero erros, p95=10ms |
+| [CI remota46519655778](https://github.com/YuriHr3/Ajuda_Cidadao/actions/runs/46519655778) | Ambos os jobs aprovados, inclusive23 instrumentados no Android15/API35 |
 
-![CI](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg)
+O central inclui domínio, Use Cases, Repository, todos os ViewModels e DAO autoral. O global inclui também UI/tema e código gerado; os percentuais **não** representam o mesmo escopo. A medição histórica94,68%/11,32% tinha menos código e não é usada como cobertura atual. [Contadores originais e metodologia](docs/estrategia_testes.md).
 
-Para executar localmente a partir da raiz do projeto:
+Execução local na raiz (no Windows usar `.\\gradlew.bat`):
 
 ```bash
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+./gradlew jacocoCoreCoverageReport jacocoTestDebugUnitTestReport checkCoreCoverage
+./gradlew connectedDebugAndroidTest
+git diff --check
 ```
 
-No Windows:
+Instrumentados requerem emulador/dispositivo. Há testes Compose com Repository fake e **dois E2E UI → ViewModel → Use Case → Repository → Room de arquivo real** em banco isolado, sem apagar dados do app instalado. Um E2E usa serviço conversacional controlado, identificado como teste, e verifica ausência de gravação antes da confirmação; isso não comprova IA real.
 
-```powershell
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
-```
+As regras incluem validação/normalização de perfil e relato, filtros/detalhes, cancelamento/concorrência, retenção24h±1ms e mudança de estado/relógio/reboot, migrações, Worker, erros e limites do chat. [Rastreabilidade EP/BVA](docs/rastreabilidade.md).
 
-Com emulador/dispositivo, a suíte instrumentada pode ser executada por `connectedDebugAndroidTest`. A validação desta extensão também utiliza o runner ADB diretamente para manter o app instalado. Os testes Room usam bancos de teste isolados; os testes Compose usam Repository fake.
+A CI dispara em push de qualquer branch, pull_request com base main e execução manual. Jobs: unitários/lint/build/JaCoCo/gate e instrumentação API35; relatórios e APK são preservados como artefatos. Não há CD/deploy. [Configuração e execução real](docs/evidencias/ci-cd.md).
 
-### Resultados e limites da evidência
+Carga JMeter usa schema Room exportado,100 registros sintéticos,10 usuários x20 consultas e SQL do DAO. Mede SQLite/JDBC desktop, **não** renderização Android ou backend/IA. [Método reproduzível](tests/non-functional/README.md) e [resultados](docs/evidencias/carga/resumo.json). Tentativa de OWASP Dependency-Check parou na atualização NVD por chave ausente/inválida: nenhum scanner de CVEs foi concluído.
 
-Validação da extensão de retenção em 30/11/2026:
-
-| Verificação | Resultado comprovado |
-|---|---|
-| `testDebugUnitTest` | **47 testes aprovados**, zero falhas/erros |
-| `lintDebug` | Sucesso: zero erros, 19 avisos não bloqueantes |
-| `assembleDebug` e `assembleDebugAndroidTest` | Sucesso |
-| `git diff --check` | Sem erros |
-| Instrumentação via ADB, Pixel_9_Pro / Android 17 | **16 testes aprovados** (`OK (16 tests)`) |
-
-Os testes cobrem validação e normalização do perfil, preservação de perfil existente, ViewModels, Repository, confirmação e atualização visual do cancelamento, restrição de estados e persistência. A retenção acrescenta testes de limites de 24 horas, alterações do relógio, reboot simulado, checkpoints repetidos, migração 3→4, mudança de estado, exclusão definitiva/reabertura e Worker com sucesso/retry/cancelamento. Na UI, dispensar a confirmação mantém a demanda intacta.
-
-No aplicativo instalado no emulador, foram verificados o cadastro, a exibição do perfil, a confirmação e o cancelamento. Após encerrar o processo e reabrir o app, nome/e-mail continuaram disponíveis e a demanda permaneceu na lista e nos detalhes como Cancelada, sem oferecer novo cancelamento. As capturas foram inspecionadas visualmente; isso não substitui teste com usuários ou TalkBack.
-
-Relatórios unitários/lint ficam em `app/build/reports/`; a saída instrumentada desta execução está versionada em [`docs/evidencias/retencao-demandas/instrumentacao.txt`](docs/evidencias/retencao-demandas/instrumentacao.txt). Capturas anteriores de cadastro/cancelamento estão em [`docs/evidencias/cadastro-cancelamento/`](docs/evidencias/cadastro-cancelamento/).
-
-Os resultados específicos da regra de retenção estão em [retencao-demandas.md](docs/evidencias/retencao-demandas.md). Os cenários de 24 horas usam relógio injetado em bancos isolados, sem adiantar o relógio real do dispositivo.
-
-A medição histórica de JaCoCo na entrega `6e1038c` foi **94,68% central (89/94 linhas)** e **11,32% global (98/866)**. São escopos diferentes e anteriores a esta extensão; os novos fluxos não estão incluídos nessa medição. Não se apresenta esse percentual como cobertura atual da aplicação inteira. Configuração e relatórios: `jacocoCoreCoverageReport` e `jacocoTestDebugUnitTestReport`, em `app/build/reports/jacoco/`.
-
-O CI executa testes unitários, lint e build em push/PR para `main`. Não executa instrumentados, scanner ou distribuição automática. Execuções remotas históricas verificadas estão em [`ci-cd.md`](docs/evidencias/ci-cd.md); não representam uma execução nova desta branch.
+Evidências atuais: [métricas/XML](docs/evidencias/auditoria/), [instrumentação](docs/evidencias/auditoria/instrumentacao.txt), [capturas reais](docs/evidencias/auditoria/nova-demanda-manual.png). Registros de versões anteriores permanecem identificados no [índice](docs/evidencias/README.md).
 
 ### Limitações conhecidas
 
@@ -241,7 +234,8 @@ O CI executa testes unitários, lint e build em push/PR para `main`. Não execut
 - Cancelamento é local, sem envio a órgão público e sem autorização por usuário; não equivale a atendimento oficial.
 - Não há interface de recusa administrativa; a retenção de `RECUSADA` é aplicada aos registros nesse estado, sem criar um novo fluxo administrativo.
 - O Android não garante execução no instante exato das 24 horas. Após reboot, o tempo desligado e o intervalo sem checkpoint anterior são desconsiderados por cautela; isso pode atrasar a exclusão. Não há fonte de horário remoto confiável no MVP.
-- Instrumentos de elicitação preparados, mas sem coleta real com usuários. Scanner de vulnerabilidades e teste manual com TalkBack não executados.
+- Personas hipotéticas e benchmarking documental aplicados; instrumentos de coleta preparados, mas **sem coleta real com usuários**. Scanner não concluído (atualização NVD falhou); TalkBack manual e latência UI não medidos.
+- Backend/provedor de IA ausentes: não há resposta de modelo real. URL HTTPS pública é a única configuração do cliente; chave de provedor deve ficar no servidor. Não habilitar endpoint público sem autenticação, limitação de uso e política de privacidade; [integração preparada](docs/ia-conversacional.md).
 - Aviso conhecido do build: AGP 9.2.1 testado até compile SDK 37.0, enquanto o projeto usa 37.1.
 
 ## Documentação
@@ -252,7 +246,12 @@ Documentos acadêmicos e técnicos disponíveis no repositório:
 - [`docs/elicitation/`](docs/elicitation/) — protocolo, instrumento e modelos vazios para coleta de feedback.
 - [`docs/features/demandas.feature`](docs/features/demandas.feature) — cenários de comportamento em Gherkin.
 - [`docs/estrategia_testes.md`](docs/estrategia_testes.md) — estratégia de testes.
-- [`docs/qualidade.md`](docs/qualidade.md) — consolidação histórica da base `3d58516`; o escopo ampliado desta branch está descrito neste README.
+- [`docs/qualidade.md`](docs/qualidade.md) e [PDF de oito páginas](docs/relatorio-qualidade-voz-cidada.pdf) — relatório atualizado, metas, resultados e limites.
+- [`docs/historias_usuario.md`](docs/historias_usuario.md) e [`docs/features/chat.feature`](docs/features/chat.feature) — seis histórias, aceite e cenários; não há runner Cucumber executado.
+- [`docs/rastreabilidade.md`](docs/rastreabilidade.md) — requisitos, testes EP/BVA, defeito corrigido e densidade observada.
+- [`docs/conformidade-academica.md`](docs/conformidade-academica.md) — lacunas iniciais e relatório final de conformidade.
+- [`docs/uso_ia_qualidade.md`](docs/uso_ia_qualidade.md) — apoio efetivamente realizado com IA, evidências e limites.
+- [`docs/equipe.md`](docs/equipe.md) — papéis confirmados pelos integrantes via solicitante.
 - [`docs/perguntas_defesa.md`](docs/perguntas_defesa.md) — apoio à apresentação e defesa.
 - [`docs/roteiro_demo.md`](docs/roteiro_demo.md) — roteiro para demonstração.
 - [`docs/evidencias/`](docs/evidencias/) — evidências e registros de validação, quando disponíveis.
@@ -274,7 +273,10 @@ Consulte os próprios documentos para identificar o que foi executado, o que pos
 - [x] Limpeza persistente de Canceladas e Recusadas após 24 horas verificadas.
 - [x] Redefinição de senha demonstrativa.
 - [x] Home.
-- [x] Testes unitários e workflow inicial de CI.
+- [x] Testes unitários, integração/Room e E2E; gate central >=70% e CI com instrumentação.
+- [x] Carga SQL/JMeter e evidência reproduzível.
+- [x] Cliente/contrato do assistente, consentimento e revisão antes de persistir.
+- [ ] Backend/provedor, autenticação e validação de IA real.
 - [ ] Finalizar redesign visual das telas do MVP.
 - [ ] Backend e persistência remota.
 - [ ] Autenticação real.
@@ -284,7 +286,8 @@ Consulte os próprios documentos para identificar o que foi executado, o que pos
 - [ ] Notificações.
 - [ ] Mapeamento geográfico.
 - [ ] Dashboard e indicadores.
-- [ ] Ampliação da cobertura e refinamento de testes.
+- [ ] Testes manuais com usuários/TalkBack e cronometração de UI.
+- [ ] Varredura de dependências com base NVD disponível.
 
 ## Equipe
 
