@@ -37,6 +37,7 @@ class DemandaViewModelTest {
     }
 
     private class FakeDemandaRepository : DemandaRepository {
+        override suspend fun limparExpiradas() = 0
         val demandas = mutableListOf<Demanda>()
         var falharAoRegistrar = false
         var falharAoListar = false

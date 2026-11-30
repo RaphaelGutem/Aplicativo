@@ -43,7 +43,7 @@ fun TelaDetalheDemanda(
         AlertDialog(
             onDismissRequest = { if (!cancelando) confirmar = false },
             title = { Text("Cancelar esta demanda?") },
-            text = { Text("A demanda será marcada como Cancelada e continuará no histórico. Não é possível desfazer o cancelamento nesta versão.") },
+            text = { Text("A demanda será marcada como Cancelada e ficará disponível por pelo menos 24 horas. Depois, será excluída permanentemente na limpeza automática. Não é possível desfazer o cancelamento nesta versão.") },
             confirmButton = {
                 TextButton(enabled = !cancelando, onClick = {
                     cancelando = true
@@ -94,6 +94,11 @@ fun TelaDetalheDemanda(
                     Text("Prioridade: ${demanda.prioridade.label()}")
 
                     Text("Status: ${demanda.status.label()}")
+
+                    if (demanda.status == com.example.ajudacidado.domain.model.StatusDemanda.CANCELADA ||
+                        demanda.status == com.example.ajudacidado.domain.model.StatusDemanda.RECUSADA) {
+                        Text("Exclusão automática após 24 horas neste estado. A execução pode ser adiada pelo Android.", style = MaterialTheme.typography.bodySmall)
+                    }
 
                     Text(
                         "Localização: ${

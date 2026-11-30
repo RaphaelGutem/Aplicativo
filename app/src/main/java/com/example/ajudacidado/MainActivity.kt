@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import com.example.ajudacidado.data.local.DatabaseProvider
 import com.example.ajudacidado.data.repository.DemandaRepositoryImpl
+import com.example.ajudacidado.data.time.RelogioAndroid
 import com.example.ajudacidado.domain.model.Demanda
 import com.example.ajudacidado.domain.model.Prioridade
 import com.example.ajudacidado.domain.model.StatusDemanda
@@ -48,7 +49,7 @@ class MainActivity : ComponentActivity() {
         val database = DatabaseProvider.getDatabase(this)
 
         val repository = DemandaRepositoryImpl(
-            database.demandaDao()
+            database.demandaDao(), RelogioAndroid(this)
         )
 
         val factory = DemandaViewModelFactory(repository)

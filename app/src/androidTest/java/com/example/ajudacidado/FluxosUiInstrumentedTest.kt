@@ -149,6 +149,7 @@ class FluxosUiInstrumentedTest {
     }
 
     private class RepositorioDeTeste : DemandaRepository {
+        override suspend fun limparExpiradas() = 0
         val demandas = mutableListOf<Demanda>()
         override suspend fun registrar(demanda: Demanda) { demandas += demanda }
         override suspend fun buscarPorId(id: String) = demandas.firstOrNull { it.id == id }

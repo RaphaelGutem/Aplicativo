@@ -9,7 +9,7 @@ import com.example.ajudacidado.data.local.dao.CidadaoDao
 
 @Database(
     entities = [DemandaEntity::class, CidadaoEntity::class],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
