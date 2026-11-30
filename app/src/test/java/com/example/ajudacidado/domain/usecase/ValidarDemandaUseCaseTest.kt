@@ -45,4 +45,14 @@ class ValidarDemandaUseCaseTest {
     fun deveRejeitarDemandaComTituloEmBranco() {
         assertFalse(validarDemanda(criarDemanda(titulo = "   ")))
     }
+
+    @Test
+    fun deveRejeitarDemandaComDescricaoSomenteComQuebrasELacunas() {
+        assertFalse(validarDemanda(criarDemanda(descricao = " \n\t ")))
+    }
+
+    @Test
+    fun deveAceitarTituloEDescricaoNoMenorTamanhoUtil() {
+        assertTrue(validarDemanda(criarDemanda(titulo = "A", descricao = "B")))
+    }
 }

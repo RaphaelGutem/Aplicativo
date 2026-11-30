@@ -69,4 +69,19 @@ class DemandaRepositoryImplTest {
 
         assertEquals(listOf(recente, antiga), repository.listarTodas())
     }
+
+    @Test
+    fun preservaValoresDeEnumELocalizacaoNulaNaConversao() = runBlocking {
+        val repository = DemandaRepositoryImpl(FakeDemandaDao())
+        val original = demanda(id = "critica", dataCriacao = 7L).copy(
+            categoria = Categoria.MEIO_AMBIENTE,
+            prioridade = Prioridade.CRITICA,
+            status = StatusDemanda.CONCLUIDA,
+            localizacao = null
+        )
+
+        repository.registrar(original)
+
+        assertEquals(original, repository.buscarPorId("critica"))
+    }
 }
