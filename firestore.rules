@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function relato(d) {
+      return d is map
+        && d.keys().hasAll(['titulo','descricao','categoria','prioridade','status','localizacao','dataCriacao','dataAlteracaoStatus'])
+        && d.keys().hasOnly(['titulo','descricao','categoria','prioridade','status','localizacao','dataCriacao','dataAlteracaoStatus'])
+        && d.titulo is string && d.titulo.matches('(?s).*\\S.*')
+        && d.descricao is string && d.descricao.matches('(?s).*\\S.*')
+        && d.categoria in ['INFRAESTRUTURA','SAUDE','EDUCACAO','SEGURANCA','MEIO_AMBIENTE','MOBILIDADE','ILUMINACAO_PUBLICA','SANEAMENTO','OUTROS']
+        && d.prioridade in ['BAIXA','MEDIA','ALTA','CRITICA']
+        && d.status in ['RECEBIDA','EM_ANALISE','EM_ANDAMENTO','CONCLUIDA','RECUSADA','CANCELADA']
+        && (d.localizacao == null || d.localizacao is string)
+        && d.dataCriacao is int
+        && (d.dataAlteracaoStatus == null || d.dataAlteracaoStatus is int);
+    }
+    function documento(uid, id) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['id','ownerUid','versao','mutacao','atualizadoEm','excluida','dados'])
+        && d.keys().hasOnly(['id','ownerUid','versao','mutacao','atualizadoEm','excluida','dados'])
+        && d.id == id && d.ownerUid == uid
+        && d.versao is int && d.versao > 0
+        && d.mutacao is string && d.mutacao.size() > 0 && d.mutacao.size() <= 128
+        && d.atualizadoEm == request.time
+        && d.excluida is bool
+        && ((d.excluida && d.dados == null) || (!d.excluida && relato(d.dados)));
+    }
+    match /users/{uid}/demands/{id} {
+      allow read: if dono(uid);
+      allow create: if dono(uid) && documento(uid, id) && request.resource.data.versao == 1;
+      allow update: if dono(uid) && documento(uid, id)
+        && resource.data.ownerUid == uid && resource.data.id == id
+        && request.resource.data.versao == resource.data.versao + 1
+        && request.resource.data.mutacao != resource.data.mutacao
+        && (!resource.data.excluida || request.resource.data.excluida)
+        && (request.resource.data.excluida || (
+          request.resource.data.dados.dataCriacao == resource.data.dados.dataCriacao
+          && ((request.resource.data.dados.status == resource.data.dados.status
+              && request.resource.data.dados.dataAlteracaoStatus == resource.data.dados.dataAlteracaoStatus)
+            || (request.resource.data.dados.status == 'CANCELADA'
+              && resource.data.dados.status in ['RECEBIDA','EM_ANALISE','EM_ANDAMENTO']
+              && request.resource.data.dados.dataAlteracaoStatus is int))
+        ));
+      // Tombstone remove o conteúdo e impede ressurreição por cliente antigo.
+      allow delete: if false;
+    }
+    // Perfil é gerenciado no Authentication; nenhum perfil Firestore aberto.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

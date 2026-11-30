@@ -2,6 +2,8 @@ package com.example.ajudacidado.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +37,9 @@ import com.example.ajudacidado.ui.theme.VozDimens
 import com.example.ajudacidado.ui.theme.VozShapes
 
 @Composable
-fun TelaLogin(onEntrar: () -> Unit, onCriarConta: () -> Unit, onEsqueciSenha: () -> Unit) {
+fun TelaLogin(onEntrar: (String, String) -> Unit, onCriarConta: () -> Unit, onEsqueciSenha: () -> Unit,
+    ocupado: Boolean = false, habilitado: Boolean = true, rolagem: Boolean = false,
+    rotuloEmail: String = "E-mail") {
     var email by remember { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
     var senhaVisivel by remember { mutableStateOf(false) }
@@ -44,7 +48,8 @@ fun TelaLogin(onEntrar: () -> Unit, onCriarConta: () -> Unit, onEsqueciSenha: ()
     val senhaInvalida = tentouEntrar && senha.isBlank()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = VozDimens.pageHorizontal),
+        modifier = Modifier.fillMaxSize().then(if (rolagem) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+            .padding(horizontal = VozDimens.pageHorizontal),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(42.dp))
@@ -62,7 +67,7 @@ fun TelaLogin(onEntrar: () -> Unit, onCriarConta: () -> Unit, onEsqueciSenha: ()
             Text("Acompanhe as solicitações da sua cidade.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(22.dp))
-        AppTextField(email, { email = it }, "E-mail ou usuário", Modifier.fillMaxWidth(), leadingIcon = Icons.Default.PersonOutline, isError = emailInvalido)
+        AppTextField(email, { email = it }, rotuloEmail, Modifier.fillMaxWidth(), leadingIcon = Icons.Default.PersonOutline, isError = emailInvalido)
         if (emailInvalido) Text("Informe seu e-mail ou usuário.", Modifier.fillMaxWidth().padding(top = 4.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(14.dp))
         AppTextField(senha, { senha = it }, "Senha", Modifier.fillMaxWidth(), leadingIcon = Icons.Default.Lock, password = true, passwordVisible = senhaVisivel, onPasswordVisibilityChange = { senhaVisivel = !senhaVisivel }, isError = senhaInvalida)
@@ -71,9 +76,11 @@ fun TelaLogin(onEntrar: () -> Unit, onCriarConta: () -> Unit, onEsqueciSenha: ()
         Spacer(Modifier.height(22.dp))
         PrimaryButton("Entrar", {
             tentouEntrar = true
-            if (email.isNotBlank() && senha.isNotBlank()) onEntrar()
-        }, Modifier.fillMaxWidth())
-        Spacer(Modifier.weight(1f))
+            if (email.isNotBlank() && senha.isNotBlank()) {
+                onEntrar(email, senha)
+            }
+        }, Modifier.fillMaxWidth(), enabled = habilitado && !ocupado)
+        if (rolagem) Spacer(Modifier.height(20.dp)) else Spacer(Modifier.weight(1f))
         Text("Não possui conta? Cadastre-se", Modifier.padding(bottom = 24.dp).clickable(onClick = onCriarConta), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
     }
 }

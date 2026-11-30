@@ -30,7 +30,7 @@ class RetencaoDemandaInstrumentedTest {
     private val relogio = Relogio { instante }
     private fun apos(millis: Long) { instante = inicio.copy(paredeMillis = inicio.paredeMillis + millis, decorridoMillis = inicio.decorridoMillis + millis) }
     private fun abrir(): AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, nomeBanco)
-        .addMigrations(DatabaseProvider.MIGRATION_3_4).build().also { banco = it }
+        .addMigrations(DatabaseProvider.MIGRATION_3_4, DatabaseProvider.MIGRATION_4_5).build().also { banco = it }
     private fun demanda(id: String, status: StatusDemanda) = Demanda(id, "Título $id", "Descrição", Categoria.OUTROS, Prioridade.MEDIA, status, null, 1)
 
     @After fun fechar() {

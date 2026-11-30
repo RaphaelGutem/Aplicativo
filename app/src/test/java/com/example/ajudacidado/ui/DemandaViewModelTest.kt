@@ -23,6 +23,21 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DemandaViewModelTest {
+    @Test fun cancelamentoDeCoroutinesNaoDisparaCallbacksDeOutraSessao() = runTest {
+        var callbacks = 0
+        val base = FakeDemandaRepository().apply { demandas += demanda() }
+        val repo = object : DemandaRepository by base {
+            override suspend fun registrar(demanda: Demanda): Unit = throw kotlinx.coroutines.CancellationException()
+            override suspend fun listarTodas(): List<Demanda> = throw kotlinx.coroutines.CancellationException()
+            override suspend fun cancelar(id: String): Boolean = throw kotlinx.coroutines.CancellationException()
+        }
+        val vm = DemandaViewModel(repo)
+        vm.registrarDemanda(demanda()) { callbacks++ }
+        vm.listarDemandas { callbacks++ }
+        vm.cancelarDemanda("id-1") { callbacks++ }
+        advanceUntilIdle()
+        assertEquals(0, callbacks)
+    }
 
     private val dispatcher = StandardTestDispatcher()
 

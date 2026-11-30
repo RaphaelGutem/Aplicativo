@@ -6,6 +6,12 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 object DatabaseProvider {
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS demandas_conta (ownerUid TEXT NOT NULL, id TEXT NOT NULL, titulo TEXT NOT NULL, descricao TEXT NOT NULL, categoria TEXT NOT NULL, prioridade TEXT NOT NULL, status TEXT NOT NULL, localizacao TEXT, dataCriacao INTEGER NOT NULL, dataAlteracaoStatus INTEGER, retencaoAcumuladaMillis INTEGER NOT NULL DEFAULT 0, retencaoVerificacaoElapsed INTEGER, retencaoVerificacaoBoot INTEGER, versaoRemota INTEGER NOT NULL, atualizadoEm INTEGER NOT NULL, PRIMARY KEY(ownerUid, id))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS sync_pendencias (ownerUid TEXT NOT NULL, id TEXT NOT NULL, mutacao TEXT NOT NULL, versaoBase INTEGER NOT NULL, excluir INTEGER NOT NULL, falha INTEGER NOT NULL, conflitoJson TEXT, PRIMARY KEY(ownerUid, id))")
+        }
+    }
 
     val MIGRATION_3_4 = object : Migration(3, 4) {
         override fun migrate(db: SupportSQLiteDatabase) {
@@ -38,7 +44,7 @@ object DatabaseProvider {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "voz_cidadao.db"
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also {
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build().also {
                 INSTANCE = it
             }
         }
