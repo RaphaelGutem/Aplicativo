@@ -3,6 +3,7 @@ package com.example.ajudacidado.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,6 +21,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.ajudacidado.domain.model.Categoria
+import androidx.compose.material3.MaterialTheme
+import com.example.ajudacidado.ui.components.AppTopBar
+import com.example.ajudacidado.ui.components.label
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,12 +51,10 @@ fun TelaCadastroDemanda(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            TopAppBar(
-                title = {
-                    Text("Nova demanda")
-                }
-            )
+            AppTopBar("Nova demanda", onBack = onVoltar)
         }
     ) { paddingValues ->
 
@@ -100,8 +102,7 @@ fun TelaCadastroDemanda(
                 ) {
                     Text(
                         "Categoria: ${
-                            categoriaSelecionada.name
-                                .replace("_", " ")
+                            categoriaSelecionada.label()
                         }"
                     )
                 }
@@ -116,7 +117,7 @@ fun TelaCadastroDemanda(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    categoria.name.replace("_", " ")
+                                    categoria.label()
                                 )
                             },
                             onClick = {

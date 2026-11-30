@@ -1,5 +1,7 @@
 # Evidências de validação real
 
+Verificação mais recente de Perfil, Redefinição e UI básica: [ui-acessibilidade.md](ui-acessibilidade.md), com resultados de 30/11/2026 e capturas em [ui-captures/](ui-captures/). As evidências abaixo preservam a validação histórica de 28/11/2026.
+
 Validação executada em 28/11/2026 no emulador `Pixel_9_Pro` (`emulator-5554`), Android 17, API 37.
 
 | Arquivo | Evidência observada |

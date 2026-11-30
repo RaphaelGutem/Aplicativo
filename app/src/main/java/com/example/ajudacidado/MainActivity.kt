@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -29,7 +29,9 @@ import com.example.ajudacidado.ui.TelaDetalheDemanda
 import com.example.ajudacidado.ui.TelaInicialCidada
 import com.example.ajudacidado.ui.TelaListaDemandas
 import com.example.ajudacidado.ui.TelaLogin
-import com.example.ajudacidado.ui.VozCidadaNavigationBar
+import com.example.ajudacidado.ui.TelaPerfil
+import com.example.ajudacidado.ui.TelaRedefinirSenha
+import com.example.ajudacidado.ui.components.AppBottomBar
 import com.example.ajudacidado.ui.theme.AjudaCidadãoTheme
 import java.util.UUID
 
@@ -69,7 +71,8 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
     // 3 = Detalhes
     // 4 = Cadastro de demanda
     // 5 = Cadastro de conta (temporário)
-    // 6 = Recuperação de senha (temporário)
+    // 6 = Redefinição de senha demonstrativa
+    // 7 = Perfil demonstrativo
 
     var telaAtual by remember {
         mutableIntStateOf(0)
@@ -91,6 +94,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
             3 -> telaAtual = 2 // Detalhes -> Demandas
             4 -> telaAtual = 1 // Cadastro de demanda -> Home
             5, 6 -> telaAtual = 0 // Cadastro/recuperação -> Login
+            7 -> telaAtual = 1 // Perfil -> Home
         }
     }
 
@@ -104,12 +108,22 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
 
     Scaffold(
         bottomBar = {
-            if (telaAtual == 1 || telaAtual == 2 || telaAtual == 3) {
-                VozCidadaNavigationBar(
-                    telaSelecionada = if (telaAtual == 1) 0 else 1,
-                    onSelecionarTela = { novaTela ->
+            if (telaAtual in listOf(1, 2, 3, 4, 7)) {
+                AppBottomBar(
+                    selected = when (telaAtual) {
+                        1 -> 0
+                        4 -> 1
+                        2, 3 -> 2
+                        else -> 3
+                    },
+                    onSelect = { novaTela ->
                         demandaSelecionada = null
-                        telaAtual = if (novaTela == 0) 1 else 2
+                        telaAtual = when (novaTela) {
+                            0 -> 1
+                            1 -> 4
+                            2 -> 2
+                            else -> 7
+                        }
                     }
                 )
             }
@@ -148,7 +162,9 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                         onCriarDemanda = {
                             telaAtual = 4
                         },
-                        demandasRecentes = demandas
+                        demandasRecentes = demandas,
+                        onAcompanhar = { telaAtual = 2 },
+                        onPerfil = { telaAtual = 7 }
                     )
                 }
 
@@ -156,6 +172,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                 2 -> {
                     TelaListaDemandas(
                         demandas = demandas,
+                        onVoltar = { telaAtual = 1 },
                         onSelecionarDemanda = { demanda ->
                             demandaSelecionada = demanda
                             telaAtual = 3
@@ -178,6 +195,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                 // CADASTRO DE DEMANDA TEMPORÁRIO
                 4 -> {
                     TelaCadastroDemanda(
+                        onVoltar = { telaAtual = 1 },
                         onSalvar = {
                                 titulo, descricao, categoria, localizacao, onResultado ->
 
@@ -224,25 +242,14 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                     }
                 }
 
-                // RECUPERAÇÃO DE SENHA - PLACEHOLDER
+                // REDEFINIÇÃO DE SENHA DEMONSTRATIVA
                 6 -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Text("Recuperação de senha")
-                        Text("Esta funcionalidade será implementada posteriormente.")
+                    TelaRedefinirSenha(onVoltar = { telaAtual = 0 })
+                }
 
-                        Button(
-                            onClick = {
-                                telaAtual = 0
-                            }
-                        ) {
-                            Text("Voltar ao login")
-                        }
-                    }
+                // PERFIL DEMONSTRATIVO
+                7 -> {
+                    TelaPerfil(onSair = { telaAtual = 0 })
                 }
             }
         }

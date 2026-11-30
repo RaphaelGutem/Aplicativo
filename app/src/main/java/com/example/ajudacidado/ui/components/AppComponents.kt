@@ -1,13 +1,13 @@
 package com.example.ajudacidado.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -44,10 +44,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -55,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import com.example.ajudacidado.domain.model.Categoria
 import com.example.ajudacidado.domain.model.Demanda
 import com.example.ajudacidado.domain.model.StatusDemanda
+import com.example.ajudacidado.domain.model.Prioridade
 import com.example.ajudacidado.ui.theme.CivicNeutralChip
 import com.example.ajudacidado.ui.theme.StatusAnalysisBackground
 import com.example.ajudacidado.ui.theme.StatusAnalysisText
@@ -88,6 +93,13 @@ fun StatusDemanda.label() = when (this) {
     StatusDemanda.RECUSADA -> "Recusada"
 }
 
+fun Prioridade.label() = when (this) {
+    Prioridade.BAIXA -> "Baixa"
+    Prioridade.MEDIA -> "Média"
+    Prioridade.ALTA -> "Alta"
+    Prioridade.CRITICA -> "Crítica"
+}
+
 private fun Demanda.dataLabel() = SimpleDateFormat("dd 'de' MMM 'de' yyyy", Locale("pt", "BR")).format(Date(dataCriacao))
 
 @Composable fun BrandLogo(modifier: Modifier = Modifier) {
@@ -97,19 +109,22 @@ private fun Demanda.dataLabel() = SimpleDateFormat("dd 'de' MMM 'de' yyyy", Loca
     }
 }
 
-@Composable fun AppTopBar(title: String? = null, onBack: (() -> Unit)? = null, onNotifications: (() -> Unit)? = null, showAvatar: Boolean = false) {
+@Composable fun AppTopBar(title: String? = null, onBack: (() -> Unit)? = null, onNotifications: (() -> Unit)? = null, showAvatar: Boolean = false, onProfile: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().padding(horizontal = VozDimens.pageHorizontal, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Voltar", tint = MaterialTheme.colorScheme.primary) }
-        else if (title == null) BrandLogo() else Text(title, style = MaterialTheme.typography.titleLarge)
+        if (onBack != null) Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Voltar", tint = MaterialTheme.colorScheme.primary) }
+            if (title != null) Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
+        else if (title == null) BrandLogo() else Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
         if (onNotifications != null || showAvatar) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onNotifications != null) Surface(shape = VozShapes.pill, color = MaterialTheme.colorScheme.surfaceVariant) { IconButton(onClick = onNotifications) { Icon(Icons.Default.NotificationsNone, "Notificações") } }
-            if (showAvatar) Surface(modifier = Modifier.size(44.dp), shape = VozShapes.pill, color = MaterialTheme.colorScheme.primaryContainer) { Icon(Icons.Default.PersonOutline, "Perfil", modifier = Modifier.padding(10.dp), tint = MaterialTheme.colorScheme.primary) }
+            if (showAvatar) Surface(modifier = Modifier.size(48.dp).then(if (onProfile != null) Modifier.clickable(role = Role.Button, onClickLabel = "Abrir perfil", onClick = onProfile) else Modifier), shape = VozShapes.pill, color = MaterialTheme.colorScheme.primaryContainer) { Icon(Icons.Default.PersonOutline, "Perfil", modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary) }
         } else Box(Modifier.width(48.dp))
     }
 }
 
-@Composable fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) = Button(onClick, modifier.height(52.dp), enabled = enabled, shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
-@Composable fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Button(onClick, modifier.height(48.dp), shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
+@Composable fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) = Button(onClick, modifier.heightIn(min = 52.dp), enabled = enabled, shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
+@Composable fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Button(onClick, modifier.heightIn(min = 48.dp), shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
 
 @Composable fun AppTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, singleLine: Boolean = true, minLines: Int = 1, leadingIcon: ImageVector? = null, password: Boolean = false, passwordVisible: Boolean = false, onPasswordVisibilityChange: (() -> Unit)? = null, isError: Boolean = false) {
     OutlinedTextField(value, onValueChange, modifier, label = { Text(label) }, singleLine = singleLine, minLines = minLines, isError = isError, leadingIcon = leadingIcon?.let { { Icon(it, null) } }, trailingIcon = if (password && onPasswordVisibilityChange != null) {{ IconButton(onClick = onPasswordVisibilityChange) { Icon(if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility, if (passwordVisible) "Ocultar senha" else "Mostrar senha") } }} else null, visualTransformation = if (password && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None, shape = VozShapes.field, colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface, focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
