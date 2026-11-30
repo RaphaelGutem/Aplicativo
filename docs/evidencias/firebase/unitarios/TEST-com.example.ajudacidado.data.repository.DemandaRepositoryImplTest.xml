@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T23:24:30.514Z" hostname="YURI" time="0.088">
+  <properties/>
+  <testcase name="limpezaExcluiElegivelNoLimiteENaoApagaAtivaOuRenovaMesmoEstado" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.037"/>
+  <testcase name="retornaNuloQuandoDemandaNaoExiste" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.006"/>
+  <testcase name="transicaoReiniciaMarcacaoEDecisaoAnteriorNaoApagaRegistroAtualizado" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.005"/>
+  <testcase name="cancelaSemApagarOuAlterarOsOutrosCampos" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.024"/>
+  <testcase name="preservaValoresDeEnumELocalizacaoNulaNaConversao" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.004"/>
+  <testcase name="registraEBuscaDemandaPreservandoTodosOsCampos" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.002"/>
+  <testcase name="listaDemandasDaMaisRecenteParaAMaisAntiga" classname="com.example.ajudacidado.data.repository.DemandaRepositoryImplTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

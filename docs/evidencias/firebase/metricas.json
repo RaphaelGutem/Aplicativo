@@ -1,0 +1,200 @@
+{
+  "registrado_em": "2026-11-30T23:33:36.736010+00:00",
+  "branch": "feat/firebase-auth-sync",
+  "base_main": "351a68f86dd5255caefb8685649fc28357000e8a",
+  "ambiente": "local; Firebase Emulator Suite demo-voz-cidada, sem projeto de nuvem",
+  "unitarios": {
+    "tests": 91,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes_unitarias": [
+    {
+      "classe": "com.example.ajudacidado.conta.ContaUseCasesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.conta.ContaViewModelTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.conta.DemandaContaRepositoryTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.conta.LimpezaUseCaseTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.data.repository.CidadaoRepositoryImplTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.data.repository.DemandaRepositoryImplTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.model.ModelosTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.AvaliarRetencaoDemandaUseCaseTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.CadastrarCidadaoUseCaseTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.CancelarDemandaUseCaseTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.ConversarDemandaUseCaseTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.RegistrarDemandaUseCaseTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.ValidarCidadaoUseCaseTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.domain.usecase.ValidarDemandaUseCaseTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.ui.CidadaoViewModelTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.ui.DemandaViewModelTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "classe": "com.example.ajudacidado.ui.NovaDemandaViewModelTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "cobertura": {
+    "central": {
+      "tipo": "LINE",
+      "covered": 350,
+      "missed": 140,
+      "total": 490,
+      "percentual": 71.43,
+      "origem": "app/build/reports/jacoco/jacocoCoreCoverageReport/jacocoCoreCoverageReport.xml"
+    },
+    "global": {
+      "tipo": "LINE",
+      "covered": 377,
+      "missed": 2247,
+      "total": 2624,
+      "percentual": 14.37,
+      "origem": "app/build/reports/jacoco/jacocoTestDebugUnitTestReport/jacocoTestDebugUnitTestReport.xml"
+    }
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 24,
+    "categorias": {
+      "OldTargetApi": 1,
+      "RedundantLabel": 1,
+      "AndroidGradlePluginVersion": 1,
+      "GradleDependency": 3,
+      "NewerVersionAvailable": 3,
+      "ModifierParameter": 3,
+      "ObsoleteSdkInt": 1,
+      "UnusedResources": 7,
+      "UseTomlInstead": 4
+    }
+  },
+  "instrumentados": {
+    "tests": 36,
+    "resultado": "OK (36 tests)",
+    "android": "17",
+    "api": 37,
+    "dispositivo": "emulator-5554",
+    "modo": "ADB AndroidJUnitRunner; SDKs Firebase para emuladores locais; 23 regressões históricas e 13 novos testes"
+  },
+  "validacao_yaml": {
+    "resultado": "parse local válido com biblioteca yaml da CLI; não equivale a execução GitHub Actions",
+    "eventos": [
+      "push",
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "jobs": [
+      "build",
+      "instrumented"
+    ]
+  },
+  "apk": {
+    "caminho": "app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "4275587d54cb64f7ab3bf11ac846e7fae84b85b4b959adbe2050413f9c9d8aa9",
+    "firebase_emulators": false,
+    "firebase_configurado": false
+  },
+  "codigo_validado": "f2eae99f44e21372feb308911ac521cae74b7cfa"
+}

@@ -1,10 +1,14 @@
 # Evidências de validação real
 
+## Firebase Authentication e sincronização por conta — branch feat/firebase-auth-sync
+
+[Evidências, capturas e resultados desta implementação](firebase/README.md): 91 unitários e 36 instrumentados aprovados; lint sem erros/24 avisos; build e gate central aprovados. Cobertura LINE central 350/490=71,43%, global 377/2624=14,37%. SDKs reais contra **emuladores Firebase locais**, sem projeto publicado. [Configuração e limites](../firebase-autenticacao-sync.md). Os resultados abaixo são históricos da base anterior e não incluem a integração Firebase.
+
 ## Auditoria acadêmica e integração preparada - 30/11/2026
 
 Código validado:7e11990, branch feat/conformidade-academica-chat. Não existe backend/provedor de IA. Os transportes usados nos testes são identificados como doubles.
 
-| Evidência atual | Conteúdo e limite |
+| Evidência da base anterior | Conteúdo e limite |
 |---|---|
 | [metricas.json](auditoria/metricas.json) e XML em [auditoria/](auditoria/) |60 unitários sem falhas/skips; central241/259=93,05%, global267/1568=17,03%; badge local datada |
 | [instrumentacao.txt](auditoria/instrumentacao.txt) |23 instrumentados aprovados, Android17/API37 local; inclui dois E2E UI/Room real isolado |

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ajudacidado.conta.ContaUseCasesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T23:24:28.238Z" hostname="YURI" time="1.235">
+  <properties/>
+  <testcase name="errosDoServicoSaoPropagadosSemTransformarFalhaEmSucesso" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="1.123"/>
+  <testcase name="senhaCincoRejeitadaSeisAceitaLimiteSuperiorTambemValidado" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.024"/>
+  <testcase name="recuperacaoEEdicaoDelegamValoresValidados" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.045"/>
+  <testcase name="confirmacaoDivergenteNaoCriaConta" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.002"/>
+  <testcase name="cadastroNormalizaNomeEmailENaoModificaSenha" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.003"/>
+  <testcase name="emailInvalidoBloqueiaCadastroLoginERecuperacao" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.009"/>
+  <testcase name="camposObrigatoriosNaoChamamServico" classname="com.example.ajudacidado.conta.ContaUseCasesTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
