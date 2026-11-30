@@ -91,6 +91,7 @@ fun StatusDemanda.label() = when (this) {
     StatusDemanda.EM_ANDAMENTO -> "Em andamento"
     StatusDemanda.CONCLUIDA -> "Resolvida"
     StatusDemanda.RECUSADA -> "Recusada"
+    StatusDemanda.CANCELADA -> "Cancelada"
 }
 
 fun Prioridade.label() = when (this) {

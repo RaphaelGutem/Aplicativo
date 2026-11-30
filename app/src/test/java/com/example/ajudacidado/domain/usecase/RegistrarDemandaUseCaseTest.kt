@@ -11,6 +11,7 @@ class RegistrarDemandaUseCaseTest {
 
     private class FakeDemandaRepository : DemandaRepository {
         val demandas = mutableListOf<Demanda>()
+        override suspend fun cancelar(id: String) = false
 
         override suspend fun registrar(demanda: Demanda) {
             demandas.add(demanda)
@@ -84,6 +85,7 @@ class RegistrarDemandaUseCaseTest {
     @Test
     fun propagaFalhaDePersistenciaParaCamadaQueTrataErro() = runBlocking {
         val repository = object : DemandaRepository {
+            override suspend fun cancelar(id: String) = false
             override suspend fun registrar(demanda: Demanda) = throw IllegalStateException("banco indisponível")
             override suspend fun buscarPorId(id: String): Demanda? = null
             override suspend fun listarTodas(): List<Demanda> = emptyList()

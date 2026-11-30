@@ -9,4 +9,7 @@ interface DemandaRepository {
     suspend fun buscarPorId(id: String): Demanda?
 
     suspend fun listarTodas(): List<Demanda>
+
+    /** Atualização condicional: não apaga nem reabre estados terminais. */
+    suspend fun cancelar(id: String): Boolean
 }

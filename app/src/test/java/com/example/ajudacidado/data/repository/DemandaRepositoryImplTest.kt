@@ -28,6 +28,13 @@ class DemandaRepositoryImplTest {
         override suspend fun excluirPorId(id: String) {
             demandas.remove(id)
         }
+
+        override suspend fun cancelar(id: String, cancelada: String, permitidos: List<String>): Int {
+            val atual = demandas[id] ?: return 0
+            if (atual.status !in permitidos) return 0
+            demandas[id] = atual.copy(status = cancelada)
+            return 1
+        }
     }
 
     private fun demanda(id: String = "id-1", dataCriacao: Long = 100L) = Demanda(
@@ -83,5 +90,18 @@ class DemandaRepositoryImplTest {
         repository.registrar(original)
 
         assertEquals(original, repository.buscarPorId("critica"))
+    }
+
+    @Test
+    fun cancelaSemApagarOuAlterarOsOutrosCampos() = runBlocking {
+        val repository = DemandaRepositoryImpl(FakeDemandaDao())
+        val original = demanda()
+        repository.registrar(original)
+        assertEquals(true, repository.cancelar(original.id))
+        val cancelada = original.copy(status = StatusDemanda.CANCELADA)
+        assertEquals(cancelada, repository.buscarPorId(original.id))
+        assertEquals(listOf(cancelada), repository.listarTodas())
+        assertEquals(false, repository.cancelar(original.id))
+        assertEquals(false, repository.cancelar("inexistente"))
     }
 }

@@ -32,6 +32,10 @@ import com.example.ajudacidado.ui.TelaLogin
 import com.example.ajudacidado.ui.TelaPerfil
 import com.example.ajudacidado.ui.TelaRedefinirSenha
 import com.example.ajudacidado.ui.components.AppBottomBar
+import com.example.ajudacidado.ui.CidadaoViewModel
+import com.example.ajudacidado.ui.CidadaoViewModelFactory
+import com.example.ajudacidado.ui.TelaCadastroCidadao
+import com.example.ajudacidado.data.repository.CidadaoRepositoryImpl
 import com.example.ajudacidado.ui.theme.AjudaCidadãoTheme
 import java.util.UUID
 
@@ -54,23 +58,29 @@ class MainActivity : ComponentActivity() {
             factory
         )[DemandaViewModel::class.java]
 
+        val cidadaoViewModel = ViewModelProvider(
+            this, CidadaoViewModelFactory(CidadaoRepositoryImpl(database.cidadaoDao()))
+        )[CidadaoViewModel::class.java]
+
         setContent {
             AjudaCidadãoTheme {
-                AppVozCidada(viewModel)
+                AppVozCidada(viewModel, cidadaoViewModel)
             }
         }
     }
 }
 
 @Composable
-fun AppVozCidada(viewModel: DemandaViewModel) {
+fun AppVozCidada(viewModel: DemandaViewModel, cidadaoViewModel: CidadaoViewModel) {
+
+    val cidadao by cidadaoViewModel.cidadao.collectAsState()
 
     // 0 = Login
     // 1 = Home
     // 2 = Minhas demandas
     // 3 = Detalhes
     // 4 = Cadastro de demanda
-    // 5 = Cadastro de conta (temporário)
+    // 5 = Cadastro de perfil local
     // 6 = Redefinição de senha demonstrativa
     // 7 = Perfil demonstrativo
 
@@ -163,6 +173,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                             telaAtual = 4
                         },
                         demandasRecentes = demandas,
+                        nomeCidadao = cidadao?.nome?.substringBefore(" ") ?: "Yuri",
                         onAcompanhar = { telaAtual = 2 },
                         onPerfil = { telaAtual = 7 }
                     )
@@ -185,6 +196,16 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                     demandaSelecionada?.let { demanda ->
                         TelaDetalheDemanda(
                             demanda = demanda,
+                            onCancelar = { onResultado ->
+                                viewModel.cancelarDemanda(demanda.id) { sucesso ->
+                                    if (sucesso) {
+                                        val cancelada = demanda.copy(status = StatusDemanda.CANCELADA)
+                                        demandaSelecionada = cancelada
+                                        demandas = demandas.map { if (it.id == demanda.id) cancelada else it }
+                                    }
+                                    onResultado(sucesso)
+                                }
+                            },
                             onVoltar = {
                                 telaAtual = 2
                             }
@@ -221,25 +242,12 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                     )
                 }
 
-                // CADASTRO DE CONTA - PLACEHOLDER
+                // CADASTRO LOCAL, SEM AUTENTICAÇÃO
                 5 -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Text("Cadastro de conta")
-                        Text("Esta funcionalidade será implementada posteriormente.")
-
-                        Button(
-                            onClick = {
-                                telaAtual = 0
-                            }
-                        ) {
-                            Text("Voltar ao login")
-                        }
-                    }
+                    TelaCadastroCidadao(
+                        onVoltar = { telaAtual = 0 },
+                        onCadastrar = cidadaoViewModel::cadastrarCidadao
+                    )
                 }
 
                 // REDEFINIÇÃO DE SENHA DEMONSTRATIVA
@@ -249,7 +257,7 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
 
                 // PERFIL DEMONSTRATIVO
                 7 -> {
-                    TelaPerfil(onSair = { telaAtual = 0 })
+                    TelaPerfil(onSair = { telaAtual = 0 }, cidadao = cidadao)
                 }
             }
         }
