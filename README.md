@@ -32,7 +32,7 @@ Manifestações sobre problemas urbanos e necessidades comunitárias podem ficar
 
 O Voz Cidadã oferece um fluxo digital para registrar, armazenar localmente e consultar demandas comunitárias.
 
-A aplicação registra título, descrição, categoria e localização opcional, permite consultar e cancelar demandas ativas e mantém o histórico no Room. Um perfil de cidadão (nome e e-mail) pode ser cadastrado localmente e aparece na Home e no Perfil.
+A aplicação registra título, descrição, categoria e localização opcional, permite consultar e cancelar demandas ativas e mantém os registros no Room. Demandas canceladas ou recusadas ficam disponíveis por pelo menos 24 horas antes da exclusão automática. Um perfil de cidadão (nome e e-mail) pode ser cadastrado localmente e aparece na Home e no Perfil.
 
 > **Escopo atual:** MVP Android com persistência local. O aplicativo ainda não possui backend remoto nem autenticação real.
 
@@ -51,8 +51,9 @@ A aplicação registra título, descrição, categoria e localização opcional,
 - **Listagem de demandas:** consulta dos registros existentes.
 - **Busca e filtros:** recursos de consulta presentes no fluxo de demandas.
 - **Detalhamento:** visualização dos dados de uma demanda selecionada.
-- **Cancelamento persistente:** nos detalhes, exige confirmação e muda somente o status, mantendo a demanda no histórico. Permitido em Recebida, Em análise e Em andamento; Resolvida, Recusada e Cancelada não podem ser canceladas. Não há desfazer.
+- **Cancelamento persistente:** nos detalhes, exige confirmação e registra o status e sua data. Permitido em Recebida, Em análise e Em andamento; Resolvida, Recusada e Cancelada não podem ser canceladas. Não há desfazer.
 - **Status e filtros:** Recebida, Em análise, Em andamento, Resolvida, Recusada e Cancelada. Canceladas continuam visíveis na lista e podem ser filtradas por status.
+- **Retenção de 24 horas:** somente Canceladas e Recusadas são excluídas permanentemente depois do prazo. WorkManager executa a limpeza em segundo plano e ela também ocorre antes das consultas ao Room. Não depende de timer na tela. A execução pode atrasar por restrições do Android ou cautela com o relógio; veja [regras e limites da retenção](docs/evidencias/retencao-demandas.md).
 
 ### Fora do escopo atual / planejado
 
@@ -80,7 +81,7 @@ Capturas reais da interface estão em [`docs/evidencias/ui-captures/`](docs/evid
 <img src="docs/evidencias/ui-captures/home.png" width="240" alt="Home do Voz Cidadã com ações principais" />
 <img src="docs/evidencias/ui-captures/listagem.png" width="240" alt="Listagem de demandas persistidas" />
 
-Capturas da extensão de cadastro/cancelamento, com dados identificados como teste no emulador:
+Capturas da extensão de cadastro/cancelamento, anteriores à regra de retenção, com dados identificados como teste no emulador. O aviso atual de exclusão está na [evidência de retenção](docs/evidencias/retencao-demandas.md):
 
 <img src="docs/evidencias/cadastro-cancelamento/cadastro.png" width="240" alt="Cadastro local de cidadão com os campos nome e e-mail" />
 <img src="docs/evidencias/cadastro-cancelamento/perfil-local.png" width="240" alt="Perfil local preenchido no emulador" />
@@ -96,6 +97,7 @@ Capturas da extensão de cadastro/cancelamento, com dados identificados como tes
 | Jetpack Compose | Interface declarativa |
 | Material 3 | Componentes e padrões de UI |
 | Room | Persistência local |
+| WorkManager | Limpeza persistente de demandas expiradas |
 | ViewModel | Estado e lógica de apresentação |
 | Coroutines e Flow | Operações assíncronas e observação do perfil local |
 | Gradle | Build e gerenciamento do projeto |
@@ -124,7 +126,9 @@ flowchart TD
 
 O perfil usa `CidadaoViewModel` → `CadastrarCidadaoUseCase`/`CidadaoRepository` → Room. A validação fica no domínio e o perfil é observado por Flow. O cancelamento usa `DemandaViewModel` → `CancelarDemandaUseCase` → Repository/DAO: o caso de uso verifica o estado e o SQL faz um `UPDATE` condicional, impedindo transições concorrentes de estados terminais. Não há exclusão no cancelamento.
 
-O banco está na versão 3. A migração 2→3 apenas cria a tabela do perfil; a migração 1→2 permanece registrada. As demandas existentes são preservadas, e `CANCELADA` é armazenada na coluna textual de status já existente.
+O banco está na versão 4. A migração 3→4 adiciona a data de alteração do status e os checkpoints de tempo, sem excluir registros. As migrações 1→2 e 2→3 permanecem registradas. Para Canceladas/Recusadas legadas sem data conhecida, a primeira limpeza inicia uma janela completa de 24 horas; não se presume a data de entrada no estado a partir da criação da demanda.
+
+O `LimpezaDemandasWorker` chama o caso de uso de limpeza e o Repository. O prazo combina a data UTC do estado com tempo monotônico persistido e identificação da inicialização do dispositivo. A exclusão e a conferência do estado/data acontecem em uma transação Room, protegendo contra decisões antigas e execuções simultâneas. Mudanças de estado realizadas pelo Repository reiniciam a marcação; atualizar dados sem mudar o estado não renova o prazo.
 
 ## Estrutura do projeto
 
@@ -206,21 +210,23 @@ Com emulador/dispositivo, a suíte instrumentada pode ser executada por `connect
 
 ### Resultados e limites da evidência
 
-Validação desta extensão em 30/11/2026:
+Validação da extensão de retenção em 30/11/2026:
 
 | Verificação | Resultado comprovado |
 |---|---|
-| `testDebugUnitTest` | **37 testes aprovados**, zero falhas/erros |
+| `testDebugUnitTest` | **47 testes aprovados**, zero falhas/erros |
 | `lintDebug` | Sucesso: zero erros, 19 avisos não bloqueantes |
 | `assembleDebug` e `assembleDebugAndroidTest` | Sucesso |
 | `git diff --check` | Sem erros |
-| Instrumentação via ADB, Pixel_9_Pro / Android 17 | **9 testes aprovados** (`OK (9 tests)`) |
+| Instrumentação via ADB, Pixel_9_Pro / Android 17 | **16 testes aprovados** (`OK (16 tests)`) |
 
-Os novos testes cobrem validação e normalização do perfil, preservação de perfil existente, ViewModels, Repository, confirmação e atualização visual do cancelamento, restrição de estados e persistência. O teste Room migra um banco versão 2, preserva a demanda, cadastra o perfil, cancela a demanda e reabre o arquivo para confirmar os dados. Outro teste verifica o `UPDATE` condicional contra todos os seis estados. Na UI, dispensar a confirmação mantém a demanda intacta.
+Os testes cobrem validação e normalização do perfil, preservação de perfil existente, ViewModels, Repository, confirmação e atualização visual do cancelamento, restrição de estados e persistência. A retenção acrescenta testes de limites de 24 horas, alterações do relógio, reboot simulado, checkpoints repetidos, migração 3→4, mudança de estado, exclusão definitiva/reabertura e Worker com sucesso/retry/cancelamento. Na UI, dispensar a confirmação mantém a demanda intacta.
 
 No aplicativo instalado no emulador, foram verificados o cadastro, a exibição do perfil, a confirmação e o cancelamento. Após encerrar o processo e reabrir o app, nome/e-mail continuaram disponíveis e a demanda permaneceu na lista e nos detalhes como Cancelada, sem oferecer novo cancelamento. As capturas foram inspecionadas visualmente; isso não substitui teste com usuários ou TalkBack.
 
-Relatórios unitários/lint ficam em `app/build/reports/`; a saída instrumentada local desta execução está em `build/cadastro-cancelamento-instrumentation.txt` (artefatos de build não versionados). Capturas reais estão em [`docs/evidencias/cadastro-cancelamento/`](docs/evidencias/cadastro-cancelamento/).
+Relatórios unitários/lint ficam em `app/build/reports/`; a saída instrumentada desta execução está versionada em [`docs/evidencias/retencao-demandas/instrumentacao.txt`](docs/evidencias/retencao-demandas/instrumentacao.txt). Capturas anteriores de cadastro/cancelamento estão em [`docs/evidencias/cadastro-cancelamento/`](docs/evidencias/cadastro-cancelamento/).
+
+Os resultados específicos da regra de retenção estão em [retencao-demandas.md](docs/evidencias/retencao-demandas.md). Os cenários de 24 horas usam relógio injetado em bancos isolados, sem adiantar o relógio real do dispositivo.
 
 A medição histórica de JaCoCo na entrega `6e1038c` foi **94,68% central (89/94 linhas)** e **11,32% global (98/866)**. São escopos diferentes e anteriores a esta extensão; os novos fluxos não estão incluídos nessa medição. Não se apresenta esse percentual como cobertura atual da aplicação inteira. Configuração e relatórios: `jacocoCoreCoverageReport` e `jacocoTestDebugUnitTestReport`, em `app/build/reports/jacoco/`.
 
@@ -231,6 +237,8 @@ O CI executa testes unitários, lint e build em push/PR para `main`. Não execut
 - Login e redefinição demonstrativos; sem backend, sessão autenticada ou envio de e-mail.
 - Um perfil local por instalação, sem edição/exclusão nesta versão; dados não sincronizados e não criptografados pelo app.
 - Cancelamento é local, sem envio a órgão público e sem autorização por usuário; não equivale a atendimento oficial.
+- Não há interface de recusa administrativa; a retenção de `RECUSADA` é aplicada aos registros nesse estado, sem criar um novo fluxo administrativo.
+- O Android não garante execução no instante exato das 24 horas. Após reboot, o tempo desligado e o intervalo sem checkpoint anterior são desconsiderados por cautela; isso pode atrasar a exclusão. Não há fonte de horário remoto confiável no MVP.
 - Instrumentos de elicitação preparados, mas sem coleta real com usuários. Scanner de vulnerabilidades e teste manual com TalkBack não executados.
 - Aviso conhecido do build: AGP 9.2.1 testado até compile SDK 37.0, enquanto o projeto usa 37.1.
 
@@ -260,7 +268,8 @@ Consulte os próprios documentos para identificar o que foi executado, o que pos
 - [x] Detalhamento de demanda.
 - [x] Login demonstrativo.
 - [x] Cadastro e perfil de cidadão locais.
-- [x] Cancelamento persistente com confirmação, sem excluir o histórico.
+- [x] Cancelamento persistente com confirmação e retenção antes da exclusão automática.
+- [x] Limpeza persistente de Canceladas e Recusadas após 24 horas verificadas.
 - [x] Redefinição de senha demonstrativa.
 - [x] Home.
 - [x] Testes unitários e workflow inicial de CI.
