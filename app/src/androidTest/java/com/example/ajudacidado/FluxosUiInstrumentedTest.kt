@@ -20,6 +20,7 @@ import com.example.ajudacidado.domain.model.StatusDemanda
 import com.example.ajudacidado.ui.CidadaoViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.example.ajudacidado.ui.DemandaViewModel
+import com.example.ajudacidado.ui.NovaDemandaViewModel
 import com.example.ajudacidado.ui.theme.AjudaCidadãoTheme
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -43,7 +44,7 @@ class FluxosUiInstrumentedTest {
             }
         }
         val cidadaoViewModel = CidadaoViewModel(cidadaoRepository)
-        compose.setContent { AjudaCidadãoTheme { AppVozCidada(viewModel, cidadaoViewModel) } }
+        compose.setContent { AjudaCidadãoTheme { AppVozCidada(viewModel, cidadaoViewModel, NovaDemandaViewModel(null)) } }
     }
 
     @Test
