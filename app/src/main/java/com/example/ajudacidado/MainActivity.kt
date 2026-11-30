@@ -27,6 +27,10 @@ import com.example.ajudacidado.domain.model.StatusDemanda
 import com.example.ajudacidado.ui.DemandaViewModel
 import com.example.ajudacidado.ui.DemandaViewModelFactory
 import com.example.ajudacidado.ui.TelaCadastroDemanda
+import com.example.ajudacidado.ui.TelaNovaDemanda
+import com.example.ajudacidado.ui.NovaDemandaViewModel
+import com.example.ajudacidado.ui.NovaDemandaViewModelFactory
+import com.example.ajudacidado.data.remote.AssistenteHttp
 import com.example.ajudacidado.ui.TelaDetalheDemanda
 import com.example.ajudacidado.ui.TelaInicialCidada
 import com.example.ajudacidado.ui.TelaListaDemandas
@@ -65,16 +69,20 @@ class MainActivity : ComponentActivity() {
             this, CidadaoViewModelFactory(CidadaoRepositoryImpl(database.cidadaoDao()))
         )[CidadaoViewModel::class.java]
 
+        val novaDemandaViewModel = ViewModelProvider(this, NovaDemandaViewModelFactory(
+            BuildConfig.AI_PROXY_URL.takeIf { it.isNotBlank() }?.let { AssistenteHttp(it) }
+        ))[NovaDemandaViewModel::class.java]
+
         setContent {
             AjudaCidadãoTheme {
-                AppVozCidada(viewModel, cidadaoViewModel)
+                AppVozCidada(viewModel, cidadaoViewModel, novaDemandaViewModel)
             }
         }
     }
 }
 
 @Composable
-fun AppVozCidada(viewModel: DemandaViewModel, cidadaoViewModel: CidadaoViewModel) {
+fun AppVozCidada(viewModel: DemandaViewModel, cidadaoViewModel: CidadaoViewModel, novaDemandaViewModel: NovaDemandaViewModel) {
 
     val cidadao by cidadaoViewModel.cidadao.collectAsState()
 
@@ -218,7 +226,8 @@ fun AppVozCidada(viewModel: DemandaViewModel, cidadaoViewModel: CidadaoViewModel
 
                 // CADASTRO DE DEMANDA TEMPORÁRIO
                 4 -> {
-                    TelaCadastroDemanda(
+                    TelaNovaDemanda(
+                        viewModel = novaDemandaViewModel,
                         onVoltar = { telaAtual = 1 },
                         onSalvar = {
                                 titulo, descricao, categoria, localizacao, onResultado ->
@@ -238,6 +247,7 @@ fun AppVozCidada(viewModel: DemandaViewModel, cidadaoViewModel: CidadaoViewModel
                                 onResultado(sucesso)
 
                                 if (sucesso) {
+                                    novaDemandaViewModel.limpar()
                                     telaAtual = 2
                                 }
                             }

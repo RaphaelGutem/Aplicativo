@@ -1,6 +1,26 @@
 # Evidências de validação real
 
-Verificação mais recente de Perfil, Redefinição e UI básica: [ui-acessibilidade.md](ui-acessibilidade.md), com resultados de 30/11/2026 e capturas em [ui-captures/](ui-captures/). As evidências abaixo preservam a validação histórica de 28/11/2026.
+## Auditoria acadêmica e integração preparada - 30/11/2026
+
+Código validado:7e11990, branch feat/conformidade-academica-chat. Não existe backend/provedor de IA. Os transportes usados nos testes são identificados como doubles.
+
+| Evidência atual | Conteúdo e limite |
+|---|---|
+| [metricas.json](auditoria/metricas.json) e XML em [auditoria/](auditoria/) |60 unitários sem falhas/skips; central241/259=93,05%, global267/1568=17,03%; badge local datada |
+| [instrumentacao.txt](auditoria/instrumentacao.txt) |23 instrumentados aprovados, Android17/API37 local; inclui dois E2E UI/Room real isolado |
+| [ci-remota.json](auditoria/ci-remota.json) e [extrato](auditoria/ci-instrumentacao-extrato.txt) | Dois jobs remotos aprovados no run46519655778;23 instrumentados Android15/API35 |
+| [nova-demanda-manual.png](auditoria/nova-demanda-manual.png) | Captura real, inspecionada, formulário com aviso de ausência de IA |
+| [assistente-indisponivel.png](auditoria/assistente-indisponivel.png) | Captura real, inspecionada, serviço indisponível; não simula conversa |
+| [carga/](carga/) | JTL real:200 consultas, zero erros, p95=10ms; SQLite/JDBC desktop, não UI Android |
+| [falha da atualização OWASP](seguranca/owasp-atualizacao-falhou.txt) | NVD indisponível sem chave válida; scanner NÃO concluído |
+
+Lint:zero erros/18 avisos; builds Debug/AndroidTest e gate central aprovados. Relatórios HTML completos ficam em app/build/reports e nos artefatos CI. [Estratégia](../estrategia_testes.md), [carga reproduzível](../../tests/non-functional/README.md) e [segurança](seguranca-estatica.md).
+
+## Evidências anteriores preservadas
+
+[UI/acessibilidade](ui-acessibilidade.md), [ícone/splash](app-icon-splash.md), [capturas de cadastro/cancelamento](cadastro-cancelamento/) e [retenção](retencao-demandas.md) registram etapas anteriores. Seus números de testes e hashes não são os atuais. Capturas históricas permanecem em [ui-captures/](ui-captures/); não são novas medições de acessibilidade.
+
+As evidências abaixo preservam a validação histórica de28/11/2026.
 
 Validação executada em 28/11/2026 no emulador `Pixel_9_Pro` (`emulator-5554`), Android 17, API 37.
 

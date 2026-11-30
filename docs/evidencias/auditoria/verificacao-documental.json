@@ -1,0 +1,11 @@
+{
+  "documentos_markdown_verificados": 20,
+  "links_locais_verificados": 94,
+  "links_quebrados": 0,
+  "paginas_pdf": 8,
+  "texto_fora_da_pagina": 0,
+  "pdf_sha256": "0eb38fb5b52e18595fb24c5b642fd6718c91f83a383214004562201a37e696ff",
+  "copias_pdf_identicas": true,
+  "revisao_visual": "Oito páginas renderizadas com Poppler e inspecionadas na sessão; sem corte/sobreposição observados",
+  "unitarios": 60
+}

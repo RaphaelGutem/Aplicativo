@@ -6,11 +6,11 @@ O Voz Cidadã é um MVP Android para registrar e consultar demandas comunitária
 
 ## Escopo da versão
 
-Esta versão entrega acesso demonstrativo, cadastro de demandas, validação básica, Room, listagem, busca por título, filtros por categoria/status, detalhes, cadastro de um perfil local de cidadão (nome e e-mail), Perfil, orientação de redefinição, cancelamento local de demandas ativas e limpeza persistente por WorkManager. Não entrega autenticação real, conta on-line, recuperação efetiva de conta, backend, sincronização ou alteração remota de status.
+Esta versão entrega acesso demonstrativo, cadastro de demandas, validação básica, Room, listagem, busca por título, filtros por categoria/status, detalhes, perfil local de cidadão, orientação de redefinição, cancelamento e retenção por WorkManager. A coleta conversacional está preparada com contrato HTTPS, revisão editável e consentimento; sem backend configurado, o app informa indisponibilidade e mantém cadastro manual. Não entrega autenticação real, conta on-line, recuperação efetiva, backend/provedor de IA, sincronização ou alteração remota de status.
 
 ## Elicitação
 
-Não há entrevistas ou questionários realizados no repositório; não são inventados resultados. Para a próxima iteração estão preparados teste de usabilidade moderado e questionário pós-teste em [`elicitation/protocolo_feedback.md`](elicitation/protocolo_feedback.md), com modelos anônimos de [registro](elicitation/registro_respostas.md) e [análise](elicitation/analise_feedback.md). As personas abaixo são hipóteses de design, a validar.
+Foram documentadas duas técnicas analíticas: modelagem de personas hipotéticas e benchmarking de orientações oficiais do Fala.BR/SP156, com método, fontes e decisões em [análise documental](elicitation/analise_documental.md). Não houve entrevistas, aplicação de questionário ou teste com usuários reais. O protocolo e os modelos de [registro](elicitation/registro_respostas.md) e [análise](elicitation/analise_feedback.md) continuam preparados e vazios. Não se confunde pesquisa de mesa com validação empírica das personas.
 
 ## Personas
 
@@ -31,36 +31,43 @@ Não há entrevistas ou questionários realizados no repositório; não são inv
 | RF-07 | Filtrar por categoria e status. | Should | Implementado |
 | RF-08 | Exibir detalhes da demanda selecionada. | Should | Implementado |
 | RF-09 | Cancelar demanda mediante confirmação. | Could | Implementado localmente para estados ativos; mantém o registro até vencer a retenção de 24 horas |
-| RF-10 | Criar conta de cidadão. | Could | Cadastro de perfil local implementado; conta/autenticação on-line continuam fora do MVP |
-| RF-11 | Recuperar senha. | Could | Interface demonstrativa com validação e orientação; sem envio de e-mail ou recuperação real |
+| RF-10 | Persistir perfil local de cidadão. | Could | Implementado; um perfil por instalação, sem autenticação |
+| RF-11 | Orientar redefinição no MVP demonstrativo. | Could | Interface com validação e orientação; não recupera conta nem envia e-mail |
 | RF-12 | Sincronizar com serviço remoto. | Won't no MVP | Não implementado |
+| RF-13 | Coletar relato por chat com IA real. | Could (extensão solicitada) | Contrato/cliente/UI preparados; backend, provedor e autenticação pendentes |
+| RF-14 | Revisar/corrigir proposta e confirmar antes de registrar. | Must para o chat | Implementado e automatizado com serviço de teste explícito; não prova IA real |
+| RF-15 | Excluir Canceladas/Recusadas após retenção de 24 horas. | Must | Implementado e testado; relógio/reboot/Android podem atrasar execução |
 
 ## Requisitos não funcionais mensuráveis
 
 | ID | Critério de aceite |
 |---|---|
-| RNF-01 | Em API 26+, abrir lista com até 100 demandas em até 2 segundos, medido em teste manual cronometrado. |
+| RNF-01 | Abrir lista com até 100 demandas em até 2 segundos em API 26+; distinguir a meta de UI do orçamento de 2s para a consulta SQL. |
 | RNF-02 | Serviços centrais devem atingir 70% de cobertura de linhas por ferramenta versionada. |
 | RNF-03 | Build de demonstração deve concluir testes unitários, lint e APK sem erros. |
 | RNF-04 | Campos compostos apenas por espaços devem impedir cadastro e produzir retorno visual em até 1 segundo. |
 | RNF-05 | Dados devem sobreviver a fechar e reabrir o app, comprovado por teste instrumentado ou roteiro registrado. |
 | RNF-06 | Verificação de dependências não pode ter vulnerabilidade crítica sem aceitação de risco registrada. |
+| RNF-07 | Transporte do assistente: somente HTTPS, redirects desabilitados, timeouts 10s/15s e resposta de até 64 KiB; nenhuma chave de provedor no APK. |
+| RNF-08 | Chat: no máximo 20 mensagens no histórico e 4.000 caracteres por mensagem; entradas fora dos limites não chamam o serviço. |
 
-RNF-02 superou a meta central na medição histórica registrada (94,68% central; 11,32% global, escopos distintos). RNF-03 e RNF-05 possuem resultados e evidências de build/persistência em [ui-acessibilidade.md](evidencias/ui-acessibilidade.md). RNF-01 e o prazo de 1 segundo do RNF-04 não foram medidos; RNF-06 não foi comprovado, pois não houve scanner de vulnerabilidades. Ver [qualidade.md](qualidade.md) para escopos e limites da evidência, sem presumir nova medição nesta consolidação.
+Medição atual: RNF-02 = 93,05% central (241/259); global 17,03% (267/1568), escopos distintos. O escopo central inclui Domain, Repositories, todos os ViewModels e helpers autorais do DAO, sem código Room gerado. RNF-03/RNF-05: 60 unitários, 23 instrumentados, lint/build aprovados e reabertura Room. RNF-01: JMeter mede SQL desktop (p95 10ms, máximo 253ms), não comprova o tempo de renderização Android. RNF-04 tem validação funcional, mas o limite de 1s não foi cronometrado. RNF-06 permanece não comprovado: a atualização OWASP/NVD falhou, sem scan concluído. RNF-07 é controle implementado/inspecionado e contrato testado, sem endpoint TLS real disponível; RNF-08 tem testes de limites. Evidências em [qualidade.md](qualidade.md).
 
 ## Regras de negócio
 
-1. Título e descrição são obrigatórios e não podem conter apenas espaços.
-2. Localização vazia é armazenada como nula.
-3. Nova demanda recebe status `RECEBIDA` e prioridade `MEDIA`.
-4. O identificador é único e gerado no aplicativo.
-5. A listagem é ordenada por data decrescente.
-6. Busca, categoria e status são combinados nos filtros.
-7. Falha de persistência não deve encerrar a interface e deve informar o usuário.
-8. Cancelamento exige confirmação e é permitido somente em `RECEBIDA`, `EM_ANALISE` ou `EM_ANDAMENTO`; `CONCLUIDA`, `RECUSADA` e `CANCELADA` são terminais para essa ação. A ação não exclui imediatamente o registro, que continua consultável/filtrável até a limpeza após o prazo de retenção.
-9. O perfil local exige nome não vazio e e-mail com validação básica. Há somente um perfil por instalação, preservado em novo cadastro; não são armazenadas senhas nem oferecida autenticação por esse cadastro.
-10. `CANCELADA` e `RECUSADA` são excluídas permanentemente depois de 24 horas no estado atual. A mudança persiste a data e reinicia o prazo; regravar o mesmo estado não renova a retenção. Outros estados não são excluídos. Para legados sem data, inicia-se uma janela na primeira verificação. Agendamento e proteção contra alterações do relógio podem atrasar a execução, conforme [evidência e limites](evidencias/retencao-demandas.md).
+1. **RN-01:** Título e descrição são obrigatórios e não podem conter apenas espaços.
+2. **RN-02:** Localização vazia é armazenada como nula.
+3. **RN-03:** Nova demanda recebe status `RECEBIDA` e prioridade `MEDIA`.
+4. **RN-04:** O identificador é único e gerado no aplicativo; não é protocolo de órgão público.
+5. **RN-05:** A listagem é ordenada por data decrescente.
+6. **RN-06:** Busca, categoria e status são combinados nos filtros.
+7. **RN-07:** Falha de persistência deve produzir feedback; envio pendente não pode gerar cadastro duplicado por toque repetido.
+8. **RN-08:** Cancelamento exige confirmação e é permitido somente em `RECEBIDA`, `EM_ANALISE` ou `EM_ANDAMENTO`; estados terminais não permitem a ação. Registro mantido até vencer retenção.
+9. **RN-09:** Perfil exige nome/e-mail válidos, é único por instalação e não representa autenticação.
+10. **RN-10:** Retenção de `CANCELADA`/`RECUSADA` usa data do estado e tempo verificável, reinicia em transição e não na regravação do mesmo estado. Outros estados preservados. Legados iniciam janela na primeira observação; reboot/relógio/Android podem atrasar. [Detalhes](evidencias/retencao-demandas.md).
+11. **RN-11:** O assistente não persiste demandas; somente o clique explícito no formulário revisado chama o registro existente.
+12. **RN-12:** Não fabricar categoria, localização, protocolo ou informações não fornecidas. Campo/categoria ausente exige esclarecimento no serviço e revisão; validar o enum não comprova ausência de alucinações.
 
 ## Rastreabilidade
 
-Os cenários de aceitação estão em [features/demandas.feature](features/demandas.feature). Esta especificação diferencia recursos implementados de propostas para evitar que o escopo acadêmico declare funcionalidades não entregues.
+Histórias em [historias_usuario.md](historias_usuario.md), Gherkin em [features/](features/) e vínculos RF/US/RN/CT/implementação em [rastreabilidade.md](rastreabilidade.md). Metas e resultados não são sinônimos: itens não medidos ou dependentes do serviço continuam explicitados.

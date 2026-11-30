@@ -20,6 +20,7 @@ import com.example.ajudacidado.domain.model.StatusDemanda
 import com.example.ajudacidado.ui.CidadaoViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.example.ajudacidado.ui.DemandaViewModel
+import com.example.ajudacidado.ui.NovaDemandaViewModel
 import com.example.ajudacidado.ui.theme.AjudaCidadãoTheme
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -43,7 +44,7 @@ class FluxosUiInstrumentedTest {
             }
         }
         val cidadaoViewModel = CidadaoViewModel(cidadaoRepository)
-        compose.setContent { AjudaCidadãoTheme { AppVozCidada(viewModel, cidadaoViewModel) } }
+        compose.setContent { AjudaCidadãoTheme { AppVozCidada(viewModel, cidadaoViewModel, NovaDemandaViewModel(null)) } }
     }
 
     @Test
@@ -72,8 +73,8 @@ class FluxosUiInstrumentedTest {
         entrar()
         compose.onNodeWithText("Olá, Yuri").assertIsDisplayed()
         compose.onNodeWithText("Minhas\ndemandas").assertIsDisplayed()
-        compose.onNodeWithText("Acompanhar").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Perfil").performClick()
+        compose.onNodeWithText("Acompanhar").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Perfil", substring = false).performClick()
         compose.onNodeWithText("Cidadão demonstrativo").assertIsDisplayed()
         compose.onNodeWithText("Sair").performClick()
         compose.onNodeWithText("Esqueci minha senha").assertIsDisplayed()

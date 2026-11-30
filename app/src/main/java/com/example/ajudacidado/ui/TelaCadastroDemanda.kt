@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.ajudacidado.domain.model.Categoria
+import com.example.ajudacidado.domain.model.RascunhoDemanda
 import androidx.compose.material3.MaterialTheme
 import com.example.ajudacidado.ui.components.AppTopBar
 import com.example.ajudacidado.ui.components.label
@@ -35,15 +36,19 @@ fun TelaCadastroDemanda(
         String,
         (Boolean) -> Unit
     ) -> Unit,
-    onVoltar: () -> Unit = {}
+    onVoltar: () -> Unit = {},
+    rascunhoInicial: RascunhoDemanda? = null,
+    aviso: String? = null,
+    onAssistente: (() -> Unit)? = null
 ) {
-    var titulo by remember { mutableStateOf("") }
-    var descricao by remember { mutableStateOf("") }
-    var localizacao by remember { mutableStateOf("") }
+    var titulo by remember { mutableStateOf(rascunhoInicial?.titulo ?: "") }
+    var descricao by remember { mutableStateOf(rascunhoInicial?.descricao ?: "") }
+    var localizacao by remember { mutableStateOf(rascunhoInicial?.localizacao ?: "") }
     var erroAoSalvar by remember { mutableStateOf(false) }
+    var salvando by remember { mutableStateOf(false) }
 
     var categoriaSelecionada by remember {
-        mutableStateOf(Categoria.OUTROS)
+        mutableStateOf(rascunhoInicial?.categoria ?: Categoria.OUTROS)
     }
 
     var menuAberto by remember {
@@ -68,6 +73,9 @@ fun TelaCadastroDemanda(
         ) {
 
             Text("Registre um problema ou necessidade da comunidade.")
+
+            aviso?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            onAssistente?.let { abrir -> androidx.compose.material3.TextButton(onClick = abrir) { Text("Sobre o assistente de IA") } }
 
             OutlinedTextField(
                 value = titulo,
@@ -143,15 +151,17 @@ fun TelaCadastroDemanda(
             Button(
                 onClick = {
                     if (
-                        titulo.isNotBlank() &&
+                        !salvando && titulo.isNotBlank() &&
                         descricao.isNotBlank()
                     ) {
+                        salvando = true
                         onSalvar(
                             titulo.trim(),
                             descricao.trim(),
                             categoriaSelecionada,
                             localizacao.trim()
                         ) { sucesso ->
+                            salvando = false
                             if (sucesso) {
                                 titulo = ""
                                 descricao = ""
@@ -164,10 +174,10 @@ fun TelaCadastroDemanda(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = titulo.isNotBlank() &&
+                enabled = !salvando && titulo.isNotBlank() &&
                         descricao.isNotBlank()
             ) {
-                Text("Registrar demanda")
+                Text(if (salvando) "Salvando…" else "Registrar demanda")
             }
 
             if (erroAoSalvar) {

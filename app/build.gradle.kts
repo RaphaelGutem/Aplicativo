@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -18,6 +20,11 @@ android {
     }
 
     defaultConfig {
+        val proxyUrl = providers.gradleProperty("vozCidada.aiProxyUrl").orElse("").get().trim()
+        require(proxyUrl.isEmpty() || URI(proxyUrl).let {
+            it.scheme == "https" && !it.host.isNullOrBlank() && it.rawUserInfo == null && it.rawQuery == null && it.rawFragment == null
+        }) { "Use um endpoint HTTPS sem credenciais na URL" }
+        buildConfigField("String", "AI_PROXY_URL", "\"$proxyUrl\"")
         applicationId = "com.example.ajudacidado"
         minSdk = 26
         targetSdk = 36
@@ -40,8 +47,11 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
+
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
@@ -99,10 +109,23 @@ tasks.register<JacocoReport>("jacocoCoreCoverageReport") {
                 "**/domain/model/**",
                 "**/domain/usecase/**",
                 "**/data/repository/**",
-                "**/ui/DemandaViewModel*.class"
+                "**/ui/*ViewModel*.class",
+                "**/data/local/dao/DemandaDao*.class"
             )
+            exclude("**/*_Impl*.class") // Implementações geradas pelo Room; helpers autorais permanecem.
         }
     )
     sourceDirectories.setFrom(files("src/main/java"))
     executionData.setFrom(fileTree(layout.buildDirectory) { include("jacoco/testDebugUnitTest.exec") })
+}
+
+tasks.register<JacocoCoverageVerification>("checkCoreCoverage") {
+    dependsOn("jacocoCoreCoverageReport")
+    classDirectories.setFrom(tasks.named<JacocoReport>("jacocoCoreCoverageReport").get().classDirectories)
+    executionData.setFrom(fileTree(layout.buildDirectory) { include("jacoco/testDebugUnitTest.exec") })
+    doFirst {
+        require(classDirectories.files.isNotEmpty()) { "Não há classes centrais para medir" }
+        require(executionData.files.any { it.exists() && it.length() > 0 }) { "Não há execução JaCoCo válida" }
+    }
+    violationRules { rule { limit { counter = "LINE"; value = "COVEREDRATIO"; minimum = "0.70".toBigDecimal() } } }
 }
