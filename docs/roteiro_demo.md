@@ -9,4 +9,6 @@
 7. Demonstrar busca, filtros de categoria/status e abertura dos detalhes.
 8. Voltar à lista, encerrar e reabrir o app; acessar a lista novamente para demonstrar a persistência Room.
 9. Explicar a arquitetura: Compose/UI → ViewModel → use case/Repository → Room/DAO.
-10. Mostrar os testes e CI: unitários, lint, build e teste DAO instrumentado; declarar claramente que não há autenticação real, backend ou painel administrativo.
+10. Mostrar Perfil e Sair, depois “Esqueci minha senha”: demonstrar validação e o aviso de que nenhum e-mail é enviado nem senha alterada.
+11. Apresentar as evidências já registradas: 25 testes unitários, cinco instrumentados (três de UI), lint/build e CI. Distinguir a medição central de 94,68% da global de 11,32%, históricas e anteriores às novas telas.
+12. Declarar as limitações: sem autenticação real, backend ou painel administrativo; elicitação preparada sem coleta e scanner de vulnerabilidades não executado. Usar [qualidade.md](qualidade.md) e o PDF consolidado como apoio.

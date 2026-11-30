@@ -6,7 +6,7 @@ O Voz Cidadã é um MVP Android para registrar e consultar demandas comunitária
 
 ## Escopo da versão
 
-Esta versão entrega acesso demonstrativo, cadastro, validação básica, Room, listagem, busca por título, filtros por categoria/status e detalhes. Não entrega autenticação real, cadastro de cidadão, cancelamento, WorkManager, backend, sincronização ou alteração remota de status.
+Esta versão entrega acesso demonstrativo, cadastro de demandas, validação básica, Room, listagem, busca por título, filtros por categoria/status, detalhes, Perfil demonstrativo e orientação de redefinição de senha. Não entrega autenticação real, cadastro de cidadão, recuperação efetiva de conta, cancelamento, WorkManager, backend, sincronização ou alteração remota de status.
 
 ## Elicitação
 
@@ -32,7 +32,7 @@ Não há entrevistas ou questionários realizados no repositório; não são inv
 | RF-08 | Exibir detalhes da demanda selecionada. | Should | Implementado |
 | RF-09 | Cancelar demanda mediante confirmação. | Could | Não implementado nesta branch |
 | RF-10 | Criar conta de cidadão. | Could | Placeholder; não implementado |
-| RF-11 | Recuperar senha. | Could | Placeholder; não implementado |
+| RF-11 | Recuperar senha. | Could | Interface demonstrativa com validação e orientação; sem envio de e-mail ou recuperação real |
 | RF-12 | Sincronizar com serviço remoto. | Won't no MVP | Não implementado |
 
 ## Requisitos não funcionais mensuráveis
@@ -46,7 +46,7 @@ Não há entrevistas ou questionários realizados no repositório; não são inv
 | RNF-05 | Dados devem sobreviver a fechar e reabrir o app, comprovado por teste instrumentado ou roteiro registrado. |
 | RNF-06 | Verificação de dependências não pode ter vulnerabilidade crítica sem aceitação de risco registrada. |
 
-RNF-01, RNF-02, RNF-05 e RNF-06 são metas: este repositório ainda não contém evidência suficiente para afirmá-las atendidas.
+RNF-02 superou a meta central na medição histórica registrada (94,68% central; 11,32% global, escopos distintos). RNF-03 e RNF-05 possuem resultados e evidências de build/persistência em [ui-acessibilidade.md](evidencias/ui-acessibilidade.md). RNF-01 e o prazo de 1 segundo do RNF-04 não foram medidos; RNF-06 não foi comprovado, pois não houve scanner de vulnerabilidades. Ver [qualidade.md](qualidade.md) para escopos e limites da evidência, sem presumir nova medição nesta consolidação.
 
 ## Regras de negócio
 

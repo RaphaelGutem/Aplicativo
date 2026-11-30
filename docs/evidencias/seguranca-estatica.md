@@ -31,3 +31,11 @@ Data da revisão: 30/11/2026. Esta análise é estática e limitada ao código e
 2. Reavaliar criptografia em repouso e política de retenção quando o app armazenar dados sensíveis.
 3. Incluir scanner de dependências no CI quando houver ferramenta/credencial aprovada e registrar a saída.
 4. Manter `allowBackup="false"` enquanto a política de cópia e recuperação de dados não for definida.
+
+## Assinatura do APK existente
+
+Na consolidação documental de 30/11/2026, foi executado `apksigner verify --verbose app/build/outputs/apk/debug/app-debug.apk`, sem recompilar o app. Resultado: `Verifies`, esquema v2 verificado e um assinante; v1, v3, v3.1, v3.2, v4 e SourceStamp não verificados nesse artefato.
+
+SHA-256 do arquivo analisado: `2F5EA28E18AFEE9CCC1B814FFEEFED521A5B995A6878D15A87AACA65DEB238C0`.
+
+Essa evidência substitui a afirmação antiga do commit `6e7a8f5` para o artefato local disponível. Não é scanner de vulnerabilidades, não verifica ausência de código malicioso e não comprova que outro APK tenha a mesma assinatura/hash.
