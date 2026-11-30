@@ -1,191 +1,109 @@
 package com.example.ajudacidado.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircleOutline
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ajudacidado.R
 import com.example.ajudacidado.domain.model.Demanda
-import com.example.ajudacidado.ui.design.VozCidadaPrimaryButton
-import com.example.ajudacidado.ui.design.VozCidadaSpacing
+import com.example.ajudacidado.ui.components.ActionCard
+import com.example.ajudacidado.ui.components.AppTopBar
+import com.example.ajudacidado.ui.components.DemandListItem
+import com.example.ajudacidado.ui.components.EmptyState
+import com.example.ajudacidado.ui.components.PrimaryButton
+import com.example.ajudacidado.ui.components.SectionHeader
+import com.example.ajudacidado.ui.theme.VozDimens
+import com.example.ajudacidado.ui.theme.VozShapes
 
 @Composable
 fun TelaInicialCidada(
     onMinhasDemandas: () -> Unit,
     onCriarDemanda: () -> Unit,
-    demandasRecentes: List<Demanda> = emptyList()
+    demandasRecentes: List<Demanda> = emptyList(),
+    onAcompanhar: () -> Unit = {},
+    onNotificacoes: () -> Unit = {}
 ) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(horizontal = VozCidadaSpacing.medium),
-            verticalArrangement = Arrangement.spacedBy(VozCidadaSpacing.medium)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = VozCidadaSpacing.medium),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Voz Cidadã", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Participação que se transforma em ação",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                AssistChip(onClick = {}, label = { Text("Cidadão") })
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        item {
+            Column {
+                AppTopBar(onNotifications = onNotificacoes, showAvatar = true)
+                Surface(modifier = Modifier.fillMaxWidth().padding(horizontal = VozDimens.pageHorizontal).height(1.dp), color = MaterialTheme.colorScheme.outlineVariant) {}
             }
-
+        }
+        item {
+            Column(Modifier.padding(horizontal = VozDimens.pageHorizontal), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Olá, Yuri", style = MaterialTheme.typography.headlineLarge)
+                Text("Bem-vindo ao Voz Cidadã", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Normal)
+            }
+        }
+        item {
             Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.padding(horizontal = VozDimens.pageHorizontal).fillMaxWidth().height(244.dp),
+                shape = VozShapes.hero,
                 color = MaterialTheme.colorScheme.primary
             ) {
-                Column(
-                    modifier = Modifier.padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        "Olá! Sua voz importa.",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onPrimary
-                    )
-                    Text(
-                        "Registre uma demanda ou acompanhe os relatos que você já criou.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onPrimary
-                    )
-                    VozCidadaPrimaryButton(
-                        text = "Registrar nova demanda",
-                        onClick = onCriarDemanda,
-                        modifier = Modifier.padding(top = 6.dp)
-                    )
-                }
-            }
-
-            Text(
-                "Ações rápidas",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(top = 4.dp)
-            )
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                shape = RoundedCornerShape(20.dp),
-                onClick = onMinhasDemandas
-            ) {
-                Row(
-                    modifier = Modifier.padding(20.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Surface(
-                        modifier = Modifier.width(48.dp),
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.secondaryContainer
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(
+                        modifier = Modifier.weight(1f).padding(start = 22.dp, top = 22.dp, bottom = 22.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            "01",
-                            modifier = Modifier.padding(vertical = 14.dp),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                        )
+                        Text("Participe da\nsua cidade", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimary)
+                        Text("Registre demandas, sugira melhorias e ajude a construir uma cidade melhor.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary)
+                        PrimaryButton("Registrar demanda  →", onCriarDemanda, Modifier.fillMaxWidth())
                     }
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Minhas demandas", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "Consulte status, filtros e detalhes dos seus registros.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Text("Ver", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                }
-            }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                ),
-                shape = RoundedCornerShape(20.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text("Como funciona", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "Descreva o problema, escolha a categoria e acompanhe sua demanda em um único lugar.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    Image(
+                        painter = painterResource(R.drawable.civic_hero_reference),
+                        contentDescription = "Ilustração da cidade",
+                        modifier = Modifier.width(158.dp).height(244.dp).clip(VozShapes.hero),
+                        contentScale = ContentScale.Crop
                     )
                 }
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Demandas recentes", style = MaterialTheme.typography.titleMedium)
-                AssistChip(onClick = onMinhasDemandas, label = { Text("Ver todas") })
+        }
+        item {
+            Column(Modifier.padding(horizontal = VozDimens.pageHorizontal), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("O que você deseja fazer?", style = MaterialTheme.typography.titleLarge)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    ActionCard("Nova\ndemanda", "Registre uma solicitação", Icons.Default.AddCircleOutline, true, onCriarDemanda, Modifier.weight(1f).height(210.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        ActionCard("Minhas\ndemandas", null, Icons.Default.Checklist, false, onMinhasDemandas, Modifier.fillMaxWidth().weight(1f))
+                        ActionCard("Acompanhar", "Veja o andamento", Icons.Default.Timeline, false, onAcompanhar, Modifier.fillMaxWidth().weight(1f))
+                    }
+                }
             }
-
-            if (demandasRecentes.isEmpty()) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant
-                ) {
-                    Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Sua cidade começa por você", style = MaterialTheme.typography.titleMedium)
-                        Text("Ainda não há demandas cadastradas. Registre a primeira para começar.", style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            } else {
-                demandasRecentes.take(3).forEach { demanda ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = RoundedCornerShape(18.dp),
-                        onClick = onMinhasDemandas
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(demanda.titulo, style = MaterialTheme.typography.titleMedium)
-                            Text(demanda.categoria.name.replace("_", " "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(demanda.status.name.replace("_", " "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                }
+        }
+        item { SectionHeader("Solicitações recentes", "Ver todas  ›", onMinhasDemandas, Modifier.padding(horizontal = VozDimens.pageHorizontal)) }
+        if (demandasRecentes.isEmpty()) {
+            item { EmptyState("Sua lista começa aqui", "Registre a primeira demanda para acompanhar sua cidade.", "Nova demanda", onCriarDemanda, Modifier.padding(horizontal = VozDimens.pageHorizontal)) }
+        } else {
+            items(demandasRecentes.take(3), key = { it.id }) { demanda ->
+                DemandListItem(demanda, onMinhasDemandas, Modifier.padding(horizontal = VozDimens.pageHorizontal))
             }
         }
     }
