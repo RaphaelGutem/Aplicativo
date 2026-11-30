@@ -6,7 +6,7 @@ O Voz Cidadã é um MVP Android para registrar e consultar demandas comunitária
 
 ## Escopo da versão
 
-Esta versão entrega acesso demonstrativo, cadastro de demandas, validação básica, Room, listagem, busca por título, filtros por categoria/status, detalhes, Perfil demonstrativo e orientação de redefinição de senha. Não entrega autenticação real, cadastro de cidadão, recuperação efetiva de conta, cancelamento, WorkManager, backend, sincronização ou alteração remota de status.
+Esta versão entrega acesso demonstrativo, cadastro de demandas, validação básica, Room, listagem, busca por título, filtros por categoria/status, detalhes, cadastro de um perfil local de cidadão (nome e e-mail), Perfil, orientação de redefinição e cancelamento local de demandas ativas. Não entrega autenticação real, conta on-line, recuperação efetiva de conta, WorkManager, backend, sincronização ou alteração remota de status.
 
 ## Elicitação
 
@@ -30,8 +30,8 @@ Não há entrevistas ou questionários realizados no repositório; não são inv
 | RF-06 | Buscar demandas por título. | Should | Implementado |
 | RF-07 | Filtrar por categoria e status. | Should | Implementado |
 | RF-08 | Exibir detalhes da demanda selecionada. | Should | Implementado |
-| RF-09 | Cancelar demanda mediante confirmação. | Could | Não implementado nesta branch |
-| RF-10 | Criar conta de cidadão. | Could | Placeholder; não implementado |
+| RF-09 | Cancelar demanda mediante confirmação. | Could | Implementado localmente para estados ativos; preserva histórico |
+| RF-10 | Criar conta de cidadão. | Could | Cadastro de perfil local implementado; conta/autenticação on-line continuam fora do MVP |
 | RF-11 | Recuperar senha. | Could | Interface demonstrativa com validação e orientação; sem envio de e-mail ou recuperação real |
 | RF-12 | Sincronizar com serviço remoto. | Won't no MVP | Não implementado |
 
@@ -57,6 +57,8 @@ RNF-02 superou a meta central na medição histórica registrada (94,68% central
 5. A listagem é ordenada por data decrescente.
 6. Busca, categoria e status são combinados nos filtros.
 7. Falha de persistência não deve encerrar a interface e deve informar o usuário.
+8. Cancelamento exige confirmação e é permitido somente em `RECEBIDA`, `EM_ANALISE` ou `EM_ANDAMENTO`; `CONCLUIDA`, `RECUSADA` e `CANCELADA` são terminais para essa ação. O registro não é excluído e continua consultável/filtrável.
+9. O perfil local exige nome não vazio e e-mail com validação básica. Há somente um perfil por instalação, preservado em novo cadastro; não são armazenadas senhas nem oferecida autenticação por esse cadastro.
 
 ## Rastreabilidade
 

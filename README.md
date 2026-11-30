@@ -32,7 +32,7 @@ Manifestações sobre problemas urbanos e necessidades comunitárias podem ficar
 
 O Voz Cidadã oferece um fluxo digital para registrar, armazenar localmente e consultar demandas comunitárias.
 
-A aplicação permite registrar informações como título, descrição, categoria e localização opcional. Os dados são armazenados localmente no dispositivo por meio do Room, e a interface oferece acesso à listagem e ao detalhamento das demandas.
+A aplicação registra título, descrição, categoria e localização opcional, permite consultar e cancelar demandas ativas e mantém o histórico no Room. Um perfil de cidadão (nome e e-mail) pode ser cadastrado localmente e aparece na Home e no Perfil.
 
 > **Escopo atual:** MVP Android com persistência local. O aplicativo ainda não possui backend remoto nem autenticação real.
 
@@ -41,6 +41,9 @@ A aplicação permite registrar informações como título, descrição, categor
 ### Disponíveis no MVP
 
 - **Login demonstrativo:** interface de entrada com validações locais; não representa autenticação real.
+- **Cadastro de cidadão local:** nome obrigatório e e-mail com validação básica, persistidos no Room. Há um perfil por instalação; novo cadastro não sobrescreve o anterior. Não são solicitados CPF, data de nascimento ou senha para esse perfil.
+- **Perfil:** apresenta os dados cadastrados; sem cadastro, mantém a identificação demonstrativa. Sair retorna ao login e preserva os dados locais.
+- **Redefinição demonstrativa:** valida a entrada e explica que nenhum e-mail é enviado ou senha alterada.
 - **Home:** painel inicial com acesso às ações principais e demandas recentes.
 - **Cadastro de demandas:** registro de título, descrição, categoria e localização opcional.
 - **Validação de formulário:** validação dos campos necessários antes do registro.
@@ -48,13 +51,14 @@ A aplicação permite registrar informações como título, descrição, categor
 - **Listagem de demandas:** consulta dos registros existentes.
 - **Busca e filtros:** recursos de consulta presentes no fluxo de demandas.
 - **Detalhamento:** visualização dos dados de uma demanda selecionada.
-- **Status:** representação do estado de acompanhamento conforme o modelo do aplicativo.
+- **Cancelamento persistente:** nos detalhes, exige confirmação e muda somente o status, mantendo a demanda no histórico. Permitido em Recebida, Em análise e Em andamento; Resolvida, Recusada e Cancelada não podem ser canceladas. Não há desfazer.
+- **Status e filtros:** Recebida, Em análise, Em andamento, Resolvida, Recusada e Cancelada. Canceladas continuam visíveis na lista e podem ser filtradas por status.
 
 ### Fora do escopo atual / planejado
 
 - Backend e sincronização entre dispositivos.
 - Autenticação real, gerenciamento de sessão e recuperação de senha.
-- Perfil de cidadão.
+- Autenticação de cidadãos e edição/exclusão do perfil local.
 - Edição e exclusão de demandas.
 - Painel administrativo.
 - Atualização de status por agentes ou administradores.
@@ -63,7 +67,7 @@ A aplicação permite registrar informações como título, descrição, categor
 - Dashboard de indicadores.
 - Recursos de Inteligência Artificial.
 
-Os itens planejados não são considerados funcionalidades implementadas.
+Os itens planejados não são considerados funcionalidades implementadas. O perfil local não é uma conta on-line, não valida identidade ou propriedade do e-mail e não associa demandas a usuários autenticados. Todos os registros pertencem à instalação local.
 
 ## Interface
 
@@ -71,7 +75,17 @@ A interface utiliza Jetpack Compose e Material 3, com um design system compartil
 
 O redesign visual está sendo desenvolvido por etapas e branches isoladas, preservando os fluxos funcionais do MVP.
 
-> Screenshots reais do aplicativo podem ser adicionados em `docs/images/` e referenciados nesta seção após serem organizados no repositório.
+Capturas reais da interface estão em [`docs/evidencias/ui-captures/`](docs/evidencias/ui-captures/). As imagens abaixo foram obtidas na validação anterior de UI; a identidade visual foi preservada na extensão de cadastro/cancelamento.
+
+<img src="docs/evidencias/ui-captures/home.png" width="240" alt="Home do Voz Cidadã com ações principais" />
+<img src="docs/evidencias/ui-captures/listagem.png" width="240" alt="Listagem de demandas persistidas" />
+
+Capturas da extensão de cadastro/cancelamento, com dados identificados como teste no emulador:
+
+<img src="docs/evidencias/cadastro-cancelamento/cadastro.png" width="240" alt="Cadastro local de cidadão com os campos nome e e-mail" />
+<img src="docs/evidencias/cadastro-cancelamento/perfil-local.png" width="240" alt="Perfil local preenchido no emulador" />
+<img src="docs/evidencias/cadastro-cancelamento/confirmacao.png" width="240" alt="Confirmação antes de cancelar uma demanda" />
+<img src="docs/evidencias/cadastro-cancelamento/cancelada.png" width="240" alt="Demanda mantida no histórico com status Cancelada" />
 
 ## Tecnologias
 
@@ -83,7 +97,7 @@ O redesign visual está sendo desenvolvido por etapas e branches isoladas, prese
 | Material 3 | Componentes e padrões de UI |
 | Room | Persistência local |
 | ViewModel | Estado e lógica de apresentação |
-| Coroutines | Operações assíncronas |
+| Coroutines e Flow | Operações assíncronas e observação do perfil local |
 | Gradle | Build e gerenciamento do projeto |
 | KSP | Processamento de código, incluindo Room |
 | Git e GitHub | Controle de versão e colaboração |
@@ -107,6 +121,10 @@ flowchart TD
 - **Domain:** modelos, interfaces de repositório e casos de uso.
 - **Data:** implementação de repositórios e acesso aos dados.
 - **Room:** banco local, entidades e DAO.
+
+O perfil usa `CidadaoViewModel` → `CadastrarCidadaoUseCase`/`CidadaoRepository` → Room. A validação fica no domínio e o perfil é observado por Flow. O cancelamento usa `DemandaViewModel` → `CancelarDemandaUseCase` → Repository/DAO: o caso de uso verifica o estado e o SQL faz um `UPDATE` condicional, impedindo transições concorrentes de estados terminais. Não há exclusão no cancelamento.
+
+O banco está na versão 3. A migração 2→3 apenas cria a tabela do perfil; a migração 1→2 permanece registrada. As demandas existentes são preservadas, e `CANCELADA` é armazenada na coluna textual de status já existente.
 
 ## Estrutura do projeto
 
@@ -141,7 +159,8 @@ AjudaCidadao/
 ### Requisitos
 
 - Android Studio.
-- JDK compatível com o Gradle Wrapper do projeto.
+- JDK 17 (também utilizado no CI).
+- Android SDK correspondente a `compileSdk` 37.1, conforme a configuração Gradle versionada.
 - Emulador Android ou dispositivo físico com Android 8.0 (API 26) ou superior.
 
 ### Passos
@@ -156,6 +175,8 @@ AjudaCidadao/
 3. Aguarde a sincronização do Gradle.
 4. Inicie um emulador ou conecte um dispositivo.
 5. Execute a configuração `app`.
+
+O cadastro é acessado pelo link **Cadastre-se** do login. Após salvar o perfil, volte ao login e use dados não vazios para entrar no modo demonstrativo. Para cancelar, abra uma demanda ativa, toque **Cancelar demanda** e confirme. Use dados de demonstração: o banco local não tem criptografia de aplicação; backup automático está desabilitado.
 
 ## Testes e CI
 
@@ -181,6 +202,38 @@ No Windows:
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
 
+Com emulador/dispositivo, a suíte instrumentada pode ser executada por `connectedDebugAndroidTest`. A validação desta extensão também utiliza o runner ADB diretamente para manter o app instalado. Os testes Room usam bancos de teste isolados; os testes Compose usam Repository fake.
+
+### Resultados e limites da evidência
+
+Validação desta extensão em 30/11/2026:
+
+| Verificação | Resultado comprovado |
+|---|---|
+| `testDebugUnitTest` | **37 testes aprovados**, zero falhas/erros |
+| `lintDebug` | Sucesso: zero erros, 19 avisos não bloqueantes |
+| `assembleDebug` e `assembleDebugAndroidTest` | Sucesso |
+| `git diff --check` | Sem erros |
+| Instrumentação via ADB, Pixel_9_Pro / Android 17 | **9 testes aprovados** (`OK (9 tests)`) |
+
+Os novos testes cobrem validação e normalização do perfil, preservação de perfil existente, ViewModels, Repository, confirmação e atualização visual do cancelamento, restrição de estados e persistência. O teste Room migra um banco versão 2, preserva a demanda, cadastra o perfil, cancela a demanda e reabre o arquivo para confirmar os dados. Outro teste verifica o `UPDATE` condicional contra todos os seis estados. Na UI, dispensar a confirmação mantém a demanda intacta.
+
+No aplicativo instalado no emulador, foram verificados o cadastro, a exibição do perfil, a confirmação e o cancelamento. Após encerrar o processo e reabrir o app, nome/e-mail continuaram disponíveis e a demanda permaneceu na lista e nos detalhes como Cancelada, sem oferecer novo cancelamento. As capturas foram inspecionadas visualmente; isso não substitui teste com usuários ou TalkBack.
+
+Relatórios unitários/lint ficam em `app/build/reports/`; a saída instrumentada local desta execução está em `build/cadastro-cancelamento-instrumentation.txt` (artefatos de build não versionados). Capturas reais estão em [`docs/evidencias/cadastro-cancelamento/`](docs/evidencias/cadastro-cancelamento/).
+
+A medição histórica de JaCoCo na entrega `6e1038c` foi **94,68% central (89/94 linhas)** e **11,32% global (98/866)**. São escopos diferentes e anteriores a esta extensão; os novos fluxos não estão incluídos nessa medição. Não se apresenta esse percentual como cobertura atual da aplicação inteira. Configuração e relatórios: `jacocoCoreCoverageReport` e `jacocoTestDebugUnitTestReport`, em `app/build/reports/jacoco/`.
+
+O CI executa testes unitários, lint e build em push/PR para `main`. Não executa instrumentados, scanner ou distribuição automática. Execuções remotas históricas verificadas estão em [`ci-cd.md`](docs/evidencias/ci-cd.md); não representam uma execução nova desta branch.
+
+### Limitações conhecidas
+
+- Login e redefinição demonstrativos; sem backend, sessão autenticada ou envio de e-mail.
+- Um perfil local por instalação, sem edição/exclusão nesta versão; dados não sincronizados e não criptografados pelo app.
+- Cancelamento é local, sem envio a órgão público e sem autorização por usuário; não equivale a atendimento oficial.
+- Instrumentos de elicitação preparados, mas sem coleta real com usuários. Scanner de vulnerabilidades e teste manual com TalkBack não executados.
+- Aviso conhecido do build: AGP 9.2.1 testado até compile SDK 37.0, enquanto o projeto usa 37.1.
+
 ## Documentação
 
 Documentos acadêmicos e técnicos disponíveis no repositório:
@@ -189,7 +242,7 @@ Documentos acadêmicos e técnicos disponíveis no repositório:
 - [`docs/elicitation/`](docs/elicitation/) — protocolo, instrumento e modelos vazios para coleta de feedback.
 - [`docs/features/demandas.feature`](docs/features/demandas.feature) — cenários de comportamento em Gherkin.
 - [`docs/estrategia_testes.md`](docs/estrategia_testes.md) — estratégia de testes.
-- [`docs/qualidade.md`](docs/qualidade.md) — relatório e avaliação de qualidade.
+- [`docs/qualidade.md`](docs/qualidade.md) — consolidação histórica da base `3d58516`; o escopo ampliado desta branch está descrito neste README.
 - [`docs/perguntas_defesa.md`](docs/perguntas_defesa.md) — apoio à apresentação e defesa.
 - [`docs/roteiro_demo.md`](docs/roteiro_demo.md) — roteiro para demonstração.
 - [`docs/evidencias/`](docs/evidencias/) — evidências e registros de validação, quando disponíveis.
@@ -206,12 +259,15 @@ Consulte os próprios documentos para identificar o que foi executado, o que pos
 - [x] Busca e filtros.
 - [x] Detalhamento de demanda.
 - [x] Login demonstrativo.
+- [x] Cadastro e perfil de cidadão locais.
+- [x] Cancelamento persistente com confirmação, sem excluir o histórico.
+- [x] Redefinição de senha demonstrativa.
 - [x] Home.
 - [x] Testes unitários e workflow inicial de CI.
 - [ ] Finalizar redesign visual das telas do MVP.
 - [ ] Backend e persistência remota.
 - [ ] Autenticação real.
-- [ ] Perfil do cidadão.
+- [ ] Autenticação e gerenciamento de conta do cidadão.
 - [ ] Edição e exclusão de demandas.
 - [ ] Painel administrativo.
 - [ ] Notificações.
