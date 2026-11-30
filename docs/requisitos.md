@@ -10,7 +10,7 @@ Esta versão entrega acesso demonstrativo, cadastro, validação básica, Room, 
 
 ## Elicitação
 
-Não há entrevistas ou questionários realizados no repositório; não são inventados resultados. Para a próxima iteração ficam definidos: (1) entrevista semiestruturada com cidadãos e atendentes, para identificar dados mínimos, categorias e dificuldades; e (2) questionário on-line para priorizar recursos e medir clareza do fluxo. O protocolo deve registrar consentimento, perfil, data, respostas anonimizadas e decisões. As personas abaixo são hipóteses de design, a validar.
+Não há entrevistas ou questionários realizados no repositório; não são inventados resultados. Para a próxima iteração estão preparados teste de usabilidade moderado e questionário pós-teste em [`elicitation/protocolo_feedback.md`](elicitation/protocolo_feedback.md), com modelos anônimos de [registro](elicitation/registro_respostas.md) e [análise](elicitation/analise_feedback.md). As personas abaixo são hipóteses de design, a validar.
 
 ## Personas
 

@@ -186,6 +186,7 @@ No Windows:
 Documentos acadêmicos e técnicos disponíveis no repositório:
 
 - [`docs/requisitos.md`](docs/requisitos.md) — requisitos, escopo, personas e regras.
+- [`docs/elicitation/`](docs/elicitation/) — protocolo, instrumento e modelos vazios para coleta de feedback.
 - [`docs/features/demandas.feature`](docs/features/demandas.feature) — cenários de comportamento em Gherkin.
 - [`docs/estrategia_testes.md`](docs/estrategia_testes.md) — estratégia de testes.
 - [`docs/qualidade.md`](docs/qualidade.md) — relatório e avaliação de qualidade.
