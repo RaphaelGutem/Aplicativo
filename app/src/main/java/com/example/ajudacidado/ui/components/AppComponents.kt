@@ -24,6 +24,8 @@ import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -47,6 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.ajudacidado.domain.model.Categoria
 import com.example.ajudacidado.domain.model.Demanda
@@ -107,8 +111,8 @@ private fun Demanda.dataLabel() = SimpleDateFormat("dd 'de' MMM 'de' yyyy", Loca
 @Composable fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) = Button(onClick, modifier.height(52.dp), enabled = enabled, shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
 @Composable fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Button(onClick, modifier.height(48.dp), shape = VozShapes.pill, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.primary)) { Text(text, style = MaterialTheme.typography.labelLarge) }
 
-@Composable fun AppTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, singleLine: Boolean = true, minLines: Int = 1, leadingIcon: ImageVector? = null) {
-    OutlinedTextField(value, onValueChange, modifier, label = { Text(label) }, singleLine = singleLine, minLines = minLines, leadingIcon = leadingIcon?.let { { Icon(it, null) } }, shape = VozShapes.field, colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface, focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
+@Composable fun AppTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, singleLine: Boolean = true, minLines: Int = 1, leadingIcon: ImageVector? = null, password: Boolean = false, passwordVisible: Boolean = false, onPasswordVisibilityChange: (() -> Unit)? = null, isError: Boolean = false) {
+    OutlinedTextField(value, onValueChange, modifier, label = { Text(label) }, singleLine = singleLine, minLines = minLines, isError = isError, leadingIcon = leadingIcon?.let { { Icon(it, null) } }, trailingIcon = if (password && onPasswordVisibilityChange != null) {{ IconButton(onClick = onPasswordVisibilityChange) { Icon(if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility, if (passwordVisible) "Ocultar senha" else "Mostrar senha") } }} else null, visualTransformation = if (password && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None, shape = VozShapes.field, colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface, focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
 }
 
 @Composable fun StatusChip(status: StatusDemanda) {
