@@ -74,6 +74,8 @@ Os itens planejados não são considerados funcionalidades implementadas. O perf
 
 A interface utiliza Jetpack Compose e Material 3, com um design system compartilhado e identidade visual baseada em tons de verde.
 
+O launcher usa o megafone do Voz Cidadã em ícone adaptativo, com fallback em cinco densidades. A inicialização utiliza a SplashScreen oficial AndroidX, com fundo creme e transição para o login sem atraso artificial. Implementação e capturas reais: [ícone e splash](docs/evidencias/app-icon-splash.md).
+
 O redesign visual está sendo desenvolvido por etapas e branches isoladas, preservando os fluxos funcionais do MVP.
 
 Capturas reais da interface estão em [`docs/evidencias/ui-captures/`](docs/evidencias/ui-captures/). As imagens abaixo foram obtidas na validação anterior de UI; a identidade visual foi preservada na extensão de cadastro/cancelamento.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mesmos valores de CivicGreen, CivicBackground e onPrimary no tema Compose. -->
+    <color name="voz_civic_green">#0B5A2B</color>
+    <color name="voz_civic_background">#FAF6EE</color>
+    <color name="voz_icon_foreground">#FFFFFF</color>
+</resources>
