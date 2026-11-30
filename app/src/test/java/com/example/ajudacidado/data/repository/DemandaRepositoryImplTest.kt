@@ -111,4 +111,41 @@ class DemandaRepositoryImplTest {
         assertEquals(false, repository.cancelar(original.id))
         assertEquals(false, repository.cancelar("inexistente"))
     }
+
+    @Test
+    fun limpezaExcluiElegivelNoLimiteENaoApagaAtivaOuRenovaMesmoEstado() = runBlocking {
+        var agora = Instante(1_800_000_000_000, 1_000, 1)
+        val dao = FakeDemandaDao()
+        val repository = DemandaRepositoryImpl(dao, Relogio { agora })
+        val original = demanda().copy(status = StatusDemanda.RECUSADA)
+        repository.registrar(original)
+        repository.registrar(demanda(id = "ativa"))
+        val inicio = dao.buscarPorId(original.id)!!.dataAlteracaoStatus
+        agora = agora.copy(paredeMillis = agora.paredeMillis + 86_399_999, decorridoMillis = agora.decorridoMillis + 86_399_999)
+        repository.registrar(original.copy(titulo = "Título revisado"))
+        assertEquals(inicio, dao.buscarPorId(original.id)!!.dataAlteracaoStatus)
+        assertEquals(0, repository.limparExpiradas())
+        agora = agora.copy(paredeMillis = agora.paredeMillis + 1, decorridoMillis = agora.decorridoMillis + 1)
+        assertEquals(1, repository.limparExpiradas())
+        assertEquals(0, repository.limparExpiradas())
+        assertEquals(listOf("ativa"), repository.listarTodas().map { it.id })
+    }
+
+    @Test
+    fun transicaoReiniciaMarcacaoEDecisaoAnteriorNaoApagaRegistroAtualizado() = runBlocking {
+        var agora = Instante(1_800_000_000_000, 1_000, 1)
+        val dao = FakeDemandaDao()
+        val repository = DemandaRepositoryImpl(dao, Relogio { agora })
+        val original = demanda()
+        repository.registrar(original)
+        val ativa = dao.buscarPorId(original.id)!!
+        assertEquals(0, dao.aplicarRetencao(ativa, ativa, true))
+        agora = agora.copy(paredeMillis = agora.paredeMillis + 10, decorridoMillis = agora.decorridoMillis + 10)
+        repository.registrar(original.copy(status = StatusDemanda.RECUSADA))
+        val snapshot = dao.buscarPorId(original.id)!!
+        assertEquals(agora.paredeMillis, snapshot.dataAlteracaoStatus)
+        repository.registrar(original.copy(status = StatusDemanda.RECUSADA, descricao = "Dados atualizados"))
+        assertEquals(0, dao.aplicarRetencao(snapshot, snapshot, true))
+        assertEquals("Dados atualizados", repository.buscarPorId(original.id)!!.descricao)
+    }
 }

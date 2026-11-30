@@ -109,8 +109,10 @@ tasks.register<JacocoReport>("jacocoCoreCoverageReport") {
                 "**/domain/model/**",
                 "**/domain/usecase/**",
                 "**/data/repository/**",
-                "**/ui/*ViewModel*.class"
+                "**/ui/*ViewModel*.class",
+                "**/data/local/dao/DemandaDao*.class"
             )
+            exclude("**/*_Impl*.class") // Implementações geradas pelo Room; helpers autorais permanecem.
         }
     )
     sourceDirectories.setFrom(files("src/main/java"))
