@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     jacoco
+    id("com.google.gms.google-services")
 }
 
 jacoco {
@@ -25,6 +26,11 @@ android {
             it.scheme == "https" && !it.host.isNullOrBlank() && it.rawUserInfo == null && it.rawQuery == null && it.rawFragment == null
         }) { "Use um endpoint HTTPS sem credenciais na URL" }
         buildConfigField("String", "AI_PROXY_URL", "\"$proxyUrl\"")
+        for ((field, property) in mapOf("FIREBASE_PROJECT_ID" to "firebase.projectId", "FIREBASE_APP_ID" to "firebase.appId", "FIREBASE_API_KEY" to "firebase.apiKey")) {
+            val value = providers.gradleProperty(property).orElse("").get()
+            require(value.none { it == '"' || it == '\\' || it.isISOControl() }) { "Configuração Firebase inválida" }
+            buildConfigField("String", field, "\"$value\"")
+        }
         applicationId = "com.example.ajudacidado"
         minSdk = 26
         targetSdk = 36
@@ -36,9 +42,15 @@ android {
 
     buildTypes {
         release {
+            buildConfigField("boolean", "FIREBASE_EMULATORS", "false")
             optimization {
                 enable = false
             }
+        }
+        debug {
+            buildConfigField("boolean", "FIREBASE_EMULATORS", providers.gradleProperty("firebase.emulators").orElse("false").get().also {
+                require(it == "true" || it == "false")
+            })
         }
     }
     compileOptions {
@@ -54,6 +66,11 @@ android {
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
+    // 35.x exige metadados Kotlin 2.4; preservar o compilador 2.2 do projeto.
+    implementation(platform("com.google.firebase:firebase-bom:34.4.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -76,6 +93,7 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     androidTestImplementation(libs.androidx.work.testing)
     ksp(libs.androidx.room.compiler)
+    implementation("com.google.firebase:firebase-analytics")
 }
 
 tasks.register<JacocoReport>("jacocoTestDebugUnitTestReport") {

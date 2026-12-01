@@ -14,15 +14,17 @@ import kotlinx.coroutines.CancellationException
 class LimpezaDemandasWorker(
     context: Context,
     parameters: WorkerParameters,
-    private val repository: DemandaRepository
+    private val repository: DemandaRepository,
+    private val replica: com.example.ajudacidado.data.repository.ReplicaRoom? = null
 ) : CoroutineWorker(context, parameters) {
     constructor(context: Context, parameters: WorkerParameters) : this(
         context, parameters,
-        DemandaRepositoryImpl(DatabaseProvider.getDatabase(context).demandaDao(), RelogioAndroid(context))
+        DemandaRepositoryImpl(DatabaseProvider.getDatabase(context).demandaDao(), RelogioAndroid(context)),
+        com.example.ajudacidado.data.repository.ReplicaRoom(DatabaseProvider.getDatabase(context), RelogioAndroid(context))
     )
 
     override suspend fun doWork(): Result = try {
-        Result.success(workDataOf("excluidas" to LimparDemandasExpiradasUseCase(repository)()))
+        Result.success(workDataOf("excluidas" to (LimparDemandasExpiradasUseCase(repository)() + (replica?.limparTodas() ?: 0))))
     } catch (exception: CancellationException) {
         throw exception
     } catch (_: Exception) {

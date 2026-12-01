@@ -24,7 +24,7 @@ class CadastroCancelamentoInstrumentedTest {
     private var database: AppDatabase? = null
 
     private fun abrir(): AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, nomeBanco)
-        .addMigrations(DatabaseProvider.MIGRATION_2_3, DatabaseProvider.MIGRATION_3_4).build().also { database = it }
+        .addMigrations(DatabaseProvider.MIGRATION_2_3, DatabaseProvider.MIGRATION_3_4, DatabaseProvider.MIGRATION_4_5).build().also { database = it }
 
     @After fun limparSomenteBancoDeTeste() {
         database?.close()

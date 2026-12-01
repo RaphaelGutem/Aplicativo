@@ -8,12 +8,15 @@ import com.example.ajudacidado.data.local.entity.CidadaoEntity
 import com.example.ajudacidado.data.local.dao.CidadaoDao
 
 @Database(
-    entities = [DemandaEntity::class, CidadaoEntity::class],
-    version = 4,
+    entities = [DemandaEntity::class, CidadaoEntity::class,
+        com.example.ajudacidado.data.local.entity.DemandaContaEntity::class,
+        com.example.ajudacidado.data.local.entity.PendenciaSyncEntity::class],
+    version = 5,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun demandaDao(): DemandaDao
     abstract fun cidadaoDao(): CidadaoDao
+    abstract fun contaDemandaDao(): com.example.ajudacidado.data.local.dao.ContaDemandaDao
 }

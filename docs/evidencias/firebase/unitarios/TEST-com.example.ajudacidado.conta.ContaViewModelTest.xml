@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ajudacidado.conta.ContaViewModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T23:24:29.492Z" hostname="YURI" time="0.746">
+  <properties/>
+  <testcase name="perfilPendenteMantemContaCriadaEPermiteCompletarNome" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.642"/>
+  <testcase name="aguardaCadastroImpedeDuplicidadeEAbreSessaoRealDoContrato" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.027"/>
+  <testcase name="perfilAtualizaESairLimpaSessaoEMensagens" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.019"/>
+  <testcase name="factoryCriaViewModelComSessaoExistenteERejeitaTipoIncorreto" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.004"/>
+  <testcase name="erroDeSenhaOuConfirmacaoNaoExecutaCadastro" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.011"/>
+  <testcase name="erroDeConfiguracaoEGenericoSaoVisiveisELimparNaoMudaUsuario" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.008"/>
+  <testcase name="errosDeContaNaoCriamSessaoEExibemAcaoAdequadaAoUsuario" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.016"/>
+  <testcase name="loginFalhaMostraErroELiberaRetry" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.006"/>
+  <testcase name="redefinicaoUsaMensagemGenericaSemAfirmarExistenciaOuEntrega" classname="com.example.ajudacidado.conta.ContaViewModelTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

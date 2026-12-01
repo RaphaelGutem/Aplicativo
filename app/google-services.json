@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "216473442643",
+    "project_id": "voz-cidada-22c2f",
+    "storage_bucket": "voz-cidada-22c2f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:216473442643:android:375b77ee9f950e7532a9a6",
+        "android_client_info": {
+          "package_name": "com.example.ajudacidado"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBe1Mt7QAXKITpuqU3qV4GDPM8kUOezW6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
