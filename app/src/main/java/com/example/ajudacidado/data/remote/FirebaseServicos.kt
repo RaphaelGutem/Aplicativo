@@ -15,15 +15,27 @@ class FirebaseServicos(context: Context) {
     val firestore: FirebaseFirestore?
     init {
         val emulador = BuildConfig.DEBUG && BuildConfig.FIREBASE_EMULATORS
-        val configurado = emulador || listOf(BuildConfig.FIREBASE_PROJECT_ID, BuildConfig.FIREBASE_APP_ID, BuildConfig.FIREBASE_API_KEY).all { it.isNotBlank() }
-        app = if (!configurado) null else {
-            val options = if (emulador) FirebaseOptions.Builder()
+        app = if (emulador) {
+            val options = FirebaseOptions.Builder()
                 .setProjectId("demo-voz-cidada").setApplicationId("1:1234567890:android:0000000000000000000000")
                 .setApiKey("AIzaSy000000000000000000000000000000000").build()
-            else FirebaseOptions.Builder().setProjectId(BuildConfig.FIREBASE_PROJECT_ID)
-                .setApplicationId(BuildConfig.FIREBASE_APP_ID).setApiKey(BuildConfig.FIREBASE_API_KEY).build()
             FirebaseApp.getApps(context).firstOrNull { it.name == "contas" }
                 ?: FirebaseApp.initializeApp(context, options, "contas")
+        } else {
+            runCatching {
+                FirebaseApp.getApps(context).firstOrNull()
+                    ?: FirebaseOptions.fromResource(context)?.let { options ->
+                        FirebaseApp.initializeApp(context, options)
+                    }
+                    ?: if (listOf(BuildConfig.FIREBASE_PROJECT_ID, BuildConfig.FIREBASE_APP_ID, BuildConfig.FIREBASE_API_KEY).all { it.isNotBlank() }) {
+                        val options = FirebaseOptions.Builder()
+                            .setProjectId(BuildConfig.FIREBASE_PROJECT_ID)
+                            .setApplicationId(BuildConfig.FIREBASE_APP_ID)
+                            .setApiKey(BuildConfig.FIREBASE_API_KEY).build()
+                        FirebaseApp.getApps(context).firstOrNull { it.name == "contas" }
+                            ?: FirebaseApp.initializeApp(context, options, "contas")
+                    } else null
+            }.getOrNull()
         }
         auth = app?.let { FirebaseAuth.getInstance(it).also { a -> if (emulador) a.useEmulator("10.0.2.2", 9099) } }
         firestore = app?.let { FirebaseFirestore.getInstance(it).also { db ->

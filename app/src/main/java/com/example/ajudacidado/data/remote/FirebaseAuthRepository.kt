@@ -29,6 +29,11 @@ class FirebaseAuthRepository(private val auth: FirebaseAuth?) : AuthRepository {
         catch (e: CancellationException) { throw e }
         catch (e: FalhaConta) { throw e }
         catch (e: Exception) {
+            android.util.Log.e(
+                "FirebaseAuthRepository",
+                "Exceção original: ${e.javaClass.name}",
+                e
+            )
             val erro = when (e) {
                 is FirebaseNetworkException -> ErroConta.CONEXAO
                 is FirebaseTooManyRequestsException -> ErroConta.LIMITE

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     jacoco
+    id("com.google.gms.google-services")
 }
 
 jacoco {
@@ -92,6 +93,7 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     androidTestImplementation(libs.androidx.work.testing)
     ksp(libs.androidx.room.compiler)
+    implementation("com.google.firebase:firebase-analytics")
 }
 
 tasks.register<JacocoReport>("jacocoTestDebugUnitTestReport") {
