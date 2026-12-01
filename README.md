@@ -12,7 +12,7 @@ Aplicativo Android desenvolvido para registrar, organizar e acompanhar demandas 
 ![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=black)
 ![Room](https://img.shields.io/badge/Database-Room-4479A1?logo=sqlite&logoColor=white)
 ![CI](https://img.shields.io/github/actions/workflow/status/YuriHr3/Ajuda_Cidadao/ci.yml?label=CI&logo=githubactions&logoColor=white)
-![Core Coverage](https://img.shields.io/badge/Core%20Coverage-93.05%25-9B59B6)
+![Coverage](https://img.shields.io/badge/Core%20Coverage-93.05%25-9B59B6)
 
 </p>
 
