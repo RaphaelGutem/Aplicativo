@@ -1,145 +1,532 @@
-````
-# Ajuda Cidadão
+# 🗣️ Voz Cidadã
 
-**Aplicativo Android para registrar, organizar e acompanhar demandas da comunidade.**
+**Uma plataforma para aproximar a população dos problemas de sua comunidade.**
 
-[![Android 26+](https://img.shields.io/badge/Android-26%2B-3DDC84?logo=android&logoColor=white)](app/build.gradle.kts)
-[![CI da main](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml)
-[![Cobertura central local](docs/evidencias/auditoria/cobertura-central.svg)](docs/evidencias/auditoria/metricas.json)
+Aplicativo Android desenvolvido para registrar, organizar e acompanhar demandas comunitárias, facilitando a centralização de manifestações relacionadas a problemas urbanos e necessidades locais.
 
-[Funcionalidades](#funcionalidades) · [Executar](#como-executar) · [Testes](#testes-e-qualidade) · [CI](#cicd) · [Documentação](#documentação) · [Contribuição](#contribuição)
+<p align="center">
 
-## Proposta
+![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
+![Material 3](https://img.shields.io/badge/Design-Material%203-6750A4?logo=materialdesign&logoColor=white)
+![Min SDK](https://img.shields.io/badge/Min%20SDK-26-3DDC84?logo=android&logoColor=white)
+![Gradle](https://img.shields.io/badge/Build-Gradle-02303A?logo=gradle&logoColor=white)
 
-Manifestações sobre problemas urbanos, necessidades e sugestões podem ficar dispersas, dificultando sua organização e consulta. O Ajuda Cidadão oferece um fluxo para registrar relatos, armazená-los localmente e sincronizá-los com o Firestore, permitindo acompanhar seus estados.
+</p>
 
-O projeto é um MVP acadêmico. **Na interface e no launcher, o aplicativo utiliza a identidade Voz Cidadã**; o nome do projeto Gradle é Ajuda Cidadão e o repositório é Ajuda_Cidadao. Há autenticação real com Firebase Authentication e persistência/sincronização remota de demandas com Cloud Firestore. O aplicativo, porém, não envia manifestações automaticamente a órgãos públicos.
+<p align="center">
 
-Este README considera as implementações de `feat/conformidade-academica-chat`, integradas pela [PR #24](https://github.com/YuriHr3/Ajuda_Cidadao/pull/24), as alterações recentes de integração Firebase e as evidências de 30/11/2026. Os resultados de testes anteriores à integração Firebase estão identificados como históricos.
+![Firebase](https://img.shields.io/badge/Firebase-Integrated-FFCA28?logo=firebase&logoColor=black)
+![Authentication](https://img.shields.io/badge/Auth-Firebase%20Authentication-FFCA28?logo=firebase&logoColor=black)
+![Firestore](https://img.shields.io/badge/Database-Cloud%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![Room](https://img.shields.io/badge/Local%20Database-Room-4479A1?logo=sqlite&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white)
+![WorkManager](https://img.shields.io/badge/Background-WorkManager-4285F4)
 
-## Funcionalidades
+</p>
 
-Existem três módulos funcionais em um único módulo Gradle (`:app`):
+<p align="center">
 
-| Módulo | Funcionalidades implementadas |
+![MVVM](https://img.shields.io/badge/Architecture-MVVM-blue)
+![Repository](https://img.shields.io/badge/Pattern-Repository-795548)
+![Coroutines](https://img.shields.io/badge/Async-Kotlin%20Coroutines-7F52FF)
+![Flow](https://img.shields.io/badge/Reactive-Flow-7F52FF)
+![ViewModel](https://img.shields.io/badge/AndroidX-ViewModel-4285F4)
+
+</p>
+
+<p align="center">
+
+![JUnit](https://img.shields.io/badge/Testing-JUnit-25A162?logo=junit5&logoColor=white)
+![Espresso](https://img.shields.io/badge/Testing-Espresso-3DDC84)
+![Compose UI Test](https://img.shields.io/badge/Testing-Compose%20UI%20Test-4285F4)
+![JaCoCo](https://img.shields.io/badge/Coverage-JaCoCo-9B59B6)
+![Lint](https://img.shields.io/badge/Quality-Android%20Lint-3DDC84)
+
+</p>
+
+<p align="center">
+
+![Git](https://img.shields.io/badge/Version%20Control-Git-F05032?logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/Repository-GitHub-181717?logo=github&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![JDK](https://img.shields.io/badge/JDK-21-ED8B00?logo=openjdk&logoColor=white)
+![Android Studio](https://img.shields.io/badge/IDE-Android%20Studio-3DDC84?logo=androidstudio&logoColor=white)
+
+</p>
+
+<p align="center">
+
+![Repository Size](https://img.shields.io/github/repo-size/YuriHr3/Ajuda_Cidadao)
+![Last Commit](https://img.shields.io/github/last-commit/YuriHr3/Ajuda_Cidadao)
+![Issues](https://img.shields.io/github/issues/YuriHr3/Ajuda_Cidadao)
+![Pull Requests](https://img.shields.io/github/issues-pr/YuriHr3/Ajuda_Cidadao)
+![CI Main](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg?branch=main)
+
+</p>
+
+---
+
+## 📑 Índice
+
+- [Sobre o projeto](#-sobre-o-projeto)
+- [Problemática](#-problemática)
+- [Objetivos](#-objetivos)
+- [Funcionalidades](#-funcionalidades)
+- [Interface](#-interface)
+- [Tecnologias](#-tecnologias)
+- [Arquitetura](#-arquitetura)
+- [Banco de dados](#-banco-de-dados)
+- [Integração Firebase](#-integração-firebase)
+- [Integração conversacional](#-integração-conversacional)
+- [Como executar](#-como-executar)
+- [Testes e qualidade](#-testes-e-qualidade)
+- [CI/CD](#-cicd)
+- [Documentação](#-documentação)
+- [Equipe](#-equipe)
+- [Limitações e pendências](#-limitações-e-pendências)
+- [Contribuição](#-contribuição)
+- [Licença](#-licença)
+
+---
+
+## 📌 Sobre o projeto
+
+O **Voz Cidadã** é um aplicativo Android desenvolvido com o objetivo de permitir que cidadãos registrem, organizem e acompanhem demandas relacionadas a problemas e necessidades de sua comunidade.
+
+O projeto busca oferecer um ambiente digital centralizado para manifestações da população, possibilitando o registro e o acompanhamento de demandas por meio de uma interface acessível e organizada.
+
+O aplicativo possui autenticação de usuários, persistência local e integração com Firebase para armazenamento remoto das demandas.
+
+> O Voz Cidadã é um MVP acadêmico. Ele não possui integração oficial com órgãos públicos e não envia automaticamente manifestações a instituições governamentais.
+
+## 🎯 Problemática
+
+Problemas urbanos, necessidades comunitárias e solicitações da população frequentemente são comunicados por canais dispersos, dificultando sua organização, consulta e acompanhamento.
+
+A ausência de centralização pode prejudicar a visibilidade das necessidades da comunidade e dificultar a organização das manifestações.
+
+O Voz Cidadã propõe uma solução digital para centralizar essas manifestações, permitindo que os usuários registrem e acompanhem suas demandas em um único aplicativo.
+
+## 🚀 Objetivos
+
+- Facilitar o registro de manifestações da população.
+- Centralizar demandas comunitárias em uma aplicação.
+- Permitir a consulta e o acompanhamento dos registros.
+- Organizar demandas por categorias e status.
+- Proporcionar uma interface simples e intuitiva.
+- Utilizar tecnologias modernas de desenvolvimento Android.
+- Aplicar princípios de arquitetura, testes e qualidade de software.
+
+---
+
+## ✨ Funcionalidades
+
+### 👤 Conta e perfil
+
+- Cadastro de usuários.
+- Login com Firebase Authentication.
+- Sessão autenticada.
+- Perfil vinculado à identidade Firebase.
+
+### 📝 Registro de demandas
+
+- Cadastro manual de demandas.
+- Título e descrição.
+- Seleção de categoria.
+- Localização opcional.
+- Validação de campos.
+- Feedback durante o processo de registro.
+
+### 📋 Consulta e acompanhamento
+
+- Listagem de demandas cadastradas.
+- Busca por título.
+- Filtros por categoria.
+- Filtros por status.
+- Visualização de detalhes.
+- Cancelamento de demandas com confirmação.
+- Retenção e limpeza automática de registros expirados.
+
+### 🔄 Persistência e sincronização
+
+- Persistência local utilizando Room.
+- Integração remota com Cloud Firestore.
+- Organização de demandas vinculadas ao usuário autenticado.
+- Infraestrutura de sincronização conforme implementação.
+
+### 💬 Assistente conversacional preparado
+
+- Interface preparada para interação conversacional.
+- Estrutura de integração com serviço externo.
+- Revisão do conteúdo antes do registro.
+- Confirmação explícita antes de cadastrar uma demanda.
+
+> **A integração com uma IA real ainda não está disponível.** O fluxo conversacional está preparado, mas depende da implementação e configuração de um backend e de um provedor de IA.
+
+---
+
+## 📱 Interface
+
+O aplicativo utiliza Jetpack Compose e Material 3, com identidade visual baseada nas cores verde e creme do Voz Cidadã.
+
+### Telas do aplicativo
+
+<p align="center">
+  <img src="docs/evidencias/ui-captures/home.png" width="220" alt="Tela inicial do Voz Cidadã"/>
+  <img src="docs/evidencias/ui-captures/listagem.png" width="220" alt="Listagem de demandas"/>
+  <img src="docs/evidencias/auditoria/nova-demanda-manual.png" width="220" alt="Cadastro manual de demanda"/>
+</p>
+
+<sub>Capturas reais do aplicativo em ambiente de testes. Não representam avaliação com usuários.</sub>
+
+Mais capturas e evidências:
+
+- [Capturas da interface](docs/evidencias/ui-captures/)
+- [Cadastro e cancelamento](docs/evidencias/cadastro-cancelamento/)
+- [Ícone e Splash Screen](docs/evidencias/app-icon-splash.md)
+
+---
+
+## 🛠️ Tecnologias
+
+### Desenvolvimento Android
+
+| Tecnologia | Utilização |
 |---|---|
-| Conta e perfil | Cadastro e login com Firebase Authentication; conta vinculada à identidade Firebase. Os dados e demandas devem respeitar o UID autenticado. |
-| Registro de demandas | **Formulário tradicional disponível**, com título, descrição, categoria e localização opcional; validação, feedback e bloqueio de novo envio enquanto a persistência está pendente. |
-| Consulta e acompanhamento | Listagem, busca por título, filtros de categoria/status, detalhes, cancelamento com confirmação e limpeza persistente de registros expirados. |
+| Kotlin | Linguagem principal |
+| Android SDK | Desenvolvimento da aplicação |
+| Jetpack Compose | Construção da interface |
+| Material 3 | Design system |
+| AndroidX ViewModel | Gerenciamento de estado |
+| Kotlin Coroutines | Operações assíncronas |
+| Flow | Fluxos de dados reativos |
+| AndroidX Core SplashScreen | Splash Screen |
 
-Também estão implementados Home, navegação entre telas, fluxo de autenticação Firebase, ícone adaptativo e SplashScreen AndroidX sem atraso artificial. O cadastro e o login foram testados no emulador com Firebase Authentication. A redefinição de senha depende da configuração e validação do fluxo no Firebase. Sair deve encerrar a sessão autenticada; a persistência de demandas não deve permitir acesso cruzado entre usuários.
+### Banco de dados e serviços
 
-**Cancelamento e retenção:** demandas Recebidas, Em análise ou Em andamento podem ser canceladas nos detalhes, após confirmação. Resolvidas, Recusadas e Canceladas não permitem novo cancelamento. Cancelar não apaga imediatamente o registro e não possui desfazer. Os seis estados podem ser consultados/filtrados. Somente Canceladas e Recusadas são excluídas definitivamente após 24 horas verificadas, por WorkManager e limpeza antes das consultas; restrições do Android e proteção contra alterações do relógio/reboot podem atrasar a exclusão. [Regras e limites](docs/evidencias/retencao-demandas.md).
-
-### Integração conversacional preparada
-
-Há interface, ViewModel, contrato e cliente HTTPS preparados para um assistente. **A IA real ainda não está conectada: não existe backend/provedor disponível.** Sem configuração, o aplicativo informa a indisponibilidade e mantém o cadastro manual.
-
-O fluxo preparado solicita consentimento, recebe um rascunho, permite revisão/correção e só registra após a confirmação do usuário no formulário. A conversa não grava demandas automaticamente. Os testes usam serviço controlado, identificado como teste; não são evidência de conversa com um modelo real.
-
-A configuração futura aceita uma URL pública HTTPS pela propriedade Gradle `vozCidada.aiProxyUrl`, vazia por padrão. Segredos do provedor devem permanecer no servidor; autenticação do proxy, limites de uso e privacidade precisam ser definidos antes de habilitá-lo. [Contrato, arquitetura e pendências](docs/ia-conversacional.md).
-
-## Interface
-
-Jetpack Compose/Material 3, componentes compartilhados e identidade verde/creme do Voz Cidadã. Capturas reais de validações anteriores, com dados de teste; não representam avaliação com usuários:
-
-<img src="docs/evidencias/ui-captures/home.png" width="220" alt="Home do Voz Cidadã" />
-<img src="docs/evidencias/ui-captures/listagem.png" width="220" alt="Listagem de demandas no emulador" />
-<img src="docs/evidencias/auditoria/nova-demanda-manual.png" width="220" alt="Cadastro manual com aviso de que a IA não está configurada" />
-
-Mais capturas: [UI](docs/evidencias/ui-captures/), [cadastro/cancelamento](docs/evidencias/cadastro-cancelamento/) e [ícone/splash](docs/evidencias/app-icon-splash.md).
-
-## Tecnologias utilizadas
-
-| Tecnologia/ferramenta | Uso real |
+| Tecnologia | Utilização |
 |---|---|
-| Kotlin; Android SDK | Código do aplicativo; mínimo API 26, target 36, compile SDK 37.1 |
-| Jetpack Compose; Material 3 | Interface declarativa, tema e componentes |
-| AndroidX ViewModel; Coroutines/Flow | Estado de apresentação e operações assíncronas |
-| Room 2.8.5; SQLite; KSP | Entidades, DAO, persistência e geração de código |
-| WorkManager 2.12.0 | Limpeza de demandas expiradas e tarefas de sincronização em segundo plano conforme implementação |
-| Firebase Authentication | Cadastro e autenticação de usuários |
-| Cloud Firestore | Persistência remota de demandas organizadas por usuário |
-| AndroidX Core SplashScreen | Inicialização integrada ao tema Android |
-| HttpsURLConnection; org.json | Cliente e contrato da integração conversacional preparada |
-| Gradle Wrapper 9.4.1; AGP 9.2.1 | Build e tarefas Android |
-| JUnit 4; kotlinx-coroutines-test | Testes unitários e de coroutines |
-| AndroidX Test; Compose UI Test; Espresso | Testes instrumentados, UI e integração |
-| JaCoCo 0.8.14 | Cobertura e verificação do limite central |
-| JMeter 5.6.3; SQLite JDBC | Carga SQL desktop, fora das dependências do app |
-| Python; ReportLab; pypdf | Extração de métricas e geração do relatório PDF |
-| Git; GitHub Actions | Versionamento e integração contínua |
+| Room | Persistência local |
+| SQLite | Banco de dados local |
+| KSP | Processamento e geração de código |
+| Firebase Authentication | Autenticação |
+| Cloud Firestore | Persistência remota |
+| WorkManager | Tarefas em segundo plano |
 
-Dependências e versões: [catálogo Gradle](gradle/libs.versions.toml), [configuração do app](app/build.gradle.kts) e [Wrapper](gradle/wrapper/gradle-wrapper.properties).
+### Arquitetura e padrões
 
-## Arquitetura
+| Tecnologia/padrão | Utilização |
+|---|---|
+| MVVM | Separação entre interface e estado |
+| Repository Pattern | Abstração de acesso aos dados |
+| Use Cases | Encapsulamento de operações de domínio |
+| Coroutines | Execução assíncrona |
+| Flow | Propagação de dados e estado |
 
-O aplicativo segue MVVM com casos de uso e Repository Pattern:
+### Testes e qualidade
 
-`Compose → ViewModel → Use Cases/contratos de domínio → Repository → fontes locais/remotas (Room/Firebase)`
+| Tecnologia | Utilização |
+|---|---|
+| JUnit 4 | Testes unitários |
+| kotlinx-coroutines-test | Testes de coroutines |
+| AndroidX Test | Testes instrumentados |
+| Espresso | Automação de interface |
+| Compose UI Test | Testes de interface Compose |
+| JaCoCo | Relatórios de cobertura |
+| Android Lint | Análise estática |
 
-- **UI:** telas, componentes, tema e ViewModels; a MainActivity coordena a navegação por estado.
-- **Domain:** modelos, regras, casos de uso e interfaces de repositório/assistente.
-- **Data:** implementações dos repositórios, entidades/DAO, integração Firebase, cliente HTTPS e Workers.
+### Ferramentas
 
-O assistente é separado da persistência. A confirmação reutiliza o cadastro existente. O banco local Room está na **versão de schema 4**, com migrações 1→2, 2→3 e 3→4; isso não é a versão da biblioteca Room. A persistência remota utiliza Firebase/Firestore e deve manter os dados isolados pelo UID autenticado.
+| Ferramenta | Utilização |
+|---|---|
+| Android Studio | IDE |
+| Gradle | Build |
+| Gradle Wrapper | Build reproduzível |
+| Git | Versionamento |
+| GitHub | Repositório e colaboração |
+| GitHub Actions | Integração contínua |
+| JMeter | Testes de carga SQL desktop |
+| Python | Processamento de métricas |
+| ReportLab | Geração de relatórios |
 
-[Diagrama e organização das camadas](docs/arquitetura.md). Fontes em `app/src/main/`, unitários em `app/src/test/`, instrumentados em `app/src/androidTest/` e carga em `tests/non-functional/`.
+---
 
-## Como executar
+## 🏗️ Arquitetura
+
+O projeto utiliza uma arquitetura baseada em **MVVM (Model-View-ViewModel)**, com casos de uso e Repository Pattern.
+
+```mermaid
+flowchart TD
+    A[Interface - Jetpack Compose] --> B[ViewModels]
+    B --> C[Use Cases]
+    C --> D[Repository Interfaces]
+    D --> E[Repository Implementations]
+    E --> F[Room]
+    E --> G[Firebase Authentication]
+    E --> H[Cloud Firestore]
+    B --> I[WorkManager]
+```
+
+### Camadas
+
+**UI**
+
+- Telas Compose.
+- Componentes reutilizáveis.
+- Navegação.
+- ViewModels.
+- Gerenciamento de estado.
+
+**Domain**
+
+- Modelos.
+- Regras de negócio.
+- Casos de uso.
+- Interfaces de repositório.
+
+**Data**
+
+- Implementações dos repositórios.
+- Entidades e DAO.
+- Room.
+- Firebase.
+- Clientes de serviços externos.
+- Workers.
+
+### Fluxo
+
+```text
+Compose
+   ↓
+ViewModel
+   ↓
+Use Cases
+   ↓
+Repository
+   ↓
+Room / Firebase
+```
+
+A integração conversacional é desacoplada da persistência. O conteúdo gerado pelo fluxo preparado não é cadastrado automaticamente: a confirmação do usuário reutiliza o fluxo de registro de demandas.
+
+Mais detalhes: [Arquitetura](docs/arquitetura.md).
+
+---
+
+## 🗄️ Banco de dados
+
+O aplicativo utiliza persistência local com Room e persistência remota com Cloud Firestore.
+
+### Room
+
+- Entidades e DAO.
+- Persistência local.
+- Migrações de schema.
+- Consultas e filtros.
+- Integração com repositórios.
+
+<sub>O banco local está na versão de schema 4, com migrações 1→2, 2→3 e 3→4. Essa numeração representa o schema do banco, não a versão da biblioteca Room.</sub>
+
+### Cloud Firestore
+
+- Armazenamento remoto das demandas.
+- Organização por usuário autenticado.
+- Integração com Firebase Authentication.
+
+O acesso aos dados remotos deve respeitar o UID do usuário autenticado e as regras de segurança do Firebase.
+
+---
+
+## 🔥 Integração Firebase
+
+O projeto utiliza Firebase Authentication e Cloud Firestore.
+
+### Firebase Authentication
+
+- Cadastro de usuário.
+- Login.
+- Identidade autenticada.
+- Vinculação de registros ao usuário.
+
+### Cloud Firestore
+
+- Persistência remota das demandas.
+- Organização dos registros por usuário.
+- Sincronização conforme a implementação existente.
+
+### Configuração
+
+Para executar o aplicativo, é necessário configurar um projeto Firebase e o aplicativo Android correspondente.
+
+1. Crie um projeto no Firebase.
+2. Adicione o aplicativo Android ao projeto.
+3. Configure Firebase Authentication com o método de autenticação utilizado.
+4. Configure o Cloud Firestore.
+5. Disponibilize localmente o arquivo de configuração Firebase exigido pelo build.
+6. Revise as regras de segurança para restringir o acesso aos dados do usuário autenticado.
+
+> Não publique credenciais privadas, chaves de serviço ou dados sensíveis.
+
+---
+
+## 🤖 Integração conversacional
+
+O projeto possui uma infraestrutura preparada para futura integração com um assistente conversacional.
+
+A estrutura inclui:
+
+- Interface conversacional.
+- ViewModel.
+- Contratos.
+- Cliente HTTPS.
+- Fluxo de consentimento.
+- Recepção de rascunho.
+- Revisão e correção pelo usuário.
+- Confirmação antes do registro.
+
+### Estado atual
+
+<sub>O assistente ainda não está conectado a um provedor real de IA.</sub>
+
+A configuração futura prevê uma URL pública HTTPS por meio da propriedade Gradle `vozCidada.aiProxyUrl`.
+
+A implementação definitiva ainda necessita de:
+
+- Backend ou proxy.
+- Integração com provedor de IA.
+- Autenticação do proxy.
+- Limites de utilização.
+- Definições de privacidade.
+- Proteção de dados.
+
+Documentação: [Integração conversacional](docs/ia-conversacional.md).
+
+---
+
+## 💻 Como executar
 
 ### Pré-requisitos
 
-- Android Studio compatível com o AGP configurado no projeto.
-- Android SDK 37.1 e componentes solicitados pela sincronização Gradle.
-- JDK 21 para o daemon Gradle, conforme [gradle-daemon-jvm.properties](gradle/gradle-daemon-jvm.properties). A CI inicia com JDK 17 e utiliza o provisionamento do daemon definido no projeto.
-- Emulador ou dispositivo com Android 8.0/API 26 ou superior.
-- Acesso à internet para baixar SDK, Gradle e dependências na primeira execução e para os serviços Firebase.
+- Android Studio compatível com o AGP configurado.
+- Android SDK conforme exigido pelo projeto.
+- JDK 21 para o daemon Gradle.
+- Emulador Android ou dispositivo físico.
+- Android 8.0/API 26 ou superior.
+- Internet para baixar dependências e acessar Firebase.
 
-### Configuração Firebase
-
-O aplicativo usa Firebase Authentication e Cloud Firestore. Para executar a integração, configure um projeto Firebase e o aplicativo Android correspondente, habilite o método de autenticação utilizado e configure o Firestore com regras de segurança que restrinjam o acesso ao UID autenticado. Disponibilize localmente os parâmetros e o arquivo de configuração Firebase exigidos pelo build (como `google-services.json`, caso aplicável). Revise regras e configuração antes de publicar; não coloque credenciais privadas ou dados sensíveis no repositório.
-
-### Abrir e executar
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/YuriHr3/Ajuda_Cidadao.git
+```
+
+### 2. Entrar no diretório
+
+```bash
 cd Ajuda_Cidadao
 ```
 
-1. Abra a pasta clonada no Android Studio.
-2. Configure o Gradle JDK e aguarde a sincronização; instale os componentes do SDK solicitados.
-3. Confira a configuração Firebase local e suas regras de acesso.
-4. Inicie um emulador ou conecte um dispositivo com depuração USB habilitada.
-5. Selecione a configuração `app` e execute **Run**.
+### 3. Abrir no Android Studio
 
-A integração Firebase precisa estar configurada para cadastro e login reais. O registro e o login com Firebase Authentication, a criação de uma demanda e a persistência no Firestore foram testados manualmente no emulador. A integração conversacional continua sem backend/provedor real e não é necessária para registrar demandas manualmente.
+Abra a pasta do projeto no Android Studio e aguarde a sincronização do Gradle.
 
-Build pelo terminal: `./gradlew assembleDebug` (Windows: `.\gradlew.bat assembleDebug`). APK gerado em `app/build/outputs/apk/debug/app-debug.apk`.
+### 4. Configurar Firebase
 
-## Testes e qualidade
+Disponibilize localmente a configuração Firebase exigida pelo projeto.
 
-Resultados registrados em 30/11/2026 para a entrega da PR #24: código `7e11990` e consolidação documental `91bccad`. São medições existentes, não uma nova execução a cada edição do README. **Esses números são históricos, anteriores às mudanças Firebase, e não medem a cobertura da integração remota.**
+### 5. Executar
 
-| Verificação | Resultado comprovado |
-|---|---|
-| Unitários | **60 aprovados**, zero falhas/erros/ignorados |
-| Instrumentados locais — Android 17/API 37 | **23 aprovados**, incluindo dois E2E com Room de arquivo real |
-| Instrumentados na CI da PR #24 — Android 15/API 35 | **23 aprovados** |
-| Lint | Zero erros e 18 avisos não bloqueantes |
-| APK Debug e APK de testes | Builds aprovados |
-| Cobertura central de linhas | **93,05% — 241/259** |
-| Cobertura global de linhas | **17,03% — 267/1568** |
-| Gate `checkCoreCoverage` | Aprovado; mínimo de 70% central |
-| Carga JMeter | 200 consultas, zero erros, p95 de 10 ms |
+Inicie um emulador ou conecte um dispositivo Android e execute a configuração `app`.
 
-O escopo central inclui modelos/casos de uso, implementações de Repository, todos os ViewModels e helpers autorais de DemandaDao, excluindo implementações geradas pelo Room. A cobertura global inclui também UI/tema e código gerado. **93,05% central não significa 93,05% do aplicativo inteiro.** Os [XMLs JaCoCo](docs/evidencias/auditoria/) e [contadores consolidados](docs/evidencias/auditoria/metricas.json) comprovam ambos os percentuais; o badge central é local e datado.
+### Build pelo terminal
 
-Os testes documentados para a PR #24 exercitam validações, perfil local, registro, filtros/detalhes, cancelamento, migrações, retenção e limites/erros do chat. Há testes de UI com fakes e dois E2E com camadas reais até um banco Room isolado. Esses testes e percentuais são anteriores à integração Firebase e não comprovam testes automatizados de regras, isolamento por UID ou sincronização remota. O JMeter mede SQLite/JDBC no desktop, **não** latência da UI Android, backend ou IA. [Método e reprodução da carga](tests/non-functional/README.md).
+Linux/macOS:
 
-### Executar testes e cobertura
+```bash
+./gradlew assembleDebug
+```
 
-Na raiz do projeto, Linux/macOS:
+Windows:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+APK Debug:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## 🧪 Testes e qualidade
+
+O projeto possui testes unitários, testes instrumentados, validações de build, lint e relatórios de cobertura.
+
+### Testes
+
+- Testes unitários.
+- Testes de coroutines.
+- Testes instrumentados.
+- Testes de interface.
+- Testes de persistência.
+- Testes de migração.
+- Testes de cancelamento e retenção.
+
+### Resultados históricos
+
+<sub>Resultados registrados em 30/11/2026 para a entrega da PR #24. São dados históricos anteriores à integração Firebase e não representam uma nova execução a cada alteração.</sub>
+
+| Métrica | Resultado |
+|---|---:|
+| Testes unitários | 60 aprovados |
+| Instrumentados locais | 23 aprovados |
+| Instrumentados CI — PR #24 | 23 aprovados |
+| Erros de lint | 0 |
+| Cobertura central de linhas | 93,05% |
+| Linhas centrais cobertas | 241/259 |
+| Cobertura global de linhas | 17,03% |
+| Linhas globais cobertas | 267/1568 |
+| Gate central | Aprovado |
+| Limite central | 70% |
+| Consultas JMeter | 200 |
+| Erros JMeter | 0 |
+| p95 JMeter | 10 ms |
+
+<sub>Os resultados são referentes ao escopo de validação anterior à integração Firebase. Eles não comprovam cobertura da integração remota, regras de segurança ou isolamento entre usuários.</sub>
+
+### Cobertura
+
+A cobertura central considera o escopo definido na configuração JaCoCo, incluindo modelos, casos de uso, implementações de repositórios, ViewModels e helpers autorais selecionados.
+
+A cobertura global inclui também UI, tema e código gerado.
+
+**93,05% de cobertura central não representa 93,05% de cobertura do aplicativo inteiro.**
+
+### Executar testes
+
+Windows:
+
+```powershell
+.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+Relatórios de cobertura:
+
+```powershell
+.\gradlew.bat jacocoCoreCoverageReport jacocoTestDebugUnitTestReport checkCoreCoverage
+```
+
+Testes instrumentados:
+
+```powershell
+.\gradlew.bat connectedDebugAndroidTest
+```
+
+Linux/macOS:
 
 ```bash
 ./gradlew testDebugUnitTest lintDebug assembleDebug
@@ -147,101 +534,149 @@ Na raiz do projeto, Linux/macOS:
 ./gradlew connectedDebugAndroidTest
 ```
 
-Windows/PowerShell:
+> `assembleDebugAndroidTest` compila o APK de testes instrumentados. A execução dos testes exige um dispositivo ou emulador conectado.
 
-```powershell
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug
-.\gradlew.bat jacocoCoreCoverageReport jacocoTestDebugUnitTestReport checkCoreCoverage
-.\gradlew.bat connectedDebugAndroidTest
-```
+### Relatórios
 
-A última tarefa requer emulador/dispositivo conectado. `assembleDebugAndroidTest` apenas compila o APK de testes; não executa os instrumentados.
+- Testes unitários: `app/build/reports/tests/testDebugUnitTest/`
+- Lint: `app/build/reports/lint-results-debug.html`
+- JaCoCo: `app/build/reports/jacoco/`
 
-Relatórios locais: `app/build/reports/tests/testDebugUnitTest/`, `app/build/reports/lint-results-debug.html` e `app/build/reports/jacoco/`. O gate exige pelo menos 70% central e dados/classes não vazios. [Estratégia e limites](docs/estrategia_testes.md) · [Instrumentação local registrada](docs/evidencias/auditoria/instrumentacao.txt) · [Qualidade](docs/qualidade.md).
+Documentação:
 
-### Validações manuais recentes da integração Firebase
+- [Estratégia de testes](docs/estrategia_testes.md)
+- [Qualidade](docs/qualidade.md)
+- [Evidências](docs/evidencias/README.md)
 
-Durante a integração, foram relatados os seguintes resultados:
+---
 
-- `.\gradlew.bat test` — BUILD SUCCESSFUL.
-- `.\gradlew.bat lint` — BUILD SUCCESSFUL.
-- `.\gradlew.bat assembleDebug` — BUILD SUCCESSFUL.
-- Cadastro e login reais testados no emulador com Firebase Authentication.
-- Criação de demanda e verificação do documento no Firestore.
-- Reabertura do aplicativo e confirmação da persistência da demanda.
+## ⚙️ CI/CD
 
-Essas verificações foram relatadas pelo desenvolvedor; não constituem auditoria independente nem comprovam testes automatizados de regras, isolamento entre usuários ou todos os cenários de sincronização.
+O projeto utiliza GitHub Actions para integração contínua.
 
-## CI/CD
+### Pipeline
 
-O [workflow Android CI](.github/workflows/ci.yml) dispara em **push de qualquer branch**, **pull request para main** e **execução manual**:
+O workflow é executado em:
 
-1. **Test and Build:** unitários, lint, APKs, relatórios JaCoCo e gate central.
-2. **Room and UI E2E:** testes instrumentados em emulador Android 15/API 35.
+- Push nas branches.
+- Pull Requests para `main`.
+- Execução manual.
 
-Os relatórios e o APK Debug são preservados como artefatos. Há integração contínua; **não há deploy/CD, publicação na Play Store ou distribuição de release automatizados**.
+### Jobs
 
-**Estado remoto verificado em 30/11/2026:** a [execução da PR #24](https://github.com/YuriHr3/Ajuda_Cidadao/actions/runs/46522135936), commit `91bccad`, aprovou os dois jobs. Após o merge, a [execução da main](https://github.com/YuriHr3/Ajuda_Cidadao/actions/runs/46523388472), commit `351a68f`, aprovou Test and Build e **falhou em Room and UI E2E**, com `RootViewWithoutFocusException` do Espresso. Essa falha permanece pendente de diagnóstico; não é apresentada como pipeline totalmente verde. O badge no topo acompanha a main.
-
-[Documentação da configuração e execuções anteriores](docs/evidencias/ci-cd.md).
-
-## Documentação
-
-| Documento | Conteúdo |
+| Job | Responsabilidade |
 |---|---|
-| [Requisitos](docs/requisitos.md) | Escopo, RF/RNF, regras, personas e MoSCoW |
+| Test and Build | Testes unitários, lint, builds, cobertura e validações |
+| Room and UI E2E | Testes instrumentados em emulador Android |
+
+### Artefatos
+
+A pipeline pode disponibilizar:
+
+- APK Debug.
+- APK de testes.
+- Relatórios de testes.
+- Relatórios de cobertura.
+
+### Estado histórico da CI
+
+<sub>Registro de 30/11/2026, referente às execuções documentadas da PR #24 e da main naquele período.</sub>
+
+- PR #24: dois jobs aprovados.
+- Execução da main posterior: Test and Build aprovado, Room and UI E2E falhou por problema de foco do Espresso (`RootViewWithoutFocusException`).
+
+A falha histórica de instrumentação foi documentada e não deve ser interpretada como aprovação integral da pipeline naquele registro.
+
+> O projeto possui CI, mas não possui deploy automatizado ou publicação automatizada na Google Play Store.
+
+---
+
+## 📚 Documentação
+
+| Documento | Descrição |
+|---|---|
+| [Requisitos](docs/requisitos.md) | Escopo, RF, RNF, regras e personas |
 | [Histórias de usuário](docs/historias_usuario.md) | Histórias e critérios de aceitação |
-| [BDD — demandas](docs/features/demandas.feature) / [chat](docs/features/chat.feature) | Especificações Gherkin; sem runner Cucumber executado |
-| [Rastreabilidade](docs/rastreabilidade.md) | Requisitos, EP/BVA, implementação, testes e evidências |
-| [Arquitetura](docs/arquitetura.md) | Camadas, diagrama e organização Android |
-| [Estratégia de testes](docs/estrategia_testes.md) | Pirâmide, métricas, comandos e limitações |
-| [Qualidade](docs/qualidade.md) / [PDF de oito páginas](docs/relatorio-qualidade-voz-cidada.pdf) | Metas, resultados e pendências |
-| [Evidências](docs/evidencias/README.md) | Índice de capturas, logs, cobertura, carga e CI |
-| [Conformidade acadêmica](docs/conformidade-academica.md) | Matriz e relatório A–J da entrega da PR #24 |
-| [Roteiro de demonstração](docs/roteiro_demo.md) | Sequência demonstrável do MVP |
-| [Perguntas de defesa](docs/perguntas_defesa.md) | Respostas fundamentadas na implementação |
-| [Elicitação](docs/elicitation/) | Análise documental, instrumentos e modelos; sem coleta real |
-| [Integração conversacional](docs/ia-conversacional.md) | Contrato preparado e infraestrutura pendente |
-| [Uso de IA na qualidade](docs/uso_ia_qualidade.md) | Apoio realizado e limites |
-| [Equipe](docs/equipe.md) | Papéis confirmados |
+| [BDD — demandas](docs/features/demandas.feature) | Especificações Gherkin |
+| [BDD — chat](docs/features/chat.feature) | Especificações Gherkin |
+| [Rastreabilidade](docs/rastreabilidade.md) | Requisitos, implementação e testes |
+| [Arquitetura](docs/arquitetura.md) | Organização e camadas |
+| [Estratégia de testes](docs/estrategia_testes.md) | Plano e métricas |
+| [Qualidade](docs/qualidade.md) | Metas, resultados e pendências |
+| [Relatório de qualidade](docs/relatorio-qualidade-voz-cidada.pdf) | Relatório PDF |
+| [Evidências](docs/evidencias/README.md) | Capturas, logs, métricas e CI |
+| [Conformidade acadêmica](docs/conformidade-academica.md) | Matriz de conformidade |
+| [Roteiro de demonstração](docs/roteiro_demo.md) | Roteiro do MVP |
+| [Perguntas de defesa](docs/perguntas_defesa.md) | Perguntas e respostas |
+| [Elicitação](docs/elicitation/) | Documentos e instrumentos |
+| [Integração conversacional](docs/ia-conversacional.md) | Contrato e pendências |
+| [Uso de IA na qualidade](docs/uso_ia_qualidade.md) | Registro de utilização |
+| [Equipe](docs/equipe.md) | Responsabilidades |
 
-Os documentos preservam resultados e limites das respectivas verificações; a situação mais recente da CI está destacada acima. A avaliação de qualidade não constitui certificação ISO/IEC 25010, de segurança ou de acessibilidade.
+---
 
-## Equipe
+## 👥 Equipe
 
-| Integrante | Responsabilidade confirmada |
+| Integrante | Responsabilidade |
 |---|---|
 | Yuri de Lima Gomes | Testes, documentação e design |
 | Jefferson Yuri da Silva Ferreira | Design |
 | Matheus Vinícius Niris do Nascimento | Testes e documentação |
 | Raphael Gutemberg da Silva Santos | Banco de dados e IA |
 
-[Atribuições e contexto da equipe](docs/equipe.md).
+Detalhes: [Responsabilidades da equipe](docs/equipe.md).
 
-## Limitações e pendências
+---
 
-- **IA conversacional:** sem backend/provedor real; cliente e fluxo preparados. Autenticação do proxy, limites de uso e privacidade ainda precisam ser disponibilizados e validados.
-- **Segurança:** varredura de vulnerabilidades não concluída; a atualização NVD do OWASP Dependency-Check falhou. Não há comprovação de ausência de CVEs.
-- **Acessibilidade:** teste manual com TalkBack pendente; verificações básicas anteriores não equivalem a acessibilidade integral.
-- **Desempenho:** medição de latência da UI/feedback pendente; o resultado JMeter refere-se apenas a SQL desktop.
-- **Usuários:** questionário/protocolo preparados, personas hipotéticas e benchmarking documental registrados, mas **sem coleta real com usuários**.
-- **CI:** falha de foco na instrumentação da main após o merge da PR #24, conforme execução referenciada acima.
-- **Firebase e segurança:** cadastro/login e persistência Firestore foram testados manualmente; ainda é necessário documentar e automatizar a auditoria das regras, isolamento por UID, cenários de sincronização offline/online, falhas e retentativas. Não assumir que esses cenários estão validados apenas pelos testes manuais.
-- **Dados locais:** Room sem criptografia de aplicação; backup automático desabilitado. Usar dados de teste.
-- **Escopo:** sem painel administrativo, envio oficial, notificações, mapa, indicadores, edição de demandas ou exclusão manual. A recusa administrativa não possui tela; registros já Recusados seguem a regra de retenção. O ID é um UUID local, não protocolo oficial.
-- **Build:** aviso conhecido de AGP 9.2.1 testado até compile SDK 37.0, enquanto o projeto usa 37.1.
+## ⚠️ Limitações e pendências
 
-## Contribuição
+- **IA:** integração com provedor real ainda não implementada.
+- **Segurança:** auditoria completa de vulnerabilidades pendente.
+- **Acessibilidade:** avaliação manual aprofundada com TalkBack pendente.
+- **Desempenho:** medições de latência da interface pendentes.
+- **Pesquisa com usuários:** não foram realizadas coletas reais.
+- **Firebase:** é necessário ampliar a validação automatizada das regras, isolamento por UID, sincronização e falhas.
+- **Dados locais:** Room sem criptografia de aplicação; backup automático desabilitado.
+- **Escopo:** não possui painel administrativo, envio oficial, mapa, notificações, indicadores, edição de demandas ou exclusão manual.
+- **Integração pública:** não possui integração oficial com órgãos governamentais.
+- **Build:** há aviso conhecido relacionado à versão do AGP e ao SDK de compilação.
 
-1. Parta da main atualizada e crie uma branch específica (`feat/`, `fix/`, `docs/` ou `qa/`), preservando alterações locais.
-2. Mantenha mudanças focadas, reutilizando arquitetura, regras e design system.
-3. Para alterações de código, execute unitários, lint, build e testes instrumentados pertinentes; confira `git diff --check`. Em documentação, valide os links e as afirmações.
-4. Abra uma pull request para `main`, descrevendo mudanças, validações e limitações. Aguarde revisão; não faça merge automático.
+---
 
-Não versione credenciais, dados pessoais ou configurações locais. Não apresente fixtures, testes controlados ou funcionalidades planejadas como serviços reais.
+## 🤝 Contribuição
 
-## Licença
+1. Atualize a branch `main`.
+2. Crie uma branch específica para a mudança.
+3. Mantenha alterações focadas.
+4. Execute testes e validações pertinentes.
+5. Verifique o `git diff`.
+6. Abra uma Pull Request para `main`.
+7. Aguarde revisão antes do merge.
 
-Projeto desenvolvido para fins acadêmicos. Uma licença formal de distribuição ainda não está especificada.
+Sugestões de nomenclatura:
 
-````
+```text
+feat/
+fix/
+docs/
+qa/
+refactor/
+```
+
+Não versione credenciais, dados pessoais ou configurações locais.
+
+---
+
+## 📄 Licença
+
+Projeto desenvolvido para fins acadêmicos.
+
+Uma licença formal de distribuição ainda não está especificada.
+
+---
+
+<p align="center">
+
+**Voz Cidadã — A voz da comunidade em um só lugar.**
+
+</p>
