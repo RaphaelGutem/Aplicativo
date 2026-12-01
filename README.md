@@ -1,4 +1,4 @@
-# 🗣️ Voz Cidadã
+# Voz Cidadã
 
 **Uma plataforma para aproximar a população dos problemas de sua comunidade.**
 
@@ -9,66 +9,16 @@ Aplicativo Android desenvolvido para registrar, organizar e acompanhar demandas 
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
-![Material 3](https://img.shields.io/badge/Design-Material%203-6750A4?logo=materialdesign&logoColor=white)
-![Min SDK](https://img.shields.io/badge/Min%20SDK-26-3DDC84?logo=android&logoColor=white)
-![Gradle](https://img.shields.io/badge/Build-Gradle-02303A?logo=gradle&logoColor=white)
-
-</p>
-
-<p align="center">
-
-![Firebase](https://img.shields.io/badge/Firebase-Integrated-FFCA28?logo=firebase&logoColor=black)
-![Authentication](https://img.shields.io/badge/Auth-Firebase%20Authentication-FFCA28?logo=firebase&logoColor=black)
-![Firestore](https://img.shields.io/badge/Database-Cloud%20Firestore-FFCA28?logo=firebase&logoColor=black)
-![Room](https://img.shields.io/badge/Local%20Database-Room-4479A1?logo=sqlite&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white)
-![WorkManager](https://img.shields.io/badge/Background-WorkManager-4285F4)
-
-</p>
-
-<p align="center">
-
-![MVVM](https://img.shields.io/badge/Architecture-MVVM-blue)
-![Repository](https://img.shields.io/badge/Pattern-Repository-795548)
-![Coroutines](https://img.shields.io/badge/Async-Kotlin%20Coroutines-7F52FF)
-![Flow](https://img.shields.io/badge/Reactive-Flow-7F52FF)
-![ViewModel](https://img.shields.io/badge/AndroidX-ViewModel-4285F4)
-
-</p>
-
-<p align="center">
-
-![JUnit](https://img.shields.io/badge/Testing-JUnit-25A162?logo=junit5&logoColor=white)
-![Espresso](https://img.shields.io/badge/Testing-Espresso-3DDC84)
-![Compose UI Test](https://img.shields.io/badge/Testing-Compose%20UI%20Test-4285F4)
-![JaCoCo](https://img.shields.io/badge/Coverage-JaCoCo-9B59B6)
-![Lint](https://img.shields.io/badge/Quality-Android%20Lint-3DDC84)
-
-</p>
-
-<p align="center">
-
-![Git](https://img.shields.io/badge/Version%20Control-Git-F05032?logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/Repository-GitHub-181717?logo=github&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![JDK](https://img.shields.io/badge/JDK-21-ED8B00?logo=openjdk&logoColor=white)
-![Android Studio](https://img.shields.io/badge/IDE-Android%20Studio-3DDC84?logo=androidstudio&logoColor=white)
-
-</p>
-
-<p align="center">
-
-![Repository Size](https://img.shields.io/github/repo-size/YuriHr3/Ajuda_Cidadao)
-![Last Commit](https://img.shields.io/github/last-commit/YuriHr3/Ajuda_Cidadao)
-![Issues](https://img.shields.io/github/issues/YuriHr3/Ajuda_Cidadao)
-![Pull Requests](https://img.shields.io/github/issues-pr/YuriHr3/Ajuda_Cidadao)
-![CI Main](https://github.com/YuriHr3/Ajuda_Cidadao/actions/workflows/ci.yml/badge.svg?branch=main)
+![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=black)
+![Room](https://img.shields.io/badge/Database-Room-4479A1?logo=sqlite&logoColor=white)
+![CI](https://img.shields.io/github/actions/workflow/status/YuriHr3/Ajuda_Cidadao/ci.yml?label=CI&logo=githubactions&logoColor=white)
+![Core Coverage](https://img.shields.io/badge/Core%20Coverage-93.05%25-9B59B6)
 
 </p>
 
 ---
 
-## 📑 Índice
+## Índice
 
 - [Sobre o projeto](#-sobre-o-projeto)
 - [Problemática](#-problemática)
@@ -91,7 +41,7 @@ Aplicativo Android desenvolvido para registrar, organizar e acompanhar demandas 
 
 ---
 
-## 📌 Sobre o projeto
+## Sobre o projeto
 
 O **Voz Cidadã** é um aplicativo Android desenvolvido com o objetivo de permitir que cidadãos registrem, organizem e acompanhem demandas relacionadas a problemas e necessidades de sua comunidade.
 
@@ -101,7 +51,7 @@ O aplicativo possui autenticação de usuários, persistência local e integraç
 
 > O Voz Cidadã é um MVP acadêmico. Ele não possui integração oficial com órgãos públicos e não envia automaticamente manifestações a instituições governamentais.
 
-## 🎯 Problemática
+## Problemática
 
 Problemas urbanos, necessidades comunitárias e solicitações da população frequentemente são comunicados por canais dispersos, dificultando sua organização, consulta e acompanhamento.
 
@@ -109,7 +59,7 @@ A ausência de centralização pode prejudicar a visibilidade das necessidades d
 
 O Voz Cidadã propõe uma solução digital para centralizar essas manifestações, permitindo que os usuários registrem e acompanhem suas demandas em um único aplicativo.
 
-## 🚀 Objetivos
+## Objetivos
 
 - Facilitar o registro de manifestações da população.
 - Centralizar demandas comunitárias em uma aplicação.
@@ -121,16 +71,16 @@ O Voz Cidadã propõe uma solução digital para centralizar essas manifestaçõ
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-### 👤 Conta e perfil
+### Conta e perfil
 
 - Cadastro de usuários.
 - Login com Firebase Authentication.
 - Sessão autenticada.
 - Perfil vinculado à identidade Firebase.
 
-### 📝 Registro de demandas
+### Registro de demandas
 
 - Cadastro manual de demandas.
 - Título e descrição.
@@ -139,7 +89,7 @@ O Voz Cidadã propõe uma solução digital para centralizar essas manifestaçõ
 - Validação de campos.
 - Feedback durante o processo de registro.
 
-### 📋 Consulta e acompanhamento
+### Consulta e acompanhamento
 
 - Listagem de demandas cadastradas.
 - Busca por título.
@@ -149,14 +99,14 @@ O Voz Cidadã propõe uma solução digital para centralizar essas manifestaçõ
 - Cancelamento de demandas com confirmação.
 - Retenção e limpeza automática de registros expirados.
 
-### 🔄 Persistência e sincronização
+### Persistência e sincronização
 
 - Persistência local utilizando Room.
 - Integração remota com Cloud Firestore.
 - Organização de demandas vinculadas ao usuário autenticado.
 - Infraestrutura de sincronização conforme implementação.
 
-### 💬 Assistente conversacional preparado
+### Assistente conversacional preparado
 
 - Interface preparada para interação conversacional.
 - Estrutura de integração com serviço externo.
@@ -167,7 +117,7 @@ O Voz Cidadã propõe uma solução digital para centralizar essas manifestaçõ
 
 ---
 
-## 📱 Interface
+## Interface
 
 O aplicativo utiliza Jetpack Compose e Material 3, com identidade visual baseada nas cores verde e creme do Voz Cidadã.
 
@@ -189,7 +139,7 @@ Mais capturas e evidências:
 
 ---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 ### Desenvolvimento Android
 
@@ -253,7 +203,7 @@ Mais capturas e evidências:
 
 ---
 
-## 🏗️ Arquitetura
+## Arquitetura
 
 O projeto utiliza uma arquitetura baseada em **MVVM (Model-View-ViewModel)**, com casos de uso e Repository Pattern.
 
@@ -315,7 +265,7 @@ Mais detalhes: [Arquitetura](docs/arquitetura.md).
 
 ---
 
-## 🗄️ Banco de dados
+## Banco de dados
 
 O aplicativo utiliza persistência local com Room e persistência remota com Cloud Firestore.
 
@@ -339,7 +289,7 @@ O acesso aos dados remotos deve respeitar o UID do usuário autenticado e as reg
 
 ---
 
-## 🔥 Integração Firebase
+## Integração Firebase
 
 O projeto utiliza Firebase Authentication e Cloud Firestore.
 
@@ -371,7 +321,7 @@ Para executar o aplicativo, é necessário configurar um projeto Firebase e o ap
 
 ---
 
-## 🤖 Integração conversacional
+## Integração conversacional
 
 O projeto possui uma infraestrutura preparada para futura integração com um assistente conversacional.
 
@@ -405,7 +355,7 @@ Documentação: [Integração conversacional](docs/ia-conversacional.md).
 
 ---
 
-## 💻 Como executar
+## Como executar
 
 ### Pré-requisitos
 
@@ -462,7 +412,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-## 🧪 Testes e qualidade
+## Testes e qualidade
 
 O projeto possui testes unitários, testes instrumentados, validações de build, lint e relatórios de cobertura.
 
@@ -550,7 +500,7 @@ Documentação:
 
 ---
 
-## ⚙️ CI/CD
+## CI/CD
 
 O projeto utiliza GitHub Actions para integração contínua.
 
@@ -591,7 +541,7 @@ A falha histórica de instrumentação foi documentada e não deve ser interpret
 
 ---
 
-## 📚 Documentação
+## Documentação
 
 | Documento | Descrição |
 |---|---|
@@ -615,7 +565,7 @@ A falha histórica de instrumentação foi documentada e não deve ser interpret
 
 ---
 
-## 👥 Equipe
+## Equipe
 
 | Integrante | Responsabilidade |
 |---|---|
@@ -628,7 +578,7 @@ Detalhes: [Responsabilidades da equipe](docs/equipe.md).
 
 ---
 
-## ⚠️ Limitações e pendências
+## Limitações e pendências
 
 - **IA:** integração com provedor real ainda não implementada.
 - **Segurança:** auditoria completa de vulnerabilidades pendente.
@@ -643,7 +593,7 @@ Detalhes: [Responsabilidades da equipe](docs/equipe.md).
 
 ---
 
-## 🤝 Contribuição
+## Contribuição
 
 1. Atualize a branch `main`.
 2. Crie uma branch específica para a mudança.
@@ -667,7 +617,7 @@ Não versione credenciais, dados pessoais ou configurações locais.
 
 ---
 
-## 📄 Licença
+## Licença
 
 Projeto desenvolvido para fins acadêmicos.
 
