@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T23:24:30.448Z" hostname="YURI" time="0.043">
+  <properties/>
+  <testcase name="enviaConfirmaERecuperaSemMisturarContas" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.016"/>
+  <testcase name="falhaDeRedePreservaPendenciaEPedeRetry" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.003"/>
+  <testcase name="conflitoERegistradoSemConfirmarAlteracao" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.008"/>
+  <testcase name="cancelamentoNaoViraFalhaOuRetry" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.005"/>
+  <testcase name="filaDeOutraContaNaoDisparaRede" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.004"/>
+  <testcase name="trocaDeContaDuranteEnvioInterrompeConsultaSeguindoUidOriginal" classname="com.example.ajudacidado.conta.SincronizarDemandasUseCaseTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

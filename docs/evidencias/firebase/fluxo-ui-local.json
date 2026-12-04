@@ -1,0 +1,41 @@
+{
+  "ambiente": "Firebase Emulator Suite local; nao e nuvem publicada",
+  "origem": "Cadastro e registro executados na UI do APK com SDKs reais; leitura REST local administrativa verifica o documento, regras sao verificadas nos testes com credenciais de usuario",
+  "uid_conta_de_teste": "qtPIgTR76JAR3f72I7Ko2nRNqz87",
+  "documentos": [
+    {
+      "id": "4a4d1e82-86a1-4875-a39f-977bf4b5e7b7",
+      "ownerUid": "qtPIgTR76JAR3f72I7Ko2nRNqz87",
+      "versao": 1,
+      "excluida": false,
+      "titulo": "Teste Firebase sincronizacao",
+      "status": "RECEBIDA",
+      "atualizadoEmServidor": {
+        "timestampValue": "2026-11-30T23:10:34.756Z"
+      }
+    }
+  ],
+  "apos_reabrir_offline_e_reconectar": [
+    {
+      "id": "25859176-a13e-49a5-90be-0cf6b5c9b072",
+      "ownerUid": "qtPIgTR76JAR3f72I7Ko2nRNqz87",
+      "versao": 1,
+      "titulo": "Teste Firebase offline",
+      "status": "RECEBIDA"
+    },
+    {
+      "id": "4a4d1e82-86a1-4875-a39f-977bf4b5e7b7",
+      "ownerUid": "qtPIgTR76JAR3f72I7Ko2nRNqz87",
+      "versao": 1,
+      "titulo": "Teste Firebase sincronizacao",
+      "status": "RECEBIDA"
+    }
+  ],
+  "exclusao_confirmada_na_ui": {
+    "id": "4a4d1e82-86a1-4875-a39f-977bf4b5e7b7",
+    "versao": 3,
+    "excluida": true,
+    "conteudo_removido": true,
+    "tombstone_preservado": true
+  }
+}

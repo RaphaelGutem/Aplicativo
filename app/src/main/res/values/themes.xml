@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.AjudaCidadão" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/voz_civic_background</item>
+    </style>
+
+    <style name="Theme.VozCidada.Starting.Base" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/voz_civic_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/voz_civic_green</item>
+        <item name="postSplashScreenTheme">@style/Theme.AjudaCidadão</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.VozCidada.Starting" parent="Theme.VozCidada.Starting.Base" />
+</resources>

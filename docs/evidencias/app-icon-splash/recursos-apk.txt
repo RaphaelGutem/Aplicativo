@@ -1,0 +1,14 @@
+    resource 0x7f090000 mipmap/ic_launcher
+      (mdpi) (file) res/mipmap-mdpi-v4/ic_launcher.webp
+      (hdpi) (file) res/mipmap-hdpi-v4/ic_launcher.webp
+      (xhdpi) (file) res/mipmap-xhdpi-v4/ic_launcher.webp
+      (xxhdpi) (file) res/mipmap-xxhdpi-v4/ic_launcher.webp
+      (xxxhdpi) (file) res/mipmap-xxxhdpi-v4/ic_launcher.webp
+      (anydpi) (file) res/mipmap-anydpi-v26/ic_launcher.xml type=XML
+    resource 0x7f090001 mipmap/ic_launcher_round
+      (mdpi) (file) res/mipmap-mdpi-v4/ic_launcher_round.webp
+      (hdpi) (file) res/mipmap-hdpi-v4/ic_launcher_round.webp
+      (xhdpi) (file) res/mipmap-xhdpi-v4/ic_launcher_round.webp
+      (xxhdpi) (file) res/mipmap-xxhdpi-v4/ic_launcher_round.webp
+      (xxxhdpi) (file) res/mipmap-xxxhdpi-v4/ic_launcher_round.webp
+      (anydpi) (file) res/mipmap-anydpi-v26/ic_launcher_round.xml type=XML
